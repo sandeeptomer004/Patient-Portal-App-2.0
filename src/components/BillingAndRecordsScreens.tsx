@@ -421,35 +421,25 @@ export function BillingWalletScreen({
                 </span>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 {filteredTransactions.map((tx) => {
                   const meta = getTxVisuals(tx);
                   return (
                     <article
                       key={tx.id}
-                      className="bg-white rounded-2xl p-4 shadow-[0_2px_12px_rgba(11,43,78,0.05)] border border-[#E5ECF4]/90 space-y-3"
+                      className="bg-white rounded-2xl p-3 shadow-[0_1px_6px_rgba(11,43,78,0.05)] border border-[#E5ECF4]/90 space-y-2"
                     >
-                      <div className="flex items-start justify-between gap-2.5">
-                        <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2.5">
+                        <div className="flex items-center gap-2.5 min-w-0 flex-1">
                           <div
-                            className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${meta.iconBox}`}
+                            className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${meta.iconBox}`}
                           >
                             <span className="material-symbols-outlined text-[16px]">
                               {meta.icon}
                             </span>
                           </div>
                           <div className="min-w-0 flex-1">
-                            <div className="flex items-center flex-wrap gap-1.5">
-                              <span
-                                className={`px-2 py-0.5 rounded-full text-[11.5px] font-bold uppercase tracking-wide ${meta.tagCls}`}
-                              >
-                                {meta.tag}
-                              </span>
-                              <span className="px-2 py-0.5 rounded-full bg-[#F5F8FC] text-[#546882] text-[11.5px] font-semibold">
-                                {meta.sourceTag}
-                              </span>
-                            </div>
-                            <h4 className="text-[12px] font-bold text-[#001630] truncate mt-1">
+                            <h4 className="text-[12px] font-bold text-[#001630] truncate leading-snug">
                               {tx.title}
                             </h4>
                             <p className="text-[11.5px] text-[#546882] font-mono mt-0.5 truncate">
@@ -460,18 +450,20 @@ export function BillingWalletScreen({
 
                         <div className="text-right shrink-0">
                           <p
-                            className={`text-[12.5px] font-extrabold tabular-nums ${
-                              tx.type === 'credit' ? 'text-[#057A55]' : 'text-[#0D1B2A]'
+                            className={`text-[13px] font-extrabold tabular-nums leading-tight ${
+                              tx.type === 'credit' ? 'text-[#057A55]' : 'text-[#001630]'
                             }`}
                           >
-                            {tx.type === 'credit' ? '+ ' : '- '}₹{tx.amount.toLocaleString('en-IN')}
+                            {tx.type === 'credit' ? '+' : '-'}₹{tx.amount.toLocaleString('en-IN')}
                           </p>
-                          <span className="text-[11.5px] font-bold text-[#057A55]">{meta.status}</span>
+                          <span className="text-[11.5px] font-semibold text-[#057A55] leading-none">
+                            {meta.status}
+                          </span>
                         </div>
                       </div>
 
-                      <div className="pt-2.5 border-t border-[#EEF2F7] flex items-center justify-between gap-2 text-[11.5px]">
-                        <span className="text-[#64748B] truncate">{meta.footerLeft}</span>
+                      <div className="pt-2 border-t border-[#EEF2F7] flex items-center justify-between gap-2 text-[11.5px]">
+                        <span className="text-[#64748B] truncate">{meta.tag} • {meta.sourceTag}</span>
                         <button
                           type="button"
                           onClick={() => {
@@ -489,9 +481,9 @@ export function BillingWalletScreen({
                               });
                             }
                           }}
-                          className="inline-flex items-center gap-1 font-bold text-[#00695C] hover:underline shrink-0 cursor-pointer"
+                          className="inline-flex items-center gap-1 font-bold text-[#125db2] hover:underline shrink-0 cursor-pointer"
                         >
-                          <span className="material-symbols-outlined text-[12px]">
+                          <span className="material-symbols-outlined text-[13px]">
                             {meta.actionIcon}
                           </span>
                           <span>{meta.actionLabel}</span>
@@ -515,29 +507,21 @@ export function BillingWalletScreen({
                 </span>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 {filteredBills.map((bill) => (
                   <article
                     key={bill.id}
-                    className="bg-white rounded-2xl p-4 shadow-[0_2px_12px_rgba(11,43,78,0.05)] border border-[#E5ECF4]/90 space-y-3"
+                    className="bg-white rounded-2xl p-3 shadow-[0_1px_6px_rgba(11,43,78,0.05)] border border-[#E5ECF4]/90 space-y-2"
                   >
-                    <div className="flex items-start justify-between gap-2.5">
-                      <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                        <div className="w-10 h-10 rounded-xl bg-[#FFF7E6] text-[#D97706] flex items-center justify-center shrink-0">
-                          <span className="material-symbols-outlined text-[17px]">
+                    <div className="flex items-center justify-between gap-2.5">
+                      <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                        <div className="w-9 h-9 rounded-xl bg-[#FFF7E6] text-[#D97706] flex items-center justify-center shrink-0">
+                          <span className="material-symbols-outlined text-[16px]">
                             receipt_long
                           </span>
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="flex items-center flex-wrap gap-1.5">
-                            <span className="px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#B45309] text-[11.5px] font-bold uppercase tracking-wide">
-                              {bill.category}
-                            </span>
-                            <span className="px-2 py-0.5 rounded-full bg-[#F5F8FC] text-[#546882] text-[11.5px] font-semibold truncate max-w-full">
-                              {bill.department}
-                            </span>
-                          </div>
-                          <h4 className="text-[12px] font-bold text-[#001630] mt-1 leading-snug">
+                          <h4 className="text-[12px] font-bold text-[#001630] truncate leading-snug">
                             {bill.title}
                           </h4>
                           <p className="text-[11.5px] text-[#546882] font-mono mt-0.5 truncate">
@@ -546,15 +530,19 @@ export function BillingWalletScreen({
                         </div>
                       </div>
                       <div className="text-right shrink-0">
-                        <p className="text-[12.5px] font-extrabold text-[#0D1B2A] tabular-nums">
+                        <p className="text-[13px] font-extrabold text-[#001630] tabular-nums leading-tight">
                           ₹{bill.amount.toLocaleString('en-IN')}
                         </p>
-                        <span className="text-[11.5px] font-bold text-[#057A55]">{bill.status}</span>
+                        <span className="text-[11.5px] font-semibold text-[#057A55] leading-none">
+                          {bill.status}
+                        </span>
                       </div>
                     </div>
 
-                    <div className="pt-2.5 border-t border-[#EEF2F7] flex items-center justify-between gap-2 text-[11.5px]">
-                      <span className="text-[#64748B] truncate">{bill.location}</span>
+                    <div className="pt-2 border-t border-[#EEF2F7] flex items-center justify-between gap-2 text-[11.5px]">
+                      <span className="text-[#64748B] truncate">
+                        {bill.category} • {bill.location}
+                      </span>
                       <button
                         type="button"
                         onClick={() =>
@@ -571,10 +559,10 @@ export function BillingWalletScreen({
                             })),
                           })
                         }
-                        className="inline-flex items-center gap-1 font-bold text-[#00695C] hover:underline shrink-0 cursor-pointer"
+                        className="inline-flex items-center gap-1 font-bold text-[#125db2] hover:underline shrink-0 cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[12px]">visibility</span>
-                        <span>View Itemized Bill</span>
+                        <span className="material-symbols-outlined text-[13px]">visibility</span>
+                        <span>Itemized Bill</span>
                       </button>
                     </div>
                   </article>
@@ -592,22 +580,19 @@ export function BillingWalletScreen({
                 </span>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 {receiptsList.map((rcp) => (
                   <article
                     key={rcp.id}
-                    className="bg-white rounded-2xl p-4 shadow-[0_2px_12px_rgba(11,43,78,0.05)] border border-[#E5ECF4]/90 space-y-3"
+                    className="bg-white rounded-2xl p-3 shadow-[0_1px_6px_rgba(11,43,78,0.05)] border border-[#E5ECF4]/90 space-y-2"
                   >
-                    <div className="flex items-start justify-between gap-2.5">
-                      <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                        <div className="w-10 h-10 rounded-xl bg-[#EEF0FF] text-[#4F46E5] flex items-center justify-center shrink-0">
-                          <span className="material-symbols-outlined text-[17px]">verified</span>
+                    <div className="flex items-center justify-between gap-2.5">
+                      <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                        <div className="w-9 h-9 rounded-xl bg-[#EBF3FC] text-[#125db2] flex items-center justify-center shrink-0">
+                          <span className="material-symbols-outlined text-[16px]">verified</span>
                         </div>
                         <div className="min-w-0 flex-1">
-                          <span className="inline-block px-2 py-0.5 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11.5px] font-bold uppercase tracking-wide">
-                            VERIFIED RECEIPT
-                          </span>
-                          <h4 className="text-[12px] font-bold text-[#001630] mt-1 truncate">
+                          <h4 className="text-[12px] font-bold text-[#001630] truncate leading-snug">
                             {rcp.title}
                           </h4>
                           <p className="text-[11.5px] text-[#546882] font-mono mt-0.5 truncate">
@@ -615,11 +600,11 @@ export function BillingWalletScreen({
                           </p>
                         </div>
                       </div>
-                      <p className="text-[12.5px] font-extrabold text-[#005A52] tabular-nums shrink-0">
+                      <p className="text-[13px] font-extrabold text-[#125db2] tabular-nums shrink-0">
                         ₹{rcp.amount.toLocaleString('en-IN')}
                       </p>
                     </div>
-                    <div className="grid grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
                         onClick={() =>
@@ -633,7 +618,7 @@ export function BillingWalletScreen({
                             details: [{ name: rcp.title, price: rcp.amount }],
                           })
                         }
-                        className="h-9 rounded-xl bg-[#00695C] hover:bg-[#00554A] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="h-9 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <span className="material-symbols-outlined text-[13px]">visibility</span>
                         <span>View Receipt</span>
@@ -641,11 +626,9 @@ export function BillingWalletScreen({
                       <button
                         type="button"
                         onClick={() => downloadSlip(rcp.title, rcp.ref, rcp.amount, rcp.date)}
-                        className="h-9 rounded-xl bg-[#EAF3FF] hover:bg-[#dcebfa] text-[#0D1B2A] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="h-9 rounded-xl bg-[#EBF3FC] hover:bg-[#dde9ff] text-[#125db2] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[13px] text-[#1D63B8]">
-                          download
-                        </span>
+                        <span className="material-symbols-outlined text-[13px]">download</span>
                         <span>Download PDF</span>
                       </button>
                     </div>
@@ -1059,60 +1042,51 @@ export function MedicalRecordsScreen({
                 </span>
               </div>
 
-              <div className="space-y-3.5">
+              <div className="space-y-2.5">
                 {filteredReports.map((rep) => (
                   <article
                     key={rep.id}
-                    className="bg-white rounded-2xl p-4 shadow-[0_2px_12px_rgba(11,43,78,0.05)] border border-[#E5ECF4]/90 space-y-3"
+                    className="bg-white rounded-2xl p-3 shadow-[0_1px_6px_rgba(11,43,78,0.05)] border border-[#E5ECF4]/90 space-y-2"
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                        <div className="w-10 h-10 rounded-xl bg-[#EBF3FC] border border-[#D8E3EF] text-[#125db2] flex items-center justify-center shrink-0">
-                          <span className="material-symbols-outlined text-[17px]">biotech</span>
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center flex-wrap gap-1.5">
-                            <span className="px-2 py-0.5 rounded-full bg-[#EBF3FC] text-[#125db2] text-[11.5px] font-bold uppercase tracking-wide">
-                              LAB REPORT
-                            </span>
-                            <span className="px-2 py-0.5 rounded-full bg-[#F5F8FC] text-[#546882] text-[11.5px] font-semibold truncate max-w-full">
-                              {rep.category.split('•')[0].trim()}
-                            </span>
-                          </div>
-                          <h4 className="text-[12px] font-bold text-[#001630] mt-1 leading-snug">
+                    <div className="flex items-start gap-2.5">
+                      <div className="w-9 h-9 rounded-xl bg-[#EBF3FC] border border-[#D8E3EF] text-[#125db2] flex items-center justify-center shrink-0">
+                        <span className="material-symbols-outlined text-[16px]">biotech</span>
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-start justify-between gap-2">
+                          <h4 className="text-[12px] font-bold text-[#001630] leading-snug truncate min-w-0">
                             {rep.title}
                           </h4>
-                          <p className="text-[11.5px] text-[#546882] mt-0.5 truncate">
-                            Ordered by {rep.orderedBy}
-                          </p>
+                          <button
+                            type="button"
+                            aria-label="Share report"
+                            onClick={() =>
+                              onNotify(`"${rep.title}" shared securely with ${rep.orderedBy}`)
+                            }
+                            className="w-7 h-7 -mt-0.5 -mr-1 rounded-lg bg-[#F5F8FC] hover:bg-[#EBF3FC] text-[#125db2] flex items-center justify-center shrink-0 cursor-pointer"
+                          >
+                            <span className="material-symbols-outlined text-[13px]">share</span>
+                          </button>
                         </div>
+                        <p className="text-[11.5px] text-[#546882] truncate">
+                          {rep.orderedBy} • {rep.date}
+                        </p>
                       </div>
-                      <button
-                        type="button"
-                        aria-label="Share report"
-                        onClick={() => onNotify(`Shared "${rep.title}" link with care team`)}
-                        className="text-[#546882] hover:text-[#001630] p-1 shrink-0 cursor-pointer"
-                      >
-                        <span className="material-symbols-outlined text-[15px]">more_vert</span>
-                      </button>
                     </div>
 
-                    <div className="flex items-center flex-wrap gap-1.5">
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EBF3FC] text-[#125db2] text-[11.5px] font-semibold">
-                        <span className="material-symbols-outlined text-[11px]">schedule</span>
-                        <span>{rep.date}</span>
+                    <div className="flex items-center justify-between gap-2 text-[11.5px]">
+                      <span className="text-[#546882] truncate">
+                        {rep.category.split('•')[0].trim()}
                       </span>
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11.5px] font-semibold">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E3F6F0] text-[#046C4E] font-semibold shrink-0 leading-none">
                         <span className="material-symbols-outlined material-symbols-filled text-[11px]">
                           check_circle
                         </span>
-                        <span>
-                          {rep.status === 'New' ? 'NABL Ready' : 'Verified'}
-                        </span>
+                        <span>{rep.status === 'New' ? 'NABL Ready' : 'Verified'}</span>
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
                         onClick={() => {
@@ -1131,34 +1105,18 @@ export function MedicalRecordsScreen({
                             })),
                           });
                         }}
-                        className="h-10 rounded-xl bg-[#00695C] hover:bg-[#00554A] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 shadow-xs active:scale-[0.98] transition-all cursor-pointer"
+                        className="h-9 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 shadow-xs active:scale-[0.98] transition-all cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[14px]">visibility</span>
+                        <span className="material-symbols-outlined text-[13px]">visibility</span>
                         <span>View Report</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => downloadRecordPdf(rep.title, rep.summary)}
-                        className="h-10 rounded-xl bg-[#EAF3FF] hover:bg-[#dcebfa] text-[#0D1B2A] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all cursor-pointer"
+                        className="h-9 rounded-xl bg-[#EBF3FC] hover:bg-[#dde9ff] text-[#125db2] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[14px] text-[#1D63B8]">
-                          download
-                        </span>
+                        <span className="material-symbols-outlined text-[13px]">download</span>
                         <span>Download PDF</span>
-                      </button>
-                    </div>
-
-                    <div className="pt-2 border-t border-[#EEF2F7] flex items-center justify-between gap-2 text-[11.5px]">
-                      <span className="text-[#64748B]">Woodlands Pathology Lab • 620 KB</span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onNotify(`"${rep.title}" shared securely with ${rep.orderedBy}`)
-                        }
-                        className="inline-flex items-center gap-1 font-bold text-[#00695C] hover:underline cursor-pointer"
-                      >
-                        <span className="material-symbols-outlined text-[12px]">share</span>
-                        <span>Share with Doctor</span>
                       </button>
                     </div>
                   </article>
@@ -1176,42 +1134,45 @@ export function MedicalRecordsScreen({
                   {filteredDiagnostics.length} Scans
                 </span>
               </div>
-              <div className="space-y-3.5">
+              <div className="space-y-2.5">
                 {filteredDiagnostics.map((scan) => (
                   <article
                     key={scan.id}
-                    className="bg-white rounded-2xl p-4 shadow-[0_2px_12px_rgba(11,43,78,0.05)] border border-[#E5ECF4]/90 space-y-3"
+                    className="bg-white rounded-2xl p-3 shadow-[0_1px_6px_rgba(11,43,78,0.05)] border border-[#E5ECF4]/90 space-y-2"
                   >
-                    <div className="flex items-start gap-3">
-                      <div className="w-11 h-11 rounded-2xl bg-[#EFFAF5] border border-[#A7F3D0] text-[#046C4E] flex items-center justify-center shrink-0">
-                        <span className="material-symbols-outlined text-[17px]">radiology</span>
+                    <div className="flex items-start gap-2.5">
+                      <div className="w-9 h-9 rounded-xl bg-[#EFFAF5] border border-[#A7F3D0] text-[#046C4E] flex items-center justify-center shrink-0">
+                        <span className="material-symbols-outlined text-[16px]">radiology</span>
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="flex items-center flex-wrap gap-1.5">
-                          <span className="px-2 py-0.5 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11.5px] font-bold uppercase">
-                            DIAGNOSTIC
-                          </span>
-                          <span className="px-2 py-0.5 rounded-full bg-[#EEF2F7] text-[#475569] text-[11.5px] font-semibold">
-                            {scan.subTag}
-                          </span>
+                        <div className="flex items-start justify-between gap-2">
+                          <h4 className="text-[12px] font-bold text-[#001630] leading-snug truncate min-w-0">
+                            {scan.title}
+                          </h4>
+                          <button
+                            type="button"
+                            aria-label="Share scan"
+                            onClick={() => onNotify(`Shared "${scan.title}" with ${scan.orderedBy}`)}
+                            className="w-7 h-7 -mt-0.5 -mr-1 rounded-lg bg-[#F5F8FC] hover:bg-[#EBF3FC] text-[#125db2] flex items-center justify-center shrink-0 cursor-pointer"
+                          >
+                            <span className="material-symbols-outlined text-[13px]">share</span>
+                          </button>
                         </div>
-                        <h4 className="text-[12px] font-bold text-[#0D1B2A] mt-1">{scan.title}</h4>
-                        <p className="text-[11.5px] text-[#64748B]">Ordered by {scan.orderedBy}</p>
+                        <p className="text-[11.5px] text-[#546882] truncate">
+                          {scan.orderedBy} • {scan.date}
+                        </p>
                       </div>
                     </div>
-                    <div className="flex items-center flex-wrap gap-2">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EAF3FF] text-[#1D63B8] text-[11.5px] font-semibold">
-                        <span className="material-symbols-outlined text-[10px]">schedule</span>
-                        <span>{scan.date}</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11.5px] font-semibold">
-                        <span className="material-symbols-outlined material-symbols-filled text-[10px]">
+                    <div className="flex items-center justify-between gap-2 text-[11.5px]">
+                      <span className="text-[#546882] truncate">{scan.subTag}</span>
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E3F6F0] text-[#046C4E] font-semibold shrink-0 leading-none truncate max-w-[65%]">
+                        <span className="material-symbols-outlined material-symbols-filled text-[11px]">
                           check_circle
                         </span>
-                        <span>{scan.statusLabel}</span>
+                        <span className="truncate">{scan.statusLabel}</span>
                       </span>
                     </div>
-                    <div className="grid grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
                         onClick={() =>
@@ -1224,31 +1185,18 @@ export function MedicalRecordsScreen({
                             rows: [{ label: 'Clinical Impression', value: scan.statusLabel }],
                           })
                         }
-                        className="h-10 rounded-xl bg-[#00695C] hover:bg-[#00554A] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="h-9 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[14px]">visibility</span>
+                        <span className="material-symbols-outlined text-[13px]">visibility</span>
                         <span>View Scan</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => downloadRecordPdf(scan.title, scan.summary)}
-                        className="h-10 rounded-xl bg-[#EAF3FF] hover:bg-[#dcebfa] text-[#0D1B2A] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="h-9 rounded-xl bg-[#EBF3FC] hover:bg-[#dde9ff] text-[#125db2] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[14px] text-[#1D63B8]">
-                          download
-                        </span>
+                        <span className="material-symbols-outlined text-[13px]">download</span>
                         <span>Download PDF</span>
-                      </button>
-                    </div>
-                    <div className="pt-2 border-t border-[#EEF2F7] flex items-center justify-between text-[11.5px]">
-                      <span className="text-[#64748B] truncate">{scan.facility}</span>
-                      <button
-                        type="button"
-                        onClick={() => onNotify(`Shared "${scan.title}" with ${scan.orderedBy}`)}
-                        className="inline-flex items-center gap-1 font-bold text-[#00695C] hover:underline shrink-0 cursor-pointer"
-                      >
-                        <span className="material-symbols-outlined text-[12px]">share</span>
-                        <span>Share with Doctor</span>
                       </button>
                     </div>
                   </article>
@@ -1266,39 +1214,36 @@ export function MedicalRecordsScreen({
                   {filteredPrescriptions.length} Active
                 </span>
               </div>
-              <div className="space-y-3.5">
+              <div className="space-y-2.5">
                 {filteredPrescriptions.map((rx) => (
                   <article
                     key={rx.id}
-                    className="bg-white rounded-2xl p-4 shadow-[0_2px_12px_rgba(11,43,78,0.05)] border border-[#E5ECF4]/90 space-y-3"
+                    className="bg-white rounded-2xl p-3 shadow-[0_1px_6px_rgba(11,43,78,0.05)] border border-[#E5ECF4]/90 space-y-2"
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-start gap-3 min-w-0">
-                        <div className="w-11 h-11 rounded-2xl bg-[#EEF0FF] border border-[#DCE1FF] text-[#4F46E5] flex items-center justify-center shrink-0">
-                          <span className="material-symbols-outlined text-[17px]">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                        <div className="w-9 h-9 rounded-xl bg-[#EEF0FF] border border-[#DCE1FF] text-[#4F46E5] flex items-center justify-center shrink-0">
+                          <span className="material-symbols-outlined text-[16px]">
                             prescriptions
                           </span>
                         </div>
-                        <div className="min-w-0">
-                          <span className="px-2 py-0.5 rounded-full bg-[#EEF0FF] text-[#4F46E5] text-[11.5px] font-bold uppercase">
-                            E-PRESCRIPTION
-                          </span>
-                          <h4 className="text-[12px] font-bold text-[#0D1B2A] mt-1">
+                        <div className="min-w-0 flex-1">
+                          <h4 className="text-[12px] font-bold text-[#001630] truncate leading-snug">
                             {rx.doctorName}
                           </h4>
-                          <p className="text-[11.5px] text-[#64748B]">
+                          <p className="text-[11.5px] text-[#546882] truncate">
                             {rx.specialty} • {rx.date}
                           </p>
                         </div>
                       </div>
                       {rx.refillDue && (
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#FFF1E6] text-[#C2410C] text-[11.5px] font-bold shrink-0">
+                        <span className="px-2 py-0.5 rounded-full bg-[#FFF1E6] text-[#C2410C] text-[11.5px] font-bold shrink-0 leading-none">
                           Refill Due
                         </span>
                       )}
                     </div>
 
-                    <div className="rounded-xl bg-[#F4F8FB] p-3 space-y-1.5">
+                    <div className="rounded-xl bg-[#F4F8FB] px-2.5 py-2 space-y-1">
                       {rx.medications.map((m) => (
                         <div
                           key={m.name}
@@ -1310,13 +1255,13 @@ export function MedicalRecordsScreen({
                       ))}
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
                         onClick={() => onRequestRefill(rx.id)}
-                        className="h-10 rounded-xl bg-[#00695C] hover:bg-[#00554A] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="h-9 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[14px]">local_pharmacy</span>
+                        <span className="material-symbols-outlined text-[13px]">local_pharmacy</span>
                         <span>{rx.refillDue ? 'Order Refill' : 'Refill Ordered'}</span>
                       </button>
                       <button
@@ -1327,11 +1272,9 @@ export function MedicalRecordsScreen({
                             rx.medications.map((m) => `${m.name} (${m.dosage})`).join('; ')
                           )
                         }
-                        className="h-10 rounded-xl bg-[#EAF3FF] hover:bg-[#dcebfa] text-[#0D1B2A] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="h-9 rounded-xl bg-[#EBF3FC] hover:bg-[#dde9ff] text-[#125db2] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[14px] text-[#1D63B8]">
-                          download
-                        </span>
+                        <span className="material-symbols-outlined text-[13px]">download</span>
                         <span>Download Rx</span>
                       </button>
                     </div>
@@ -1350,39 +1293,37 @@ export function MedicalRecordsScreen({
                   {filteredDischarges.length} Summary
                 </span>
               </div>
-              <div className="space-y-3.5">
+              <div className="space-y-2.5">
                 {filteredDischarges.map((ds) => (
                   <article
                     key={ds.id}
-                    className="bg-white rounded-2xl p-4 shadow-[0_2px_12px_rgba(11,43,78,0.05)] border border-[#E5ECF4]/90 space-y-3"
+                    className="bg-white rounded-2xl p-3 shadow-[0_1px_6px_rgba(11,43,78,0.05)] border border-[#E5ECF4]/90 space-y-2"
                   >
-                    <div className="flex items-start gap-3">
-                      <div className="w-11 h-11 rounded-2xl bg-[#FFF7E6] border border-[#FDE68A] text-[#D97706] flex items-center justify-center shrink-0">
-                        <span className="material-symbols-outlined text-[17px]">
+                    <div className="flex items-start gap-2.5">
+                      <div className="w-9 h-9 rounded-xl bg-[#FFF7E6] border border-[#FDE68A] text-[#D97706] flex items-center justify-center shrink-0">
+                        <span className="material-symbols-outlined text-[16px]">
                           assignment_turned_in
                         </span>
                       </div>
                       <div className="min-w-0 flex-1">
-                        <span className="px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#B45309] text-[11.5px] font-bold uppercase">
-                          {ds.subTag}
-                        </span>
-                        <h4 className="text-[12px] font-bold text-[#0D1B2A] mt-1">{ds.title}</h4>
-                        <p className="text-[11.5px] text-[#64748B]">Attending: {ds.orderedBy}</p>
+                        <h4 className="text-[12px] font-bold text-[#001630] leading-snug truncate">
+                          {ds.title}
+                        </h4>
+                        <p className="text-[11.5px] text-[#546882] truncate">
+                          {ds.orderedBy} • {ds.date}
+                        </p>
                       </div>
                     </div>
-                    <div className="flex items-center flex-wrap gap-2">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EAF3FF] text-[#1D63B8] text-[11.5px] font-semibold">
-                        <span className="material-symbols-outlined text-[10px]">schedule</span>
-                        <span>{ds.date}</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11.5px] font-semibold">
-                        <span className="material-symbols-outlined material-symbols-filled text-[10px]">
+                    <div className="flex items-center justify-between gap-2 text-[11.5px]">
+                      <span className="text-[#546882] truncate">{ds.subTag}</span>
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E3F6F0] text-[#046C4E] font-semibold shrink-0 leading-none">
+                        <span className="material-symbols-outlined material-symbols-filled text-[11px]">
                           check_circle
                         </span>
                         <span>{ds.statusLabel}</span>
                       </span>
                     </div>
-                    <div className="grid grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
                         onClick={() =>
@@ -1398,19 +1339,17 @@ export function MedicalRecordsScreen({
                             ],
                           })
                         }
-                        className="h-10 rounded-xl bg-[#00695C] hover:bg-[#00554A] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="h-9 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[14px]">visibility</span>
+                        <span className="material-symbols-outlined text-[13px]">visibility</span>
                         <span>View Summary</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => downloadRecordPdf(ds.title, ds.summary)}
-                        className="h-10 rounded-xl bg-[#EAF3FF] hover:bg-[#dcebfa] text-[#0D1B2A] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="h-9 rounded-xl bg-[#EBF3FC] hover:bg-[#dde9ff] text-[#125db2] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[14px] text-[#1D63B8]">
-                          download
-                        </span>
+                        <span className="material-symbols-outlined text-[13px]">download</span>
                         <span>Download PDF</span>
                       </button>
                     </div>

@@ -275,21 +275,21 @@ export function BookTestPackagesScreen({
   const renderCategoryIcon = (category: Exclude<DiagnosticCategory, 'all'>) => {
     if (category === 'packages') {
       return (
-        <div className="w-10 h-10 rounded-xl bg-[#FFF7E6] border border-[#FDE68A]/80 text-[#D97706] flex items-center justify-center shrink-0">
-          <span className="material-symbols-outlined text-[17px]">inventory_2</span>
+        <div className="w-9 h-9 rounded-xl bg-[#FFF7E6] border border-[#FDE68A]/80 text-[#D97706] flex items-center justify-center shrink-0">
+          <span className="material-symbols-outlined text-[16px]">inventory_2</span>
         </div>
       );
     }
     if (category === 'profile') {
       return (
-        <div className="w-10 h-10 rounded-xl bg-[#EEF0FF] border border-[#DCE1FF] text-[#4F46E5] flex items-center justify-center shrink-0">
-          <span className="material-symbols-outlined text-[17px]">monitor_heart</span>
+        <div className="w-9 h-9 rounded-xl bg-[#EEF0FF] border border-[#DCE1FF] text-[#4F46E5] flex items-center justify-center shrink-0">
+          <span className="material-symbols-outlined text-[16px]">monitor_heart</span>
         </div>
       );
     }
     return (
-      <div className="w-10 h-10 rounded-xl bg-[#EBF3FC] border border-[#D8E3EF] text-[#125db2] flex items-center justify-center shrink-0">
-        <span className="material-symbols-outlined text-[17px]">science</span>
+      <div className="w-9 h-9 rounded-xl bg-[#EBF3FC] border border-[#D8E3EF] text-[#125db2] flex items-center justify-center shrink-0">
+        <span className="material-symbols-outlined text-[16px]">science</span>
       </div>
     );
   };
@@ -576,50 +576,47 @@ export function BookTestPackagesScreen({
               </button>
             </div>
           ) : (
-            <div className="space-y-3.5">
+            <div className="space-y-2.5">
               {filteredItems.map((item) => {
                 const isAdded = selectedIds.includes(item.id);
                 return (
                   <article
                     key={item.id}
-                    className="bg-white rounded-2xl p-3.5 shadow-[0_1px_8px_rgba(11,43,78,0.05)] border border-[#D8E3EF]/85 space-y-2.5"
+                    className="bg-white rounded-2xl p-3 shadow-[0_1px_6px_rgba(11,43,78,0.05)] border border-[#D8E3EF]/85 space-y-2"
                   >
-                    {/* Top Row: Icon + Badges + Title + Subtitle */}
-                    <div className="flex items-start gap-3">
+                    {/* Top Row: Icon + Title + Tag */}
+                    <div className="flex items-start gap-2.5">
                       {renderCategoryIcon(item.category)}
                       <div className="min-w-0 flex-1">
-                        <div className="flex items-center flex-wrap gap-1.5">
+                        <div className="flex items-start justify-between gap-2">
+                          <h3 className="text-[12.5px] font-bold text-[#001630] leading-snug line-clamp-1 min-w-0">
+                            {item.title}
+                          </h3>
                           <span
-                            className={`px-2 py-0.5 rounded-full text-[11.5px] font-bold uppercase tracking-wide ${tagClasses(
+                            className={`px-2 py-0.5 rounded-full text-[11.5px] font-bold uppercase tracking-wide shrink-0 leading-none ${tagClasses(
                               item.tagStyle
                             )}`}
                           >
                             {item.tagLabel}
                           </span>
-                          <span className="px-2 py-0.5 rounded-full bg-[#F5F8FC] border border-[#D8E3EF]/60 text-[#546882] text-[11.5px] font-semibold whitespace-nowrap">
-                            {item.parametersCount} Params
-                          </span>
                         </div>
-                        <h3 className="text-[12.5px] font-bold text-[#001630] leading-snug mt-1">
-                          {item.title}
-                        </h3>
-                        <p className="text-[11.5px] text-[#546882] mt-0.5 line-clamp-1">
-                          {item.subtitle}
+                        <p className="text-[11.5px] text-[#546882] mt-0.5 truncate">
+                          {item.parametersCount} Params • {item.subtitle}
                         </p>
                       </div>
                     </div>
 
-                    {/* Feature Chips */}
-                    <div className="flex items-center flex-wrap gap-1.5">
+                    {/* Compact Inline Meta Strip */}
+                    <div className="flex items-center flex-wrap gap-x-3 gap-y-1 text-[11.5px] font-medium text-[#546882]">
                       {item.noFastingRequired ? (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E6F7EF] text-[#046C4E] text-[11.5px] font-semibold">
-                          <span className="material-symbols-outlined text-[11px]">check_circle</span>
+                        <span className="inline-flex items-center gap-1 text-[#046C4E]">
+                          <span className="material-symbols-outlined text-[12px]">check_circle</span>
                           <span>No Fasting</span>
                         </span>
                       ) : (
                         item.homeCollection && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E6F7EF] text-[#046C4E] text-[11.5px] font-semibold">
-                            <span className="material-symbols-outlined text-[11px]">
+                          <span className="inline-flex items-center gap-1 text-[#046C4E]">
+                            <span className="material-symbols-outlined text-[12px]">
                               home_health
                             </span>
                             <span>Home Visit</span>
@@ -627,44 +624,39 @@ export function BookTestPackagesScreen({
                         )
                       )}
 
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EBF3FC] text-[#125db2] text-[11.5px] font-semibold">
-                        <span className="material-symbols-outlined text-[11px]">schedule</span>
+                      <span className="inline-flex items-center gap-1 text-[#125db2]">
+                        <span className="material-symbols-outlined text-[12px]">schedule</span>
                         <span>{item.reportTime}</span>
                       </span>
 
                       {item.fastingLabel && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FFF1E6] text-[#C2410C] text-[11.5px] font-semibold">
-                          <span className="material-symbols-outlined text-[11px]">restaurant</span>
+                        <span className="inline-flex items-center gap-1 text-[#C2410C]">
+                          <span className="material-symbols-outlined text-[12px]">restaurant</span>
                           <span>{item.fastingLabel}</span>
                         </span>
                       )}
                     </div>
 
                     {/* Price & Add/Added Action Row */}
-                    <div className="rounded-xl bg-[#F5F8FC] border border-[#D8E3EF]/60 px-3 py-2.5 flex items-center justify-between gap-2.5">
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center flex-wrap gap-1.5">
-                          <span className="text-[14px] font-extrabold text-[#001630] tabular-nums leading-none">
-                            ₹{item.offerPrice.toLocaleString('en-IN')}
+                    <div className="pt-2 border-t border-[#D8E3EF]/60 flex items-center justify-between gap-2.5">
+                      <div className="flex items-center flex-wrap gap-1.5 min-w-0">
+                        <span className="text-[14px] font-extrabold text-[#001630] tabular-nums leading-none">
+                          ₹{item.offerPrice.toLocaleString('en-IN')}
+                        </span>
+                        <span className="text-[11.5px] font-medium text-[#64748B] line-through tabular-nums">
+                          ₹{item.originalPrice.toLocaleString('en-IN')}
+                        </span>
+                        {item.discountBadge && (
+                          <span className="px-1.5 py-0.5 rounded-full bg-[#127A48]/12 text-[#127A48] text-[11.5px] font-bold leading-none">
+                            {item.discountBadge}
                           </span>
-                          <span className="text-[11.5px] font-medium text-[#64748B] line-through tabular-nums">
-                            ₹{item.originalPrice.toLocaleString('en-IN')}
-                          </span>
-                          {item.discountBadge && (
-                            <span className="px-1.5 py-0.5 rounded-full bg-[#127A48]/12 text-[#127A48] text-[11.5px] font-bold">
-                              {item.discountBadge}
-                            </span>
-                          )}
-                        </div>
-                        <p className="text-[11.5px] text-[#546882] font-medium mt-0.5 truncate">
-                          {item.footnote}
-                        </p>
+                        )}
                       </div>
 
                       <button
                         type="button"
                         onClick={() => toggleSelect(item.id)}
-                        className={`h-9 min-w-[84px] px-3 rounded-xl text-[11.5px] font-semibold flex items-center justify-center gap-1 transition-all active:scale-95 shrink-0 cursor-pointer ${
+                        className={`h-8 min-w-[78px] px-3 rounded-xl text-[11.5px] font-semibold flex items-center justify-center gap-1 transition-all active:scale-95 shrink-0 cursor-pointer ${
                           isAdded
                             ? 'bg-[#EBF3FC] text-[#125db2] border border-[#125db2]/40'
                             : 'bg-[#125db2] hover:bg-[#0f4f99] text-white shadow-xs'
@@ -907,460 +899,153 @@ export function LabBookingConfirmedScreen({
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F7FB] text-[#0b1c31] flex flex-col">
+    <div className="min-h-screen bg-[#F5F8FC] text-[#0b1c31] flex flex-col">
       {/* Top Sticky Header */}
-      <header className="sticky top-0 inset-x-0 z-40 bg-[#f9f9ff]/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
-        <div className="max-w-5xl mx-auto h-16 px-5 flex items-center justify-between gap-2">
+      <header className="sticky top-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#D8E3EF]/80">
+        <div className="max-w-md mx-auto h-14 px-4 flex items-center justify-between gap-2">
           <button
             type="button"
             aria-label="Return to Home"
             onClick={() => onNavigate('dashboard')}
-            className="w-11 h-11 -ml-1.5 flex items-center justify-center rounded-full text-[#001630] hover:bg-[#EBF3FC] active:scale-95 transition-all cursor-pointer"
+            className="w-9 h-9 -ml-1 flex items-center justify-center rounded-full text-[#001630] hover:bg-[#EBF3FC] active:scale-95 transition-all cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[19px]">close</span>
+            <span className="material-symbols-outlined text-[18px]">close</span>
           </button>
-          <h1 className="flex-1 text-center text-[14.5px] font-semibold text-[#001630] tracking-tight truncate">
+          <h1 className="flex-1 text-center text-[14px] font-bold text-[#001630] tracking-tight truncate">
             Booking Confirmed
           </h1>
-          <div className="w-8 h-8 rounded-full bg-[#00695C] flex items-center justify-center shadow-sm">
+          <div className="w-8 h-8 rounded-full bg-[#125db2] flex items-center justify-center shadow-xs shrink-0">
             <span className="material-symbols-outlined text-white text-[14px]">biotech</span>
           </div>
         </div>
       </header>
 
-      <main className="flex-1 w-full max-w-5xl mx-auto px-5 pt-4 pb-10">
-        {/* Success Celebration Banner */}
-        <section className="flex flex-col items-center text-center pt-2 pb-6">
-          <div className="relative flex items-center justify-center w-20 h-20 mb-3.5">
-            <div className="absolute inset-0 rounded-full bg-[#057A55]/10 animate-ping opacity-75" />
-            <div className="absolute -inset-2 rounded-full bg-[#057A55]/15 blur-sm" />
-            <div className="relative z-10 flex items-center justify-center w-16 h-16 rounded-full bg-[#057A55] text-white shadow-lg shadow-[#057A55]/30">
-              <span className="material-symbols-outlined material-symbols-filled text-[27px]">
-                check
-              </span>
-            </div>
-            <div className="absolute -bottom-1 -right-1 z-20 flex items-center justify-center w-7 h-7 rounded-full bg-white shadow-sm">
-              <span className="material-symbols-outlined material-symbols-filled text-[14px] text-[#00695C]">
-                verified
-              </span>
-            </div>
+      <main className="flex-1 w-full max-w-md mx-auto px-5 py-6 flex flex-col gap-4">
+        {/* Compact Success Header */}
+        <section className="flex flex-col items-center text-center pt-1">
+          <div className="w-14 h-14 rounded-full bg-[#127A48] text-white flex items-center justify-center shadow-md shadow-[#127A48]/25 mb-3">
+            <span className="material-symbols-outlined material-symbols-filled text-[24px]">
+              check
+            </span>
           </div>
-
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#057A55]/10 text-[#046C4E] text-[11.5px] font-semibold mb-2 tabular-nums">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#057A55] animate-pulse" />
-            Payment Successful • ₹{booking.totalPaid.toLocaleString('en-IN')} Verified
-          </span>
-          <h2 className="text-[21px] font-bold text-[#001630] tracking-tight">
+          <h2 className="text-[18px] font-bold text-[#001630] tracking-tight">
             Lab Booking Confirmed!
           </h2>
-          <p className="text-[11.5px] text-[#546882] mt-1 max-w-[350px]">
-            Your {booking.collectionType === 'home' ? 'home sample collection' : 'NABL hospital lab'}{' '}
-            slot has been reserved. Digital sample slip sent via WhatsApp &amp; SMS.
+          <p className="text-[11.5px] text-[#546882] mt-1">
+            {booking.collectionType === 'home' ? 'Home collection' : 'NABL hospital lab'} reserved •{' '}
+            <span className="text-[#127A48] font-bold tabular-nums">
+              ₹{booking.totalPaid.toLocaleString('en-IN')} Paid
+            </span>
           </p>
         </section>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          {/* Left: Boarding Pass Style Digital Diagnostics Pass */}
-          <section className="lg:col-span-6">
-            <div className="relative overflow-hidden rounded-2xl bg-white shadow-md">
-              <div className="p-4 bg-gradient-to-br from-[#001630] via-[#063242] to-[#00695C] text-white">
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-lg bg-white/15 flex items-center justify-center">
-                      <span className="material-symbols-outlined text-[14px] text-white">
-                        biotech
-                      </span>
-                    </div>
-                    <div>
-                      <p className="text-[11.5px] font-semibold leading-tight tracking-tight">
-                        Woodlands Diagnostics
-                      </p>
-                      <p className="text-[11.5px] font-bold text-white/75">
-                        NABL Accredited Lab •{' '}
-                        {booking.collectionType === 'home' ? 'Home Collection Pass' : 'Lab E-Token'}
-                      </p>
-                    </div>
-                  </div>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#057A55] text-white text-[11.5px] font-bold tracking-wide uppercase">
-                    {booking.status}
-                  </span>
-                </div>
+        {/* Compact Summary Card */}
+        <section className="bg-white rounded-2xl overflow-hidden shadow-md border border-[#D8E3EF]/80">
+          <div className="px-4 py-3 bg-gradient-to-br from-[#001630] to-[#125db2] text-white flex items-center justify-between gap-2">
+            <div>
+              <p className="text-[11.5px] text-white/75 uppercase tracking-wider font-semibold">
+                Sample Pass ID
+              </p>
+              <p className="text-[18px] font-bold tracking-tight tabular-nums">
+                {samplePassCode}
+              </p>
+            </div>
+            <div className="text-right">
+              <span className="inline-block px-2 py-0.5 rounded-full bg-white/20 text-white text-[11.5px] font-bold uppercase">
+                {booking.status}
+              </span>
+              <p className="text-[11.5px] text-white/80 font-mono mt-1">Ref: {booking.ref}</p>
+            </div>
+          </div>
 
-                <div className="flex items-end justify-between mt-3 bg-white/10 rounded-xl px-3 py-2.5">
-                  <div>
-                    <p className="text-[11.5px] text-white/75 uppercase tracking-wider font-bold">
-                      Sample Pass ID
-                    </p>
-                    <p className="text-[19px] font-bold tracking-tight text-white tabular-nums">
-                      {samplePassCode}
-                    </p>
-                  </div>
-                  <div className="text-right">
-                    <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold px-2.5 py-1 rounded-full bg-white/15 text-white">
-                      <span className="material-symbols-outlined text-[11px]">
-                        {booking.collectionType === 'home' ? 'home_health' : 'domain'}
-                      </span>
-                      {booking.collectionType === 'home' ? 'Home Phlebotomist' : 'Priority Lab Desk'}
-                    </span>
-                    <p className="text-[11.5px] text-white/75 mt-1 font-mono">Ref: {booking.ref}</p>
-                  </div>
-                </div>
+          <div className="p-4 flex flex-col gap-3">
+            <div className="flex items-center gap-3">
+              <div
+                className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 ${categoryMeta.box}`}
+              >
+                <span className="material-symbols-outlined text-[18px]">{categoryMeta.icon}</span>
               </div>
-
-              {/* Ticket Notch Divider */}
-              <div className="relative flex items-center bg-white py-1">
-                <div className="w-3.5 h-7 rounded-r-full bg-[#F4F7FB] -ml-1" />
-                <div className="flex-1 border-t-2 border-dashed border-[#D8E3EF] mx-2" />
-                <div className="w-3.5 h-7 rounded-l-full bg-[#F4F7FB] -mr-1" />
-              </div>
-
-              {/* Booked Tests / Packages & Patient Details */}
-              <div className="px-4 pb-4 bg-white">
-                <div className="flex items-start gap-3 pt-1 pb-3">
-                  <div
-                    className={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 ${categoryMeta.box}`}
-                  >
-                    <span className="material-symbols-outlined text-[19px]">
-                      {categoryMeta.icon}
-                    </span>
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <p className="text-[12.5px] text-[#001630] font-semibold leading-snug">
-                        {booking.title}
-                      </p>
-                      <span className="material-symbols-outlined material-symbols-filled text-[#057A55] text-[13px] shrink-0">
-                        verified
-                      </span>
-                    </div>
-                    <p className="text-[11.5px] text-[#546882] mt-0.5">
-                      {categoryMeta.badge} • {totalParams} Parameters Included
-                    </p>
-                    <div className="flex items-center gap-1.5 mt-1 text-[11.5px] text-[#046C4E] font-medium">
-                      <span className="material-symbols-outlined text-[12px]">
-                        {booking.collectionType === 'home' ? 'home_health' : 'location_on'}
-                      </span>
-                      <span>{booking.locationLabel}</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Included Items List */}
-                <div className="rounded-xl bg-[#F4F8FB] border border-[#E5ECF4] p-3 mb-3 space-y-1.5">
-                  <p className="text-[11.5px] font-bold uppercase tracking-wider text-[#64748B]">
-                    Booked Tests &amp; Packages ({booking.items.length})
-                  </p>
-                  {booking.items.map((item) => (
-                    <div
-                      key={item.id}
-                      className="flex items-center justify-between gap-2 text-[11.5px]"
-                    >
-                      <span className="font-semibold text-[#001630] truncate">
-                        • {item.title}{' '}
-                        <span className="text-[11.5px] font-normal text-[#64748B]">
-                          ({item.parametersCount} params)
-                        </span>
-                      </span>
-                      <span className="text-[11.5px] font-semibold text-[#1D63B8] shrink-0">
-                        {item.reportTime}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="grid grid-cols-2 gap-2 p-3 rounded-xl bg-[#EBF3FC] mb-3">
-                  <div className="min-w-0">
-                    <p className="text-[11.5px] font-bold text-[#125db2] uppercase">
-                      Collection Date
-                    </p>
-                    <p className="text-[11.5px] text-[#001630] font-semibold mt-0.5 truncate">
-                      {booking.dateLabel}
-                    </p>
-                    <span className="text-[11.5px] text-[#127A48] font-medium">Confirmed</span>
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[11.5px] font-bold text-[#125db2] uppercase">Time Slot</p>
-                    <p className="text-[11.5px] text-[#001630] font-semibold mt-0.5 tabular-nums truncate">
-                      {booking.timeSlot}
-                    </p>
-                    <span className="text-[11.5px] text-[#546882] truncate block">
-                      {booking.collectionType === 'home' ? 'Doorstep Collection' : 'Lab Reporting'}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#EBF3FC] mb-3.5">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <div className="w-8 h-8 rounded-full bg-[#001630] flex items-center justify-center text-white shrink-0">
-                      <span className="material-symbols-outlined text-[13px]">person</span>
-                    </div>
-                    <div className="truncate">
-                      <p className="text-[11.5px] text-[#001630] font-semibold truncate">
-                        {booking.patient.name}
-                      </p>
-                      <p className="text-[11.5px] text-[#546882]">
-                        UHID:{' '}
-                        <span className="font-medium text-[#001630] font-mono">
-                          {booking.patient.uhid}
-                        </span>{' '}
-                        • {booking.patient.relation}
-                      </p>
-                    </div>
-                  </div>
-                  <span className="shrink-0 text-[11.5px] px-2 py-0.5 rounded-full bg-[#00695C]/10 text-[#00695C] font-semibold">
-                    {booking.collectionType === 'home' ? 'Home Visit' : 'Hospital Visit'}
-                  </span>
-                </div>
-
-                {/* Scannable Lab Sample QR */}
-                <div className="flex flex-col items-center justify-center p-3 rounded-xl bg-[#F4F8FB]">
-                  <div className="bg-white p-2 rounded-lg shadow-sm mb-1.5">
-                    <svg className="w-28 h-28 text-[#001630]" fill="currentColor" viewBox="0 0 100 100">
-                      <rect height="26" rx="4" width="26" x="5" y="5" />
-                      <rect fill="#FFFFFF" height="18" rx="2" width="18" x="9" y="9" />
-                      <rect height="10" rx="1" width="10" x="13" y="13" />
-                      <rect height="26" rx="4" width="26" x="69" y="5" />
-                      <rect fill="#FFFFFF" height="18" rx="2" width="18" x="73" y="9" />
-                      <rect height="10" rx="1" width="10" x="77" y="13" />
-                      <rect height="26" rx="4" width="26" x="5" y="69" />
-                      <rect fill="#FFFFFF" height="18" rx="2" width="18" x="9" y="73" />
-                      <rect height="10" rx="1" width="10" x="13" y="77" />
-                      <rect height="5" width="5" x="36" y="8" />
-                      <rect height="5" width="5" x="45" y="8" />
-                      <rect height="5" width="5" x="56" y="8" />
-                      <rect height="4" width="14" x="36" y="18" />
-                      <rect height="6" width="6" x="54" y="18" />
-                      <rect height="4" width="20" x="40" y="27" />
-                      <rect height="5" width="8" x="8" y="38" />
-                      <rect height="4" width="12" x="20" y="38" />
-                      <rect fill="#00695C" height="8" width="10" x="36" y="38" />
-                      <rect height="6" width="14" x="50" y="36" />
-                      <rect height="6" width="8" x="68" y="38" />
-                      <rect height="4" width="12" x="80" y="38" />
-                      <rect height="5" width="16" x="8" y="48" />
-                      <rect height="10" width="6" x="28" y="48" />
-                      <rect fill="#00695C" height="8" width="8" x="40" y="50" />
-                      <rect height="5" width="18" x="52" y="48" />
-                      <rect height="6" width="18" x="74" y="48" />
-                      <rect height="6" width="8" x="8" y="58" />
-                      <rect height="4" width="12" x="20" y="62" />
-                      <rect height="6" width="16" x="46" y="62" />
-                      <rect height="10" width="6" x="68" y="58" />
-                      <rect height="8" width="14" x="78" y="60" />
-                      <rect height="8" width="8" x="36" y="74" />
-                      <rect height="5" width="14" x="48" y="72" />
-                      <rect height="8" width="6" x="66" y="74" />
-                      <rect height="5" width="16" x="76" y="72" />
-                      <rect height="6" width="18" x="36" y="86" />
-                      <rect height="8" width="8" x="58" y="84" />
-                      <rect height="6" width="22" x="70" y="86" />
-                    </svg>
-                  </div>
-                  <p className="text-[11.5px] text-[#001630] font-semibold flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[11px] text-[#00695C]">
-                      qr_code_scanner
-                    </span>
-                    {booking.collectionType === 'home'
-                      ? 'Show QR Pass to Phlebotomist for Barcode Tagging'
-                      : 'Scan at NABL Lab Kiosk for Zero-Queue Sample Collection'}
-                  </p>
-                  <p className="text-[11.5px] text-[#546882]">
-                    Auto-linked to UHID {booking.patient.uhid} &amp; Digital Reports
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2 mt-3">
-                  <button
-                    type="button"
-                    onClick={handleSaveLabPass}
-                    className="h-10 rounded-xl bg-[#EBF3FC] hover:bg-[#dde9ff] text-[#125db2] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer"
-                  >
-                    <span className="material-symbols-outlined text-[14px]">download</span>
-                    Save Lab Pass
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleAddCalendar}
-                    className="h-10 rounded-xl bg-[#EBF3FC] hover:bg-[#dde9ff] text-[#125db2] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer"
-                  >
-                    <span className="material-symbols-outlined text-[14px]">event</span>
-                    Add to Calendar
-                  </button>
-                </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-[12.5px] text-[#001630] font-bold truncate">{booking.title}</p>
+                <p className="text-[11.5px] text-[#546882] truncate">
+                  {categoryMeta.badge} • {totalParams} Params
+                </p>
               </div>
             </div>
-          </section>
 
-          {/* Right: Sample Preparation, Payment Receipt, Support & Primary CTAs */}
-          <div className="lg:col-span-6 flex flex-col gap-5">
-            {/* Sample Preparation Guidance */}
-            <section className="rounded-2xl bg-white p-4 shadow-sm">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-[#EFFAF5] text-[#046C4E] flex items-center justify-center">
-                    <span className="material-symbols-outlined text-[16px]">science</span>
-                  </div>
-                  <div>
-                    <h3 className="text-[11.5px] font-semibold text-[#001630]">
-                      Sample Preparation Guidance
-                    </h3>
-                    <p className="text-[11.5px] text-[#546882]">{booking.locationLabel}</p>
-                  </div>
-                </div>
-                <span className="text-[11.5px] text-[#B45309] bg-[#B45309]/10 px-2 py-0.5 rounded-full font-semibold">
-                  Important
+            <div className="grid grid-cols-2 gap-2 p-2.5 rounded-xl bg-[#eff3ff]">
+              <div className="min-w-0">
+                <p className="text-[11.5px] font-semibold text-[#546882]">Collection Slot</p>
+                <p className="text-[11.5px] text-[#001630] font-bold mt-0.5 tabular-nums truncate">
+                  {booking.dateLabel}
+                </p>
+                <p className="text-[11.5px] text-[#125db2] font-semibold tabular-nums truncate">
+                  {booking.timeSlot}
+                </p>
+              </div>
+              <div className="min-w-0">
+                <p className="text-[11.5px] font-semibold text-[#546882]">Patient</p>
+                <p className="text-[11.5px] text-[#001630] font-bold mt-0.5 truncate">
+                  {booking.patient.name}
+                </p>
+                <p className="text-[11.5px] text-[#546882] font-mono truncate">
+                  {booking.patient.uhid}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between text-[11.5px] pt-2 border-t border-dashed border-[#D8E3EF]">
+              <span className="text-[#546882] flex items-center gap-1 min-w-0">
+                <span className="material-symbols-outlined text-[12px] text-[#125db2]">
+                  {booking.collectionType === 'home' ? 'home_health' : 'location_on'}
                 </span>
-              </div>
-              <div className="space-y-2.5">
-                <div className="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#F4F8FB]">
-                  <div className="w-6 h-6 rounded-full bg-[#00695C]/10 text-[#00695C] flex items-center justify-center shrink-0 mt-0.5">
-                    <span className="material-symbols-outlined text-[11px]">restaurant</span>
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[11.5px] text-[#001630] font-semibold">
-                      Fasting &amp; Hydration Note
-                    </p>
-                    <p className="text-[11.5px] text-[#546882]">
-                      {booking.primaryCategory === 'test' &&
-                      booking.items.every(
-                        (i) => i.id === 'test-hba1c' || i.id === 'test-cbc'
-                      )
-                        ? 'No fasting required for these lab tests. Stay well hydrated before sample collection.'
-                        : '10 hrs overnight fasting is recommended for accurate Lipid & Metabolic values. Plain drinking water is permitted.'}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#F4F8FB]">
-                  <div className="w-6 h-6 rounded-full bg-[#00695C]/10 text-[#00695C] flex items-center justify-center shrink-0 mt-0.5">
-                    <span className="material-symbols-outlined text-[11px]">verified_user</span>
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[11.5px] text-[#001630] font-semibold">
-                      {booking.collectionType === 'home'
-                        ? 'Certified Home Phlebotomist Visit'
-                        : 'NABL Automated Lab Processing'}
-                    </p>
-                    <p className="text-[11.5px] text-[#546882]">
-                      {booking.collectionType === 'home'
-                        ? 'Our technician will call 15 mins prior to arrival with temperature-controlled vacutainers. Reports auto-sync to Lab Reports.'
-                        : 'Walk straight to the Diagnostics Priority Desk with your QR pass. Verified PDF reports auto-sync to Lab Reports.'}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* Payment Receipt */}
-            <section className="rounded-2xl bg-white p-4 shadow-sm">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-[#057A55]/15 text-[#046C4E] flex items-center justify-center">
-                    <span className="material-symbols-outlined text-[16px]">receipt_long</span>
-                  </div>
-                  <div>
-                    <h3 className="text-[11.5px] font-semibold text-[#001630]">Payment Receipt</h3>
-                    <p className="text-[11.5px] text-[#546882] font-mono">TXN: {booking.txnId}</p>
-                  </div>
-                </div>
-                <span className="text-[11.5px] px-2 py-0.5 rounded-full bg-[#057A55]/15 text-[#046C4E] font-semibold">
-                  Paid in Full
-                </span>
-              </div>
-
-              <div className="space-y-2 text-[11.5px] py-2">
-                {booking.items.map((item) => (
-                  <div key={item.id} className="flex items-center justify-between gap-2 text-[#546882]">
-                    <span className="truncate">{item.title}</span>
-                    <span className="font-medium text-[#001630] tabular-nums shrink-0">
-                      ₹{item.offerPrice.toLocaleString('en-IN')}.00
-                    </span>
-                  </div>
-                ))}
-                <div className="flex items-center justify-between text-[#546882]">
-                  <span>
-                    {booking.collectionType === 'home'
-                      ? 'Home Sample Collection Fee'
-                      : 'Lab Registration & Barcode Fee'}
-                  </span>
-                  <span className="text-[11.5px] text-[#057A55] font-semibold uppercase">Free</span>
-                </div>
-                <div className="flex items-center justify-between text-[#546882]">
-                  <span>Applicable Taxes &amp; GST</span>
-                  <span className="font-medium text-[#001630] tabular-nums">₹0.00</span>
-                </div>
-                <div className="flex items-center justify-between pt-2 border-t border-dashed border-[#D8E3EF] font-semibold text-[#001630]">
-                  <span>Total Paid</span>
-                  <span className="text-[13px] font-bold text-[#005A52] tabular-nums">
-                    ₹{booking.totalPaid.toLocaleString('en-IN')}.00
-                  </span>
-                </div>
-              </div>
-
-              <div className="mt-3 pt-3 border-t border-[#D8E3EF] space-y-2">
-                <div className="flex items-center justify-between text-[11.5px]">
-                  <div className="flex items-center gap-1.5 text-[#546882]">
-                    <span className="material-symbols-outlined text-[14px] text-[#00695C]">
-                      account_balance_wallet
-                    </span>
-                    <span>
-                      {booking.paidViaWallet ? 'Paid via WalleTree 1-Tap' : 'Paid via UPI / Card'}
-                    </span>
-                  </div>
-                  <span className="text-[11.5px] text-[#001630] font-medium tabular-nums">
-                    Bal: ₹{walletBalance.toLocaleString('en-IN')}
-                  </span>
-                </div>
-                <div className="text-[11.5px] font-mono text-[#546882]">
-                  <span>Invoice No: {booking.invoiceNo}</span>
-                </div>
-              </div>
-            </section>
-
-            {/* Support */}
-            <section className="flex items-center justify-between p-3.5 rounded-2xl bg-[#EFFAF5] border border-[#057A55]/15">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-full bg-white flex items-center justify-center text-[#00695C] shadow-xs">
-                  <span className="material-symbols-outlined text-[16px]">headset_mic</span>
-                </div>
-                <div>
-                  <p className="text-[11.5px] text-[#001630] font-semibold">
-                    Need to Reschedule Sample Slot?
-                  </p>
-                  <p className="text-[11.5px] text-[#546882]">NABL Lab Desk: +91 33 2456 7099</p>
-                </div>
-              </div>
-              <a
-                href="tel:+913324567099"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNotify('Calling Woodlands NABL Lab Desk (+91 33 2456 7099)');
-                }}
-                className="h-9 px-3 rounded-lg bg-white text-[#00695C] flex items-center justify-center shadow-xs hover:bg-[#E3F6F0] transition-colors"
-              >
-                <span className="material-symbols-outlined text-[13px]">call</span>
-              </a>
-            </section>
-
-            {/* Primary CTAs */}
-            <section className="space-y-2.5">
-              <button
-                type="button"
-                onClick={() => onNavigate('bookings-hub')}
-                className="w-full h-[50px] rounded-xl bg-[#00695C] hover:bg-[#00554A] text-white text-[11.5px] font-semibold flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.99] cursor-pointer"
-              >
-                <span className="material-symbols-outlined text-[16px]">calendar_today</span>
-                <span>Go to My Bookings</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('dashboard')}
-                className="w-full h-11 rounded-xl bg-white hover:bg-[#EFFAF5] text-[#001630] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-[0.99] cursor-pointer"
-              >
-                <span className="material-symbols-outlined text-[14px]">home</span>
-                <span>Back to Home Dashboard</span>
-              </button>
-            </section>
+                <span className="truncate">{booking.locationLabel}</span>
+              </span>
+              <span className="text-[#546882] tabular-nums shrink-0 ml-2">
+                Bal: ₹{walletBalance.toLocaleString('en-IN')}
+              </span>
+            </div>
           </div>
+        </section>
+
+        {/* Secondary Actions */}
+        <div className="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onClick={handleSaveLabPass}
+            className="h-10 rounded-xl bg-white border border-[#D8E3EF] hover:bg-[#eff3ff] text-[#001630] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-[13px] text-[#125db2]">download</span>
+            Save Pass
+          </button>
+          <button
+            type="button"
+            onClick={handleAddCalendar}
+            className="h-10 rounded-xl bg-white border border-[#D8E3EF] hover:bg-[#eff3ff] text-[#001630] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-[13px] text-[#125db2]">event</span>
+            Add Calendar
+          </button>
+        </div>
+
+        {/* Primary CTAs */}
+        <div className="flex flex-col gap-2 pt-1">
+          <button
+            type="button"
+            onClick={() => onNavigate('bookings-hub')}
+            className="w-full h-11 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white text-[11.5px] font-semibold flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.99] cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-[14px]">calendar_today</span>
+            <span>My Bookings</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('dashboard')}
+            className="w-full h-10 rounded-xl bg-[#EBF3FC] hover:bg-[#dde9ff] text-[#125db2] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 transition-all active:scale-[0.99] cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-[14px]">home</span>
+            <span>Back to Home</span>
+          </button>
         </div>
       </main>
     </div>

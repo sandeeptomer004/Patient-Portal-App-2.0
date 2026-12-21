@@ -63,11 +63,16 @@
   input[type="number"] {
     -moz-appearance: textfield;
   }
+  .material-symbols-outlined,
+  .material-symbols-filled {
+    font-size: 20px;
+  }
 }
 
 .material-symbols-outlined {
   font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 0, "opsz" 24;
   user-select: none;
+  font-size: revert-layer;
   line-height: 1;
   display: inline-flex;
   align-items: center;
@@ -79,6 +84,7 @@
 .material-symbols-filled {
   font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24;
   user-select: none;
+  font-size: revert-layer;
   line-height: 1;
   display: inline-flex;
   align-items: center;
