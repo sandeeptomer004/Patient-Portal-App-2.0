@@ -25,10 +25,8 @@ interface NavigationDrawerProps {
 interface DrawerRowProps {
   icon: string;
   label: string;
-  subtitle: string;
   badge?: string;
   badgeTone?: 'theme' | 'success' | 'amber';
-  subtitleTone?: 'muted' | 'amber';
   filled?: boolean;
   onClick: () => void;
 }
@@ -36,10 +34,8 @@ interface DrawerRowProps {
 function DrawerRow({
   icon,
   label,
-  subtitle,
   badge,
   badgeTone = 'theme',
-  subtitleTone = 'muted',
   filled = false,
   onClick,
 }: DrawerRowProps) {
@@ -54,7 +50,7 @@ function DrawerRow({
     <button
       type="button"
       onClick={onClick}
-      className="w-full text-left flex items-center gap-2.5 px-2 py-1.5 rounded-xl hover:bg-[#eff3ff] active:bg-[#e6eeff] transition-colors group cursor-pointer"
+      className="w-full text-left flex items-center gap-3 px-2 py-2.5 rounded-xl hover:bg-[#eff3ff] active:bg-[#e6eeff] transition-colors group cursor-pointer"
     >
       <div className="w-8 h-8 rounded-xl bg-[#EBF3FC] text-[#125db2] flex items-center justify-center shrink-0 border border-[#D8E3EF]/60">
         <span
@@ -68,13 +64,6 @@ function DrawerRow({
       <div className="min-w-0 flex-1">
         <span className="block text-[13px] font-semibold text-[#001630] truncate leading-snug">
           {label}
-        </span>
-        <span
-          className={`block text-[12.5px] truncate leading-tight tabular-nums ${
-            subtitleTone === 'amber' ? 'font-semibold text-[#B45309]' : 'text-[#546882]'
-          }`}
-        >
-          {subtitle}
         </span>
       </div>
       {badge && (
@@ -274,7 +263,6 @@ export function NavigationDrawer({
               <DrawerRow
                 icon="event_available"
                 label="Appointments & Consult"
-                subtitle="Doctor visits & teleconsult"
                 badge={!isGuest && upcomingCount > 0 ? `${upcomingCount}` : undefined}
                 badgeTone="theme"
                 filled
@@ -283,14 +271,12 @@ export function NavigationDrawer({
               <DrawerRow
                 icon="monitoring"
                 label="Health Vitals & Trackers"
-                subtitle="BP, Sugar & Pulse"
                 filled
                 onClick={() => go('vital-tracker')}
               />
               <DrawerRow
                 icon="apartment"
                 label="Hospital Services"
-                subtitle="Departments & doctors"
                 filled
                 onClick={() => go('select-specialty')}
               />
@@ -308,7 +294,6 @@ export function NavigationDrawer({
               <DrawerRow
                 icon="clinical_notes"
                 label="Lab Reports & Diagnostics"
-                subtitle="Blood tests, X-rays & MRI"
                 badge={!isGuest && newReportsCount > 0 ? `${newReportsCount} New` : undefined}
                 badgeTone="success"
                 filled
@@ -317,7 +302,6 @@ export function NavigationDrawer({
               <DrawerRow
                 icon="medication"
                 label="Prescriptions & Refill"
-                subtitle="Active dosages & pharmacy"
                 badge={!isGuest ? 'Refill' : undefined}
                 badgeTone="amber"
                 filled
@@ -326,9 +310,7 @@ export function NavigationDrawer({
               <DrawerRow
                 icon="account_balance_wallet"
                 label="My WalleTree"
-                subtitle={isGuest ? 'Sign in to view' : `₹ ${formattedWallet}`}
-                subtitleTone={isGuest ? 'muted' : 'amber'}
-                badge={!isGuest ? 'Active' : undefined}
+                badge={!isGuest ? `₹${formattedWallet}` : undefined}
                 badgeTone="amber"
                 filled
                 onClick={() => go('billing-wallet')}
@@ -347,20 +329,19 @@ export function NavigationDrawer({
               <DrawerRow
                 icon="groups"
                 label="Family Members"
-                subtitle={isGuest ? 'Sign in to link family' : `${familyCount} Members linked`}
+                badge={!isGuest && familyCount > 0 ? `${familyCount}` : undefined}
+                badgeTone="theme"
                 filled
                 onClick={() => go('family-members')}
               />
               <DrawerRow
                 icon="tune"
                 label="Settings & Security"
-                subtitle="mPIN, biometrics"
                 onClick={() => go('settings-security')}
               />
               <DrawerRow
                 icon="help_center"
                 label="Help & Support"
-                subtitle="24×7 assistance"
                 onClick={() => go('help-support')}
               />
             </div>
