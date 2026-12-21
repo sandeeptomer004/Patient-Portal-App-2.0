@@ -275,21 +275,21 @@ export function BookTestPackagesScreen({
   const renderCategoryIcon = (category: Exclude<DiagnosticCategory, 'all'>) => {
     if (category === 'packages') {
       return (
-        <div className="w-11 h-11 rounded-2xl bg-[#FFF7E6] border border-[#FDE68A]/80 text-[#D97706] flex items-center justify-center shrink-0">
-          <span className="material-symbols-outlined text-[22px]">inventory_2</span>
+        <div className="w-10 h-10 rounded-xl bg-[#FFF7E6] border border-[#FDE68A]/80 text-[#D97706] flex items-center justify-center shrink-0">
+          <span className="material-symbols-outlined text-[17px]">inventory_2</span>
         </div>
       );
     }
     if (category === 'profile') {
       return (
-        <div className="w-11 h-11 rounded-2xl bg-[#EEF0FF] border border-[#DCE1FF] text-[#4F46E5] flex items-center justify-center shrink-0">
-          <span className="material-symbols-outlined text-[22px]">monitor_heart</span>
+        <div className="w-10 h-10 rounded-xl bg-[#EEF0FF] border border-[#DCE1FF] text-[#4F46E5] flex items-center justify-center shrink-0">
+          <span className="material-symbols-outlined text-[17px]">monitor_heart</span>
         </div>
       );
     }
     return (
-      <div className="w-11 h-11 rounded-2xl bg-[#EAF3FF] border border-[#D3E6FF] text-[#1D63B8] flex items-center justify-center shrink-0">
-        <span className="material-symbols-outlined text-[22px]">science</span>
+      <div className="w-10 h-10 rounded-xl bg-[#EBF3FC] border border-[#D8E3EF] text-[#125db2] flex items-center justify-center shrink-0">
+        <span className="material-symbols-outlined text-[17px]">science</span>
       </div>
     );
   };
@@ -311,9 +311,9 @@ export function BookTestPackagesScreen({
             onClick={onBack}
             className="w-9 h-9 -ml-1 rounded-full flex items-center justify-center text-[#0D1B2A] hover:bg-[#EFF4FA] active:scale-95 transition-all cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[22px]">arrow_back</span>
+            <span className="material-symbols-outlined text-[18px]">arrow_back</span>
           </button>
-          <h1 className="text-[17px] font-bold text-[#0D1B2A] tracking-tight">
+          <h1 className="text-[13.5px] font-bold text-[#0D1B2A] tracking-tight">
             Book Test &amp; Packages
           </h1>
         </div>
@@ -324,11 +324,11 @@ export function BookTestPackagesScreen({
         <div className="px-4 pt-4 pb-3 space-y-3.5">
           {/* Diagnostics & Lab Heading + NABL Badge */}
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-[21px] font-extrabold text-[#0D1B2A] tracking-tight">
+            <h2 className="text-[17px] font-extrabold text-[#0D1B2A] tracking-tight">
               Diagnostics &amp; Lab
             </h2>
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11px] font-bold whitespace-nowrap">
-              <span className="material-symbols-outlined material-symbols-filled text-[14px]">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11.5px] font-bold whitespace-nowrap">
+              <span className="material-symbols-outlined material-symbols-filled text-[11px]">
                 verified
               </span>
               <span>NABL Lab • {campusShort}</span>
@@ -339,14 +339,14 @@ export function BookTestPackagesScreen({
           <div className="bg-white rounded-2xl p-3.5 shadow-[0_2px_10px_rgba(11,43,78,0.05)] border border-[#E5ECF4]">
             <div className="flex items-center justify-between gap-2 mb-2.5">
               <div className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[18px] text-[#046C4E]">
+                <span className="material-symbols-outlined text-[14px] text-[#046C4E]">
                   biotech
                 </span>
-                <span className="text-[13.5px] font-bold text-[#0D1B2A]">
+                <span className="text-[11.5px] font-bold text-[#0D1B2A]">
                   Sample Collection Type
                 </span>
               </div>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#EAF3FF] text-[#1D63B8] text-[11px] font-semibold">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#EAF3FF] text-[#1D63B8] text-[11.5px] font-semibold">
                 2 Options
               </span>
             </div>
@@ -356,33 +356,33 @@ export function BookTestPackagesScreen({
               <button
                 type="button"
                 onClick={() => setCollectionType('home')}
-                className={`rounded-xl p-2.5 flex items-center justify-between gap-2 text-left transition-all cursor-pointer ${
+                className={`rounded-xl p-2.5 flex items-center justify-between gap-2 text-left transition-all cursor-pointer min-w-0 ${
                   collectionType === 'home'
-                    ? 'bg-[#EFFAF5] border-[1.5px] border-[#057A55] shadow-xs'
-                    : 'bg-[#F8FAFC] border border-[#E2E8F0] hover:bg-[#F1F5F9]'
+                    ? 'bg-[#EBF3FC] border-[1.5px] border-[#125db2] shadow-xs'
+                    : 'bg-[#F5F8FC] border border-[#D8E3EF] hover:bg-[#EBF3FC]'
                 }`}
               >
                 <div className="flex items-center gap-2 min-w-0">
                   <div
                     className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
                       collectionType === 'home'
-                        ? 'bg-[#057A55] text-white'
-                        : 'bg-[#E6F7EF] text-[#057A55]'
+                        ? 'bg-[#125db2] text-white'
+                        : 'bg-white text-[#125db2] border border-[#D8E3EF]/80'
                     }`}
                   >
-                    <span className="material-symbols-outlined text-[20px]">home_health</span>
+                    <span className="material-symbols-outlined text-[16px]">home_health</span>
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[12.5px] font-bold text-[#0D1B2A] leading-tight truncate">
+                    <p className="text-[11.5px] font-bold text-[#001630] leading-tight truncate">
                       Home Visit
                     </p>
-                    <p className="text-[10.5px] font-semibold text-[#057A55] mt-0.5 truncate">
+                    <p className="text-[11.5px] font-semibold text-[#125db2] mt-0.5 truncate">
                       Free &gt; ₹500
                     </p>
                   </div>
                 </div>
                 {collectionType === 'home' && (
-                  <span className="material-symbols-outlined material-symbols-filled text-[#057A55] text-[18px] shrink-0">
+                  <span className="material-symbols-outlined material-symbols-filled text-[#125db2] text-[14px] shrink-0">
                     check_circle
                   </span>
                 )}
@@ -392,33 +392,33 @@ export function BookTestPackagesScreen({
               <button
                 type="button"
                 onClick={() => setCollectionType('hospital')}
-                className={`rounded-xl p-2.5 flex items-center justify-between gap-2 text-left transition-all cursor-pointer ${
+                className={`rounded-xl p-2.5 flex items-center justify-between gap-2 text-left transition-all cursor-pointer min-w-0 ${
                   collectionType === 'hospital'
-                    ? 'bg-[#EFF6FF] border-[1.5px] border-[#1D63B8] shadow-xs'
-                    : 'bg-[#F8FAFC] border border-[#E2E8F0] hover:bg-[#F1F5F9]'
+                    ? 'bg-[#EBF3FC] border-[1.5px] border-[#125db2] shadow-xs'
+                    : 'bg-[#F5F8FC] border border-[#D8E3EF] hover:bg-[#EBF3FC]'
                 }`}
               >
                 <div className="flex items-center gap-2 min-w-0">
                   <div
                     className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
                       collectionType === 'hospital'
-                        ? 'bg-[#1D63B8] text-white'
-                        : 'bg-[#EBF3FC] text-[#1D63B8]'
+                        ? 'bg-[#125db2] text-white'
+                        : 'bg-white text-[#125db2] border border-[#D8E3EF]/80'
                     }`}
                   >
-                    <span className="material-symbols-outlined text-[20px]">domain</span>
+                    <span className="material-symbols-outlined text-[16px]">domain</span>
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[12.5px] font-bold text-[#0D1B2A] leading-tight truncate">
+                    <p className="text-[11.5px] font-bold text-[#001630] leading-tight truncate">
                       Hospital Visit
                     </p>
-                    <p className="text-[10.5px] font-semibold text-[#1D63B8] mt-0.5 truncate">
+                    <p className="text-[11.5px] font-semibold text-[#125db2] mt-0.5 truncate">
                       {campusShort} Lab
                     </p>
                   </div>
                 </div>
                 {collectionType === 'hospital' && (
-                  <span className="material-symbols-outlined material-symbols-filled text-[#1D63B8] text-[18px] shrink-0">
+                  <span className="material-symbols-outlined material-symbols-filled text-[#125db2] text-[14px] shrink-0">
                     check_circle
                   </span>
                 )}
@@ -429,13 +429,13 @@ export function BookTestPackagesScreen({
           {/* Search & Filter Input */}
           <div className="relative">
             <div className="flex items-center h-12 rounded-2xl bg-white border border-[#94A3B8]/60 focus-within:border-[#057A55] focus-within:ring-2 focus-within:ring-[#057A55]/15 px-3.5 gap-2.5 shadow-xs transition-all">
-              <span className="material-symbols-outlined text-[20px] text-[#334155]">search</span>
+              <span className="material-symbols-outlined text-[16px] text-[#334155]">search</span>
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search tests, profiles, packages..."
-                className="flex-1 bg-transparent text-[13.5px] font-medium text-[#0D1B2A] placeholder:text-[#64748B] focus:outline-none min-w-0"
+                className="flex-1 bg-transparent text-[11.5px] font-medium text-[#0D1B2A] placeholder:text-[#64748B] focus:outline-none min-w-0"
               />
               {searchQuery && (
                 <button
@@ -444,7 +444,7 @@ export function BookTestPackagesScreen({
                   onClick={() => setSearchQuery('')}
                   className="text-[#64748B] hover:text-[#0D1B2A] cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-[18px]">close</span>
+                  <span className="material-symbols-outlined text-[14px]">close</span>
                 </button>
               )}
               <button
@@ -457,7 +457,7 @@ export function BookTestPackagesScreen({
                     : 'bg-[#EAF3FF] text-[#1D63B8] hover:bg-[#dcebfa]'
                 }`}
               >
-                <span className="material-symbols-outlined text-[18px]">tune</span>
+                <span className="material-symbols-outlined text-[14px]">tune</span>
               </button>
             </div>
 
@@ -478,13 +478,13 @@ export function BookTestPackagesScreen({
                         setFilterMode(opt.id);
                         setShowFilterMenu(false);
                       }}
-                      className={`w-full text-left px-3.5 py-2 text-[12.5px] font-semibold flex items-center justify-between hover:bg-[#F4F7FB] cursor-pointer ${
-                        filterMode === opt.id ? 'text-[#057A55] bg-[#EFFAF5]' : 'text-[#0D1B2A]'
+                      className={`w-full text-left px-3.5 py-2 text-[11.5px] font-semibold flex items-center justify-between hover:bg-[#F5F8FC] cursor-pointer ${
+                        filterMode === opt.id ? 'text-[#125db2] bg-[#EBF3FC]' : 'text-[#001630]'
                       }`}
                     >
                       <span>{opt.label}</span>
                       {filterMode === opt.id && (
-                        <span className="material-symbols-outlined text-[16px]">check</span>
+                        <span className="material-symbols-outlined text-[13px]">check</span>
                       )}
                     </button>
                   ))}
@@ -495,13 +495,13 @@ export function BookTestPackagesScreen({
         </div>
 
         {/* Category Tabs Bar */}
-        <div className="px-4 pt-2 bg-gradient-to-r from-[#EEF4FB] via-[#F1F3FC] to-[#FCEEEB]">
+        <div className="px-4 pt-2 bg-gradient-to-r from-[#EEF4FB] via-[#F1F3FC] to-[#FCEEEB] border-b border-[#D8E3EF]/60">
           <div className="grid grid-cols-4 gap-1">
             {[
-              { id: 'all' as DiagnosticCategory, label: 'All', icon: 'biotech', color: 'text-[#046C4E]' },
-              { id: 'test' as DiagnosticCategory, label: 'Test', icon: 'science', color: 'text-[#1D63B8]' },
-              { id: 'profile' as DiagnosticCategory, label: 'Full Profile', icon: 'monitor_heart', color: 'text-[#4F46E5]' },
-              { id: 'packages' as DiagnosticCategory, label: 'Packages', icon: 'inventory_2', color: 'text-[#D97706]' },
+              { id: 'all' as DiagnosticCategory, label: 'All', icon: 'biotech' },
+              { id: 'test' as DiagnosticCategory, label: 'Tests', icon: 'science' },
+              { id: 'profile' as DiagnosticCategory, label: 'Profiles', icon: 'monitor_heart' },
+              { id: 'packages' as DiagnosticCategory, label: 'Packages', icon: 'inventory_2' },
             ].map((tab) => {
               const active = activeTab === tab.id;
               return (
@@ -509,23 +509,27 @@ export function BookTestPackagesScreen({
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`relative pt-2.5 pb-2 px-1 flex flex-col items-center justify-center gap-1 rounded-t-2xl transition-all cursor-pointer ${
-                    active ? 'bg-white shadow-[0_-2px_10px_rgba(11,43,78,0.04)]' : 'bg-transparent hover:bg-white/40'
+                  className={`relative min-w-0 pt-2 pb-1.5 px-1 flex flex-col items-center justify-center gap-1 rounded-t-xl transition-all cursor-pointer ${
+                    active ? 'bg-white shadow-[0_-2px_8px_rgba(11,43,78,0.04)]' : 'bg-transparent hover:bg-white/50'
                   }`}
                 >
-                  <span className={`material-symbols-outlined text-[21px] ${tab.color}`}>
+                  <span
+                    className={`material-symbols-outlined text-[16px] ${
+                      active ? 'text-[#125db2]' : 'text-[#546882]'
+                    }`}
+                  >
                     {tab.icon}
                   </span>
                   <span
-                    className={`text-[11.5px] leading-tight whitespace-nowrap ${
-                      active ? 'font-bold text-[#0D1B2A]' : 'font-medium text-[#475569]'
+                    className={`text-[11.5px] leading-tight whitespace-nowrap truncate max-w-full ${
+                      active ? 'font-bold text-[#001630]' : 'font-medium text-[#546882]'
                     }`}
                   >
                     {tab.label}
                   </span>
                   <span
-                    className={`h-[2.5px] w-5 rounded-full mt-0.5 transition-opacity ${
-                      active ? 'bg-[#D93025] opacity-100' : 'opacity-0'
+                    className={`h-[2.5px] w-6 rounded-full mt-0.5 transition-opacity ${
+                      active ? 'bg-[#125db2] opacity-100' : 'opacity-0'
                     }`}
                   />
                 </button>
@@ -538,25 +542,25 @@ export function BookTestPackagesScreen({
         <main className="px-4 pt-4 space-y-3.5">
           {/* Count & Same-day Reports Row */}
           <div className="flex items-center justify-between gap-2">
-            <p className="text-[12.5px] font-medium text-[#475569]">
+            <p className="text-[11.5px] font-medium text-[#475569]">
               Showing {filteredItems.length}{' '}
               {filteredItems.length === 1 ? 'Test & Package' : 'Tests & Packages'}
             </p>
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11px] font-semibold">
-              <span className="material-symbols-outlined text-[14px]">bolt</span>
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11.5px] font-semibold">
+              <span className="material-symbols-outlined text-[11px]">bolt</span>
               <span>Same-day Reports</span>
             </span>
           </div>
 
           {filteredItems.length === 0 ? (
             <div className="bg-white rounded-2xl p-8 text-center border border-[#E5ECF4] shadow-xs">
-              <span className="material-symbols-outlined text-[36px] text-[#94A3B8]">
+              <span className="material-symbols-outlined text-[29px] text-[#94A3B8]">
                 search_off
               </span>
-              <p className="text-[14.5px] font-bold text-[#0D1B2A] mt-2">
+              <p className="text-[11.5px] font-bold text-[#0D1B2A] mt-2">
                 No matching tests or packages found
               </p>
-              <p className="text-[12.5px] text-[#64748B] mt-1">
+              <p className="text-[11.5px] text-[#64748B] mt-1">
                 Try clearing your search or switching category tabs.
               </p>
               <button
@@ -566,7 +570,7 @@ export function BookTestPackagesScreen({
                   setActiveTab('all');
                   setFilterMode('default');
                 }}
-                className="mt-3 h-9 px-4 rounded-xl bg-[#00695C] text-white text-[12.5px] font-semibold cursor-pointer"
+                className="mt-3 h-9 px-4 rounded-xl bg-[#00695C] text-white text-[11.5px] font-semibold cursor-pointer"
               >
                 Reset Filters
               </button>
@@ -578,7 +582,7 @@ export function BookTestPackagesScreen({
                 return (
                   <article
                     key={item.id}
-                    className="bg-white rounded-2xl p-4 shadow-[0_2px_12px_rgba(11,43,78,0.05)] border border-[#E5ECF4]/90 space-y-3"
+                    className="bg-white rounded-2xl p-3.5 shadow-[0_1px_8px_rgba(11,43,78,0.05)] border border-[#D8E3EF]/85 space-y-2.5"
                   >
                     {/* Top Row: Icon + Badges + Title + Subtitle */}
                     <div className="flex items-start gap-3">
@@ -586,73 +590,73 @@ export function BookTestPackagesScreen({
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center flex-wrap gap-1.5">
                           <span
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide ${tagClasses(
+                            className={`px-2 py-0.5 rounded-full text-[11.5px] font-bold uppercase tracking-wide ${tagClasses(
                               item.tagStyle
                             )}`}
                           >
                             {item.tagLabel}
                           </span>
-                          <span className="px-2 py-0.5 rounded-full bg-[#EEF2F7] text-[#475569] text-[10.5px] font-semibold">
-                            {item.parametersCount} Parameters
+                          <span className="px-2 py-0.5 rounded-full bg-[#F5F8FC] border border-[#D8E3EF]/60 text-[#546882] text-[11.5px] font-semibold whitespace-nowrap">
+                            {item.parametersCount} Params
                           </span>
                         </div>
-                        <h3 className="text-[15.5px] font-bold text-[#0D1B2A] leading-snug mt-1.5">
+                        <h3 className="text-[12.5px] font-bold text-[#001630] leading-snug mt-1">
                           {item.title}
                         </h3>
-                        <p className="text-[12px] text-[#64748B] mt-0.5 line-clamp-1">
+                        <p className="text-[11.5px] text-[#546882] mt-0.5 line-clamp-1">
                           {item.subtitle}
                         </p>
                       </div>
                     </div>
 
                     {/* Feature Chips */}
-                    <div className="flex items-center flex-wrap gap-2">
+                    <div className="flex items-center flex-wrap gap-1.5">
                       {item.noFastingRequired ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E6F7EF] text-[#046C4E] text-[11px] font-semibold">
-                          <span className="material-symbols-outlined text-[13px]">check_circle</span>
-                          <span>No Fasting Required</span>
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E6F7EF] text-[#046C4E] text-[11.5px] font-semibold">
+                          <span className="material-symbols-outlined text-[11px]">check_circle</span>
+                          <span>No Fasting</span>
                         </span>
                       ) : (
                         item.homeCollection && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E6F7EF] text-[#046C4E] text-[11px] font-semibold">
-                            <span className="material-symbols-outlined text-[13px]">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E6F7EF] text-[#046C4E] text-[11.5px] font-semibold">
+                            <span className="material-symbols-outlined text-[11px]">
                               home_health
                             </span>
-                            <span>Home Collection</span>
+                            <span>Home Visit</span>
                           </span>
                         )
                       )}
 
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EAF3FF] text-[#1D63B8] text-[11px] font-semibold">
-                        <span className="material-symbols-outlined text-[13px]">schedule</span>
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EBF3FC] text-[#125db2] text-[11.5px] font-semibold">
+                        <span className="material-symbols-outlined text-[11px]">schedule</span>
                         <span>{item.reportTime}</span>
                       </span>
 
                       {item.fastingLabel && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF1E6] text-[#C2410C] text-[11px] font-semibold">
-                          <span className="material-symbols-outlined text-[13px]">restaurant</span>
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FFF1E6] text-[#C2410C] text-[11.5px] font-semibold">
+                          <span className="material-symbols-outlined text-[11px]">restaurant</span>
                           <span>{item.fastingLabel}</span>
                         </span>
                       )}
                     </div>
 
-                    {/* Price & Add/Added Action Box */}
-                    <div className="rounded-xl bg-[#F4F8FB] px-3.5 py-3 flex items-center justify-between gap-3">
-                      <div className="min-w-0">
+                    {/* Price & Add/Added Action Row */}
+                    <div className="rounded-xl bg-[#F5F8FC] border border-[#D8E3EF]/60 px-3 py-2.5 flex items-center justify-between gap-2.5">
+                      <div className="min-w-0 flex-1">
                         <div className="flex items-center flex-wrap gap-1.5">
-                          <span className="text-[18px] font-extrabold text-[#005A52] tabular-nums leading-none">
+                          <span className="text-[14px] font-extrabold text-[#001630] tabular-nums leading-none">
                             ₹{item.offerPrice.toLocaleString('en-IN')}
                           </span>
-                          <span className="text-[12px] font-medium text-[#64748B] line-through tabular-nums">
+                          <span className="text-[11.5px] font-medium text-[#64748B] line-through tabular-nums">
                             ₹{item.originalPrice.toLocaleString('en-IN')}
                           </span>
                           {item.discountBadge && (
-                            <span className="px-2 py-0.5 rounded-full bg-[#057A55] text-white text-[9.5px] font-bold tracking-wide">
+                            <span className="px-1.5 py-0.5 rounded-full bg-[#127A48]/12 text-[#127A48] text-[11.5px] font-bold">
                               {item.discountBadge}
                             </span>
                           )}
                         </div>
-                        <p className="text-[11px] text-[#64748B] font-medium mt-1">
+                        <p className="text-[11.5px] text-[#546882] font-medium mt-0.5 truncate">
                           {item.footnote}
                         </p>
                       </div>
@@ -660,13 +664,13 @@ export function BookTestPackagesScreen({
                       <button
                         type="button"
                         onClick={() => toggleSelect(item.id)}
-                        className={`h-9 min-w-[92px] px-3.5 rounded-xl text-[13px] font-semibold flex items-center justify-center gap-1 transition-all active:scale-95 shrink-0 cursor-pointer ${
+                        className={`h-9 min-w-[84px] px-3 rounded-xl text-[11.5px] font-semibold flex items-center justify-center gap-1 transition-all active:scale-95 shrink-0 cursor-pointer ${
                           isAdded
-                            ? 'bg-[#B2F2E2] text-[#065F46] hover:bg-[#9BEAD7]'
-                            : 'bg-[#00695C] hover:bg-[#00554A] text-white shadow-xs'
+                            ? 'bg-[#EBF3FC] text-[#125db2] border border-[#125db2]/40'
+                            : 'bg-[#125db2] hover:bg-[#0f4f99] text-white shadow-xs'
                         }`}
                       >
-                        <span className="material-symbols-outlined text-[16px] font-bold">
+                        <span className="material-symbols-outlined text-[13px] font-bold">
                           {isAdded ? 'check' : 'add'}
                         </span>
                         <span>{isAdded ? 'Added' : 'Add'}</span>
@@ -684,10 +688,10 @@ export function BookTestPackagesScreen({
       <div className="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#E5ECF4] shadow-[0_-4px_20px_rgba(11,43,78,0.08)]">
         <div className="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[12px] font-medium text-[#475569] truncate">
+            <p className="text-[11.5px] font-medium text-[#475569] truncate">
               {selectionSummaryLabel}
             </p>
-            <p className="text-[18px] font-extrabold text-[#0D1B2A] tabular-nums leading-tight">
+            <p className="text-[14.5px] font-extrabold text-[#0D1B2A] tabular-nums leading-tight">
               ₹{totalAmount.toLocaleString('en-IN')}
             </p>
           </div>
@@ -695,14 +699,14 @@ export function BookTestPackagesScreen({
             type="button"
             disabled={selectedItems.length === 0}
             onClick={handleScheduleClick}
-            className={`h-11 px-5 rounded-xl font-semibold text-[14px] flex items-center justify-center gap-2 shadow-sm transition-all shrink-0 ${
+            className={`h-11 px-5 rounded-xl font-semibold text-[11.5px] flex items-center justify-center gap-2 shadow-sm transition-all shrink-0 ${
               selectedItems.length === 0
                 ? 'bg-[#CBD5E1] text-white cursor-not-allowed'
                 : 'bg-[#00695C] hover:bg-[#00554A] text-white active:scale-[0.98] cursor-pointer'
             }`}
           >
             <span>Schedule Slot</span>
-            <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+            <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
           </button>
         </div>
       </div>
@@ -719,10 +723,10 @@ export function BookTestPackagesScreen({
           >
             <div className="flex items-center justify-between pb-3 border-b border-[#E5ECF4]">
               <div>
-                <h3 className="text-[16px] font-bold text-[#0D1B2A]">
+                <h3 className="text-[13px] font-bold text-[#0D1B2A]">
                   Schedule Sample Collection
                 </h3>
-                <p className="text-[12px] text-[#64748B]">
+                <p className="text-[11.5px] text-[#64748B]">
                   {collectionType === 'home'
                     ? `Home Phlebotomist Visit • ${patient.name}`
                     : `${campusShort} NABL Lab • ${patient.name}`}
@@ -733,20 +737,20 @@ export function BookTestPackagesScreen({
                 onClick={() => setShowSlotSheet(false)}
                 className="w-8 h-8 rounded-full bg-[#EFF4FA] flex items-center justify-center text-[#475569] cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[18px]">close</span>
+                <span className="material-symbols-outlined text-[14px]">close</span>
               </button>
             </div>
 
             <div className="py-4 space-y-4 overflow-y-auto flex-1 min-h-0">
               {/* Selected Items Summary */}
               <div className="rounded-xl bg-[#F4F8FB] p-3 space-y-1.5 border border-[#E5ECF4]">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
+                <p className="text-[11.5px] font-bold uppercase tracking-wider text-[#64748B]">
                   Selected ({selectedItems.length})
                 </p>
                 {selectedItems.map((item) => (
                   <div
                     key={item.id}
-                    className="flex items-center justify-between gap-2 text-[12.5px]"
+                    className="flex items-center justify-between gap-2 text-[11.5px]"
                   >
                     <span className="font-semibold text-[#0D1B2A] truncate">{item.title}</span>
                     <span className="font-bold text-[#005A52] tabular-nums shrink-0">
@@ -758,7 +762,7 @@ export function BookTestPackagesScreen({
 
               {/* Date Picker */}
               <div>
-                <p className="text-[12.5px] font-bold text-[#0D1B2A] mb-2">Choose Date</p>
+                <p className="text-[11.5px] font-bold text-[#0D1B2A] mb-2">Choose Date</p>
                 <div className="grid grid-cols-4 gap-2">
                   {SLOT_DATES.map((d) => {
                     const active = selectedDate === d.id;
@@ -773,8 +777,8 @@ export function BookTestPackagesScreen({
                             : 'bg-[#F8FAFC] text-[#0D1B2A] border-[#E2E8F0] hover:bg-[#EFFAF5]'
                         }`}
                       >
-                        <span className="block text-[10.5px] opacity-85">{d.day}</span>
-                        <span className="block text-[12.5px] font-bold mt-0.5">{d.date}</span>
+                        <span className="block text-[11.5px] opacity-85">{d.day}</span>
+                        <span className="block text-[11.5px] font-bold mt-0.5">{d.date}</span>
                       </button>
                     );
                   })}
@@ -783,7 +787,7 @@ export function BookTestPackagesScreen({
 
               {/* Time Slot Picker */}
               <div>
-                <p className="text-[12.5px] font-bold text-[#0D1B2A] mb-2">Preferred Time Slot</p>
+                <p className="text-[11.5px] font-bold text-[#0D1B2A] mb-2">Preferred Time Slot</p>
                 <div className="grid grid-cols-2 gap-2">
                   {SLOT_TIMES.map((slot) => {
                     const active = selectedTime === slot;
@@ -792,10 +796,10 @@ export function BookTestPackagesScreen({
                         key={slot}
                         type="button"
                         onClick={() => setSelectedTime(slot)}
-                        className={`py-2.5 px-2.5 rounded-xl border text-[12px] font-semibold transition-all cursor-pointer ${
+                        className={`py-2.5 px-2.5 rounded-xl border text-[11.5px] font-semibold transition-all cursor-pointer ${
                           active
-                            ? 'bg-[#EFFAF5] text-[#046C4E] border-[#057A55] ring-1 ring-[#057A55]'
-                            : 'bg-white text-[#334155] border-[#E2E8F0] hover:bg-[#F8FAFC]'
+                            ? 'bg-[#EBF3FC] text-[#125db2] border-[#125db2] ring-1 ring-[#125db2]'
+                            : 'bg-white text-[#334155] border-[#D8E3EF] hover:bg-[#F5F8FC]'
                         }`}
                       >
                         {slot}
@@ -809,10 +813,10 @@ export function BookTestPackagesScreen({
             <button
               type="button"
               onClick={handleConfirmSlotBooking}
-              className="w-full h-11 rounded-xl bg-[#00695C] hover:bg-[#00554A] text-white text-[14px] font-semibold flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-all cursor-pointer"
+              className="w-full h-11 rounded-xl bg-[#00695C] hover:bg-[#00554A] text-white text-[11.5px] font-semibold flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-all cursor-pointer"
             >
               <span>Confirm &amp; Pay ₹{totalAmount.toLocaleString('en-IN')}</span>
-              <span className="material-symbols-outlined text-[18px]">check_circle</span>
+              <span className="material-symbols-outlined text-[14px]">check_circle</span>
             </button>
           </div>
         </div>
@@ -913,13 +917,13 @@ export function LabBookingConfirmedScreen({
             onClick={() => onNavigate('dashboard')}
             className="w-11 h-11 -ml-1.5 flex items-center justify-center rounded-full text-[#001630] hover:bg-[#EBF3FC] active:scale-95 transition-all cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[24px]">close</span>
+            <span className="material-symbols-outlined text-[19px]">close</span>
           </button>
-          <h1 className="flex-1 text-center text-[18px] font-semibold text-[#001630] tracking-tight truncate">
+          <h1 className="flex-1 text-center text-[14.5px] font-semibold text-[#001630] tracking-tight truncate">
             Booking Confirmed
           </h1>
           <div className="w-8 h-8 rounded-full bg-[#00695C] flex items-center justify-center shadow-sm">
-            <span className="material-symbols-outlined text-white text-[18px]">biotech</span>
+            <span className="material-symbols-outlined text-white text-[14px]">biotech</span>
           </div>
         </div>
       </header>
@@ -931,25 +935,25 @@ export function LabBookingConfirmedScreen({
             <div className="absolute inset-0 rounded-full bg-[#057A55]/10 animate-ping opacity-75" />
             <div className="absolute -inset-2 rounded-full bg-[#057A55]/15 blur-sm" />
             <div className="relative z-10 flex items-center justify-center w-16 h-16 rounded-full bg-[#057A55] text-white shadow-lg shadow-[#057A55]/30">
-              <span className="material-symbols-outlined material-symbols-filled text-[34px]">
+              <span className="material-symbols-outlined material-symbols-filled text-[27px]">
                 check
               </span>
             </div>
             <div className="absolute -bottom-1 -right-1 z-20 flex items-center justify-center w-7 h-7 rounded-full bg-white shadow-sm">
-              <span className="material-symbols-outlined material-symbols-filled text-[18px] text-[#00695C]">
+              <span className="material-symbols-outlined material-symbols-filled text-[14px] text-[#00695C]">
                 verified
               </span>
             </div>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#057A55]/10 text-[#046C4E] text-[12px] font-semibold mb-2 tabular-nums">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#057A55]/10 text-[#046C4E] text-[11.5px] font-semibold mb-2 tabular-nums">
             <span className="w-1.5 h-1.5 rounded-full bg-[#057A55] animate-pulse" />
             Payment Successful • ₹{booking.totalPaid.toLocaleString('en-IN')} Verified
           </span>
-          <h2 className="text-[26px] font-bold text-[#001630] tracking-tight">
+          <h2 className="text-[21px] font-bold text-[#001630] tracking-tight">
             Lab Booking Confirmed!
           </h2>
-          <p className="text-[13px] text-[#546882] mt-1 max-w-[350px]">
+          <p className="text-[11.5px] text-[#546882] mt-1 max-w-[350px]">
             Your {booking.collectionType === 'home' ? 'home sample collection' : 'NABL hospital lab'}{' '}
             slot has been reserved. Digital sample slip sent via WhatsApp &amp; SMS.
           </p>
@@ -963,42 +967,42 @@ export function LabBookingConfirmedScreen({
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2">
                     <div className="w-7 h-7 rounded-lg bg-white/15 flex items-center justify-center">
-                      <span className="material-symbols-outlined text-[18px] text-white">
+                      <span className="material-symbols-outlined text-[14px] text-white">
                         biotech
                       </span>
                     </div>
                     <div>
-                      <p className="text-[14px] font-semibold leading-tight tracking-tight">
+                      <p className="text-[11.5px] font-semibold leading-tight tracking-tight">
                         Woodlands Diagnostics
                       </p>
-                      <p className="text-[11px] font-bold text-white/75">
+                      <p className="text-[11.5px] font-bold text-white/75">
                         NABL Accredited Lab •{' '}
                         {booking.collectionType === 'home' ? 'Home Collection Pass' : 'Lab E-Token'}
                       </p>
                     </div>
                   </div>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#057A55] text-white text-[11px] font-bold tracking-wide uppercase">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#057A55] text-white text-[11.5px] font-bold tracking-wide uppercase">
                     {booking.status}
                   </span>
                 </div>
 
                 <div className="flex items-end justify-between mt-3 bg-white/10 rounded-xl px-3 py-2.5">
                   <div>
-                    <p className="text-[11px] text-white/75 uppercase tracking-wider font-bold">
+                    <p className="text-[11.5px] text-white/75 uppercase tracking-wider font-bold">
                       Sample Pass ID
                     </p>
-                    <p className="text-[24px] font-bold tracking-tight text-white tabular-nums">
+                    <p className="text-[19px] font-bold tracking-tight text-white tabular-nums">
                       {samplePassCode}
                     </p>
                   </div>
                   <div className="text-right">
-                    <span className="inline-flex items-center gap-1 text-[12px] font-semibold px-2.5 py-1 rounded-full bg-white/15 text-white">
-                      <span className="material-symbols-outlined text-[14px]">
+                    <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold px-2.5 py-1 rounded-full bg-white/15 text-white">
+                      <span className="material-symbols-outlined text-[11px]">
                         {booking.collectionType === 'home' ? 'home_health' : 'domain'}
                       </span>
                       {booking.collectionType === 'home' ? 'Home Phlebotomist' : 'Priority Lab Desk'}
                     </span>
-                    <p className="text-[11px] text-white/75 mt-1 font-mono">Ref: {booking.ref}</p>
+                    <p className="text-[11.5px] text-white/75 mt-1 font-mono">Ref: {booking.ref}</p>
                   </div>
                 </div>
               </div>
@@ -1016,24 +1020,24 @@ export function LabBookingConfirmedScreen({
                   <div
                     className={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 ${categoryMeta.box}`}
                   >
-                    <span className="material-symbols-outlined text-[24px]">
+                    <span className="material-symbols-outlined text-[19px]">
                       {categoryMeta.icon}
                     </span>
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <p className="text-[15.5px] text-[#001630] font-semibold leading-snug">
+                      <p className="text-[12.5px] text-[#001630] font-semibold leading-snug">
                         {booking.title}
                       </p>
-                      <span className="material-symbols-outlined material-symbols-filled text-[#057A55] text-[16px] shrink-0">
+                      <span className="material-symbols-outlined material-symbols-filled text-[#057A55] text-[13px] shrink-0">
                         verified
                       </span>
                     </div>
-                    <p className="text-[12.5px] text-[#546882] mt-0.5">
+                    <p className="text-[11.5px] text-[#546882] mt-0.5">
                       {categoryMeta.badge} • {totalParams} Parameters Included
                     </p>
-                    <div className="flex items-center gap-1.5 mt-1 text-[12px] text-[#046C4E] font-medium">
-                      <span className="material-symbols-outlined text-[15px]">
+                    <div className="flex items-center gap-1.5 mt-1 text-[11.5px] text-[#046C4E] font-medium">
+                      <span className="material-symbols-outlined text-[12px]">
                         {booking.collectionType === 'home' ? 'home_health' : 'location_on'}
                       </span>
                       <span>{booking.locationLabel}</span>
@@ -1043,43 +1047,43 @@ export function LabBookingConfirmedScreen({
 
                 {/* Included Items List */}
                 <div className="rounded-xl bg-[#F4F8FB] border border-[#E5ECF4] p-3 mb-3 space-y-1.5">
-                  <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#64748B]">
+                  <p className="text-[11.5px] font-bold uppercase tracking-wider text-[#64748B]">
                     Booked Tests &amp; Packages ({booking.items.length})
                   </p>
                   {booking.items.map((item) => (
                     <div
                       key={item.id}
-                      className="flex items-center justify-between gap-2 text-[12.5px]"
+                      className="flex items-center justify-between gap-2 text-[11.5px]"
                     >
                       <span className="font-semibold text-[#001630] truncate">
                         • {item.title}{' '}
-                        <span className="text-[11px] font-normal text-[#64748B]">
+                        <span className="text-[11.5px] font-normal text-[#64748B]">
                           ({item.parametersCount} params)
                         </span>
                       </span>
-                      <span className="text-[11px] font-semibold text-[#1D63B8] shrink-0">
+                      <span className="text-[11.5px] font-semibold text-[#1D63B8] shrink-0">
                         {item.reportTime}
                       </span>
                     </div>
                   ))}
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 p-3 rounded-xl bg-[#EFFAF5] mb-3">
+                <div className="grid grid-cols-2 gap-2 p-3 rounded-xl bg-[#EBF3FC] mb-3">
                   <div className="min-w-0">
-                    <p className="text-[11px] font-bold text-[#046C4E] uppercase">
+                    <p className="text-[11.5px] font-bold text-[#125db2] uppercase">
                       Collection Date
                     </p>
-                    <p className="text-[14px] text-[#001630] font-semibold mt-0.5">
+                    <p className="text-[11.5px] text-[#001630] font-semibold mt-0.5 truncate">
                       {booking.dateLabel}
                     </p>
-                    <span className="text-[11px] text-[#057A55] font-medium">Confirmed</span>
+                    <span className="text-[11.5px] text-[#127A48] font-medium">Confirmed</span>
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[11px] font-bold text-[#046C4E] uppercase">Time Slot</p>
-                    <p className="text-[13.5px] text-[#001630] font-semibold mt-0.5 tabular-nums">
+                    <p className="text-[11.5px] font-bold text-[#125db2] uppercase">Time Slot</p>
+                    <p className="text-[11.5px] text-[#001630] font-semibold mt-0.5 tabular-nums truncate">
                       {booking.timeSlot}
                     </p>
-                    <span className="text-[11px] text-[#546882]">
+                    <span className="text-[11.5px] text-[#546882] truncate block">
                       {booking.collectionType === 'home' ? 'Doorstep Collection' : 'Lab Reporting'}
                     </span>
                   </div>
@@ -1088,13 +1092,13 @@ export function LabBookingConfirmedScreen({
                 <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#EBF3FC] mb-3.5">
                   <div className="flex items-center gap-2 min-w-0">
                     <div className="w-8 h-8 rounded-full bg-[#001630] flex items-center justify-center text-white shrink-0">
-                      <span className="material-symbols-outlined text-[16px]">person</span>
+                      <span className="material-symbols-outlined text-[13px]">person</span>
                     </div>
                     <div className="truncate">
-                      <p className="text-[14px] text-[#001630] font-semibold truncate">
+                      <p className="text-[11.5px] text-[#001630] font-semibold truncate">
                         {booking.patient.name}
                       </p>
-                      <p className="text-[11px] text-[#546882]">
+                      <p className="text-[11.5px] text-[#546882]">
                         UHID:{' '}
                         <span className="font-medium text-[#001630] font-mono">
                           {booking.patient.uhid}
@@ -1103,7 +1107,7 @@ export function LabBookingConfirmedScreen({
                       </p>
                     </div>
                   </div>
-                  <span className="shrink-0 text-[11px] px-2 py-0.5 rounded-full bg-[#00695C]/10 text-[#00695C] font-semibold">
+                  <span className="shrink-0 text-[11.5px] px-2 py-0.5 rounded-full bg-[#00695C]/10 text-[#00695C] font-semibold">
                     {booking.collectionType === 'home' ? 'Home Visit' : 'Hospital Visit'}
                   </span>
                 </div>
@@ -1152,15 +1156,15 @@ export function LabBookingConfirmedScreen({
                       <rect height="6" width="22" x="70" y="86" />
                     </svg>
                   </div>
-                  <p className="text-[11px] text-[#001630] font-semibold flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[14px] text-[#00695C]">
+                  <p className="text-[11.5px] text-[#001630] font-semibold flex items-center gap-1">
+                    <span className="material-symbols-outlined text-[11px] text-[#00695C]">
                       qr_code_scanner
                     </span>
                     {booking.collectionType === 'home'
                       ? 'Show QR Pass to Phlebotomist for Barcode Tagging'
                       : 'Scan at NABL Lab Kiosk for Zero-Queue Sample Collection'}
                   </p>
-                  <p className="text-[11px] text-[#546882]">
+                  <p className="text-[11.5px] text-[#546882]">
                     Auto-linked to UHID {booking.patient.uhid} &amp; Digital Reports
                   </p>
                 </div>
@@ -1169,21 +1173,17 @@ export function LabBookingConfirmedScreen({
                   <button
                     type="button"
                     onClick={handleSaveLabPass}
-                    className="h-10 rounded-xl bg-[#EFFAF5] hover:bg-[#dff4ea] text-[#001630] text-[12px] font-semibold flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer"
+                    className="h-10 rounded-xl bg-[#EBF3FC] hover:bg-[#dde9ff] text-[#125db2] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer"
                   >
-                    <span className="material-symbols-outlined text-[18px] text-[#00695C]">
-                      download
-                    </span>
+                    <span className="material-symbols-outlined text-[14px]">download</span>
                     Save Lab Pass
                   </button>
                   <button
                     type="button"
                     onClick={handleAddCalendar}
-                    className="h-10 rounded-xl bg-[#EFFAF5] hover:bg-[#dff4ea] text-[#001630] text-[12px] font-semibold flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer"
+                    className="h-10 rounded-xl bg-[#EBF3FC] hover:bg-[#dde9ff] text-[#125db2] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer"
                   >
-                    <span className="material-symbols-outlined text-[18px] text-[#00695C]">
-                      event
-                    </span>
+                    <span className="material-symbols-outlined text-[14px]">event</span>
                     Add to Calendar
                   </button>
                 </div>
@@ -1198,29 +1198,29 @@ export function LabBookingConfirmedScreen({
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-lg bg-[#EFFAF5] text-[#046C4E] flex items-center justify-center">
-                    <span className="material-symbols-outlined text-[20px]">science</span>
+                    <span className="material-symbols-outlined text-[16px]">science</span>
                   </div>
                   <div>
-                    <h3 className="text-[14px] font-semibold text-[#001630]">
+                    <h3 className="text-[11.5px] font-semibold text-[#001630]">
                       Sample Preparation Guidance
                     </h3>
-                    <p className="text-[11px] text-[#546882]">{booking.locationLabel}</p>
+                    <p className="text-[11.5px] text-[#546882]">{booking.locationLabel}</p>
                   </div>
                 </div>
-                <span className="text-[11px] text-[#B45309] bg-[#B45309]/10 px-2 py-0.5 rounded-full font-semibold">
+                <span className="text-[11.5px] text-[#B45309] bg-[#B45309]/10 px-2 py-0.5 rounded-full font-semibold">
                   Important
                 </span>
               </div>
               <div className="space-y-2.5">
                 <div className="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#F4F8FB]">
                   <div className="w-6 h-6 rounded-full bg-[#00695C]/10 text-[#00695C] flex items-center justify-center shrink-0 mt-0.5">
-                    <span className="material-symbols-outlined text-[14px]">restaurant</span>
+                    <span className="material-symbols-outlined text-[11px]">restaurant</span>
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[12px] text-[#001630] font-semibold">
+                    <p className="text-[11.5px] text-[#001630] font-semibold">
                       Fasting &amp; Hydration Note
                     </p>
-                    <p className="text-[12.5px] text-[#546882]">
+                    <p className="text-[11.5px] text-[#546882]">
                       {booking.primaryCategory === 'test' &&
                       booking.items.every(
                         (i) => i.id === 'test-hba1c' || i.id === 'test-cbc'
@@ -1232,15 +1232,15 @@ export function LabBookingConfirmedScreen({
                 </div>
                 <div className="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#F4F8FB]">
                   <div className="w-6 h-6 rounded-full bg-[#00695C]/10 text-[#00695C] flex items-center justify-center shrink-0 mt-0.5">
-                    <span className="material-symbols-outlined text-[14px]">verified_user</span>
+                    <span className="material-symbols-outlined text-[11px]">verified_user</span>
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[12px] text-[#001630] font-semibold">
+                    <p className="text-[11.5px] text-[#001630] font-semibold">
                       {booking.collectionType === 'home'
                         ? 'Certified Home Phlebotomist Visit'
                         : 'NABL Automated Lab Processing'}
                     </p>
-                    <p className="text-[12.5px] text-[#546882]">
+                    <p className="text-[11.5px] text-[#546882]">
                       {booking.collectionType === 'home'
                         ? 'Our technician will call 15 mins prior to arrival with temperature-controlled vacutainers. Reports auto-sync to Lab Reports.'
                         : 'Walk straight to the Diagnostics Priority Desk with your QR pass. Verified PDF reports auto-sync to Lab Reports.'}
@@ -1255,19 +1255,19 @@ export function LabBookingConfirmedScreen({
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-lg bg-[#057A55]/15 text-[#046C4E] flex items-center justify-center">
-                    <span className="material-symbols-outlined text-[20px]">receipt_long</span>
+                    <span className="material-symbols-outlined text-[16px]">receipt_long</span>
                   </div>
                   <div>
-                    <h3 className="text-[14px] font-semibold text-[#001630]">Payment Receipt</h3>
-                    <p className="text-[11px] text-[#546882] font-mono">TXN: {booking.txnId}</p>
+                    <h3 className="text-[11.5px] font-semibold text-[#001630]">Payment Receipt</h3>
+                    <p className="text-[11.5px] text-[#546882] font-mono">TXN: {booking.txnId}</p>
                   </div>
                 </div>
-                <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#057A55]/15 text-[#046C4E] font-semibold">
+                <span className="text-[11.5px] px-2 py-0.5 rounded-full bg-[#057A55]/15 text-[#046C4E] font-semibold">
                   Paid in Full
                 </span>
               </div>
 
-              <div className="space-y-2 text-[13px] py-2">
+              <div className="space-y-2 text-[11.5px] py-2">
                 {booking.items.map((item) => (
                   <div key={item.id} className="flex items-center justify-between gap-2 text-[#546882]">
                     <span className="truncate">{item.title}</span>
@@ -1282,7 +1282,7 @@ export function LabBookingConfirmedScreen({
                       ? 'Home Sample Collection Fee'
                       : 'Lab Registration & Barcode Fee'}
                   </span>
-                  <span className="text-[12px] text-[#057A55] font-semibold uppercase">Free</span>
+                  <span className="text-[11.5px] text-[#057A55] font-semibold uppercase">Free</span>
                 </div>
                 <div className="flex items-center justify-between text-[#546882]">
                   <span>Applicable Taxes &amp; GST</span>
@@ -1290,27 +1290,27 @@ export function LabBookingConfirmedScreen({
                 </div>
                 <div className="flex items-center justify-between pt-2 border-t border-dashed border-[#D8E3EF] font-semibold text-[#001630]">
                   <span>Total Paid</span>
-                  <span className="text-[16px] font-bold text-[#005A52] tabular-nums">
+                  <span className="text-[13px] font-bold text-[#005A52] tabular-nums">
                     ₹{booking.totalPaid.toLocaleString('en-IN')}.00
                   </span>
                 </div>
               </div>
 
               <div className="mt-3 pt-3 border-t border-[#D8E3EF] space-y-2">
-                <div className="flex items-center justify-between text-[13px]">
+                <div className="flex items-center justify-between text-[11.5px]">
                   <div className="flex items-center gap-1.5 text-[#546882]">
-                    <span className="material-symbols-outlined text-[18px] text-[#00695C]">
+                    <span className="material-symbols-outlined text-[14px] text-[#00695C]">
                       account_balance_wallet
                     </span>
                     <span>
                       {booking.paidViaWallet ? 'Paid via WalleTree 1-Tap' : 'Paid via UPI / Card'}
                     </span>
                   </div>
-                  <span className="text-[12px] text-[#001630] font-medium tabular-nums">
+                  <span className="text-[11.5px] text-[#001630] font-medium tabular-nums">
                     Bal: ₹{walletBalance.toLocaleString('en-IN')}
                   </span>
                 </div>
-                <div className="text-[11px] font-mono text-[#546882]">
+                <div className="text-[11.5px] font-mono text-[#546882]">
                   <span>Invoice No: {booking.invoiceNo}</span>
                 </div>
               </div>
@@ -1320,13 +1320,13 @@ export function LabBookingConfirmedScreen({
             <section className="flex items-center justify-between p-3.5 rounded-2xl bg-[#EFFAF5] border border-[#057A55]/15">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-full bg-white flex items-center justify-center text-[#00695C] shadow-xs">
-                  <span className="material-symbols-outlined text-[20px]">headset_mic</span>
+                  <span className="material-symbols-outlined text-[16px]">headset_mic</span>
                 </div>
                 <div>
-                  <p className="text-[14px] text-[#001630] font-semibold">
+                  <p className="text-[11.5px] text-[#001630] font-semibold">
                     Need to Reschedule Sample Slot?
                   </p>
-                  <p className="text-[13px] text-[#546882]">NABL Lab Desk: +91 33 2456 7099</p>
+                  <p className="text-[11.5px] text-[#546882]">NABL Lab Desk: +91 33 2456 7099</p>
                 </div>
               </div>
               <a
@@ -1337,7 +1337,7 @@ export function LabBookingConfirmedScreen({
                 }}
                 className="h-9 px-3 rounded-lg bg-white text-[#00695C] flex items-center justify-center shadow-xs hover:bg-[#E3F6F0] transition-colors"
               >
-                <span className="material-symbols-outlined text-[16px]">call</span>
+                <span className="material-symbols-outlined text-[13px]">call</span>
               </a>
             </section>
 
@@ -1346,17 +1346,17 @@ export function LabBookingConfirmedScreen({
               <button
                 type="button"
                 onClick={() => onNavigate('bookings-hub')}
-                className="w-full h-[50px] rounded-xl bg-[#00695C] hover:bg-[#00554A] text-white text-[14px] font-semibold flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.99] cursor-pointer"
+                className="w-full h-[50px] rounded-xl bg-[#00695C] hover:bg-[#00554A] text-white text-[11.5px] font-semibold flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.99] cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[20px]">calendar_today</span>
+                <span className="material-symbols-outlined text-[16px]">calendar_today</span>
                 <span>Go to My Bookings</span>
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('dashboard')}
-                className="w-full h-11 rounded-xl bg-white hover:bg-[#EFFAF5] text-[#001630] text-[14px] font-semibold flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-[0.99] cursor-pointer"
+                className="w-full h-11 rounded-xl bg-white hover:bg-[#EFFAF5] text-[#001630] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-[0.99] cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[18px]">home</span>
+                <span className="material-symbols-outlined text-[14px]">home</span>
                 <span>Back to Home Dashboard</span>
               </button>
             </section>

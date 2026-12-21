@@ -1,5 +1,6 @@
 import React from 'react';
-import { AppScreen, PatientProfile } from '../types';
+import { APP_THEMES } from '../data/themes';
+import { AppScreen, AppThemeId, PatientProfile } from '../types';
 import { BrandWordmark, SafeImage } from './BrandMark';
 
 interface NavigationDrawerProps {
@@ -11,6 +12,8 @@ interface NavigationDrawerProps {
   upcomingCount: number;
   newReportsCount: number;
   familyCount: number;
+  theme: AppThemeId;
+  onThemeChange: (theme: AppThemeId) => void;
   onNavigate: (screen: AppScreen) => void;
   onOpenQrPass: () => void;
   onOpenEditProfile: () => void;
@@ -28,6 +31,8 @@ export function NavigationDrawer({
   upcomingCount,
   newReportsCount,
   familyCount,
+  theme,
+  onThemeChange,
   onNavigate,
   onOpenQrPass,
   onOpenEditProfile,
@@ -72,7 +77,7 @@ export function NavigationDrawer({
               onClick={onClose}
               className="w-8 h-8 rounded-full bg-[#dde9ff]/60 hover:bg-[#d4e3ff] flex items-center justify-center text-[#43474e] hover:text-[#001630] transition-colors active:scale-90 cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[20px]">close</span>
+              <span className="material-symbols-outlined text-[16px]">close</span>
             </button>
           </div>
 
@@ -81,16 +86,16 @@ export function NavigationDrawer({
             <div className="mt-2 p-3.5 rounded-2xl bg-gradient-to-br from-[#F0F5FD] via-white to-[#EBF3FC]/40 border border-[#D8E3EF] shadow-xs space-y-3">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-2xl bg-[#EBF3FC] text-[#125db2] flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-[26px]">person_outline</span>
+                  <span className="material-symbols-outlined text-[21px]">person_outline</span>
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
-                    <h3 className="text-[15px] font-bold text-[#001630]">Guest Visitor</h3>
-                    <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9.5px] font-bold uppercase">
+                    <h3 className="text-[12px] font-bold text-[#001630]">Guest Visitor</h3>
+                    <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[11.5px] font-bold uppercase">
                       Guest
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#546882] mt-0.5">
+                  <p className="text-[11.5px] text-[#546882] mt-0.5">
                     Sign in to link UHID, records &amp; WalleTree
                   </p>
                 </div>
@@ -101,9 +106,9 @@ export function NavigationDrawer({
                   onClose();
                   onSignIn();
                 }}
-                className="w-full h-9 rounded-xl bg-[#001630] hover:bg-[#125db2] text-white text-[12.5px] font-semibold flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
+                className="w-full h-9 rounded-xl bg-[#001630] hover:bg-[#125db2] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[16px]">login</span>
+                <span className="material-symbols-outlined text-[13px]">login</span>
                 <span>Sign In / Register</span>
               </button>
             </div>
@@ -121,10 +126,10 @@ export function NavigationDrawer({
 
                 <div className="flex flex-col min-w-0 flex-1 justify-center">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <h3 className="text-[15px] font-bold text-[#001630] truncate leading-tight">
+                    <h3 className="text-[12px] font-bold text-[#001630] truncate leading-tight">
                       {activePatient.name}
                     </h3>
-                    <span className="px-1.5 py-0.5 rounded-md bg-[#125db2]/10 text-[#125db2] text-[9.5px] font-bold tracking-tight shrink-0">
+                    <span className="px-1.5 py-0.5 rounded-md bg-[#125db2]/10 text-[#125db2] text-[11.5px] font-bold tracking-tight shrink-0">
                       {activePatient.relation === 'Self' ? 'Self / Primary' : activePatient.relation}
                     </span>
                     <button
@@ -134,16 +139,16 @@ export function NavigationDrawer({
                         onClose();
                         onOpenEditProfile();
                       }}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EBF3FC] hover:bg-[#125db2]/10 text-[#125db2] border border-[#125db2]/20 transition-all text-[10px] font-semibold active:scale-95 shrink-0 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EBF3FC] hover:bg-[#125db2]/10 text-[#125db2] border border-[#125db2]/20 transition-all text-[11.5px] font-semibold active:scale-95 shrink-0 cursor-pointer"
                     >
-                      <span className="material-symbols-outlined text-[12px]">edit</span>
+                      <span className="material-symbols-outlined text-[10px]">edit</span>
                       <span>Edit</span>
                     </button>
                   </div>
 
                   <div className="flex items-center gap-1.5 mt-1.5">
-                    <span className="text-[11px] text-[#546882] font-medium leading-none">UHID:</span>
-                    <span className="text-[11px] font-semibold text-[#001630] font-mono tracking-wide leading-none">
+                    <span className="text-[11.5px] text-[#546882] font-medium leading-none">UHID:</span>
+                    <span className="text-[11.5px] font-semibold text-[#001630] font-mono tracking-wide leading-none">
                       {activePatient.uhid}
                     </span>
                     <button
@@ -154,9 +159,9 @@ export function NavigationDrawer({
                         navigator.clipboard?.writeText(activePatient.uhid).catch(() => {});
                         onNotify(`UHID ${activePatient.uhid} copied to clipboard`);
                       }}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-50/80 hover:bg-blue-100 text-[#0b2b4e] border border-blue-100/80 transition-colors text-[10px] font-medium active:scale-95 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-50/80 hover:bg-blue-100 text-[#0b2b4e] border border-blue-100/80 transition-colors text-[11.5px] font-medium active:scale-95 cursor-pointer"
                     >
-                      <span className="material-symbols-outlined text-[11px] leading-none text-slate-500">
+                      <span className="material-symbols-outlined text-[10px] leading-none text-slate-500">
                         content_copy
                       </span>
                     </button>
@@ -199,14 +204,14 @@ export function NavigationDrawer({
                   </svg>
                 </div>
                 <div className="flex flex-col min-w-0 flex-1">
-                  <span className="text-[12px] font-bold text-[#001630] leading-tight truncate">
+                  <span className="text-[11.5px] font-bold text-[#001630] leading-tight truncate">
                     Digital Hospital QR Pass
                   </span>
-                  <p className="text-[10px] text-[#546882] leading-tight mt-0.5 truncate">
+                  <p className="text-[11.5px] text-[#546882] leading-tight mt-0.5 truncate">
                     Scan at OPD &amp; Billing Kiosks
                   </p>
                   <div className="flex items-center justify-between mt-1.5 pt-1 border-t border-[#D8E3EF]/60">
-                    <span className="text-[9px] font-bold text-[#127A48] tracking-wide uppercase flex items-center gap-1">
+                    <span className="text-[11.5px] font-bold text-[#127A48] tracking-wide uppercase flex items-center gap-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#127A48]" /> Active ABHA
                     </span>
                     <button
@@ -215,10 +220,10 @@ export function NavigationDrawer({
                         onClose();
                         onOpenQrPass();
                       }}
-                      className="inline-flex items-center gap-0.5 text-[10.5px] font-bold text-[#125db2] hover:text-[#001630] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-0.5 text-[11.5px] font-bold text-[#125db2] hover:text-[#001630] transition-colors cursor-pointer"
                     >
                       <span>View Pass</span>
-                      <span className="material-symbols-outlined text-[12px]">arrow_forward</span>
+                      <span className="material-symbols-outlined text-[10px]">arrow_forward</span>
                     </button>
                   </div>
                 </div>
@@ -232,7 +237,7 @@ export function NavigationDrawer({
           {/* Group 1: Care & Consultations */}
           <div className="mb-3">
             <div className="px-2 py-1">
-              <span className="text-[10px] font-bold text-[#546882]/80 uppercase tracking-wider">
+              <span className="text-[11.5px] font-bold text-[#546882]/80 uppercase tracking-wider">
                 Care &amp; Consultations
               </span>
             </div>
@@ -244,26 +249,26 @@ export function NavigationDrawer({
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-9 h-9 rounded-xl bg-[#125db2]/10 text-[#125db2] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                    <span className="material-symbols-outlined material-symbols-filled text-[20px]">
+                    <span className="material-symbols-outlined material-symbols-filled text-[16px]">
                       event_available
                     </span>
                   </div>
                   <div className="flex flex-col min-w-0">
-                    <span className="text-[13px] font-semibold text-[#001630] truncate leading-snug">
+                    <span className="text-[11.5px] font-semibold text-[#001630] truncate leading-snug">
                       Appointments &amp; Consult
                     </span>
-                    <span className="text-[11px] text-[#546882] leading-tight">
+                    <span className="text-[11.5px] text-[#546882] leading-tight">
                       Doctor visits &amp; teleconsult
                     </span>
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   {!isGuest && upcomingCount > 0 && (
-                    <span className="px-2 py-0.5 rounded-full bg-[#125db2] text-white text-[10px] font-bold leading-none shadow-xs">
+                    <span className="px-2 py-0.5 rounded-full bg-[#125db2] text-white text-[11.5px] font-bold leading-none shadow-xs">
                       {upcomingCount} Upcoming
                     </span>
                   )}
-                  <span className="material-symbols-outlined text-[18px] text-[#546882]/60">
+                  <span className="material-symbols-outlined text-[14px] text-[#546882]/60">
                     chevron_right
                   </span>
                 </div>
@@ -276,18 +281,18 @@ export function NavigationDrawer({
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-9 h-9 rounded-xl bg-[#C5221F]/10 text-[#C5221F] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                    <span className="material-symbols-outlined material-symbols-filled text-[20px]">
+                    <span className="material-symbols-outlined material-symbols-filled text-[16px]">
                       monitoring
                     </span>
                   </div>
                   <div className="flex flex-col min-w-0">
-                    <span className="text-[13px] font-semibold text-[#001630] truncate leading-snug">
+                    <span className="text-[11.5px] font-semibold text-[#001630] truncate leading-snug">
                       Health Vitals &amp; Trackers
                     </span>
-                    <span className="text-[11px] text-[#546882] leading-tight">BP, Sugar &amp; Pulse</span>
+                    <span className="text-[11.5px] text-[#546882] leading-tight">BP, Sugar &amp; Pulse</span>
                   </div>
                 </div>
-                <span className="material-symbols-outlined text-[18px] text-[#546882]/60 shrink-0">
+                <span className="material-symbols-outlined text-[14px] text-[#546882]/60 shrink-0">
                   chevron_right
                 </span>
               </button>
@@ -299,18 +304,18 @@ export function NavigationDrawer({
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-9 h-9 rounded-xl bg-[#001630]/10 text-[#001630] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                    <span className="material-symbols-outlined material-symbols-filled text-[20px]">
+                    <span className="material-symbols-outlined material-symbols-filled text-[16px]">
                       apartment
                     </span>
                   </div>
                   <div className="flex flex-col min-w-0">
-                    <span className="text-[13px] font-semibold text-[#001630] truncate leading-snug">
+                    <span className="text-[11.5px] font-semibold text-[#001630] truncate leading-snug">
                       Hospital Services
                     </span>
-                    <span className="text-[11px] text-[#546882] leading-tight">Departments &amp; doctors</span>
+                    <span className="text-[11.5px] text-[#546882] leading-tight">Departments &amp; doctors</span>
                   </div>
                 </div>
-                <span className="material-symbols-outlined text-[18px] text-[#546882]/60 shrink-0">
+                <span className="material-symbols-outlined text-[14px] text-[#546882]/60 shrink-0">
                   chevron_right
                 </span>
               </button>
@@ -322,7 +327,7 @@ export function NavigationDrawer({
           {/* Group 2: Records & Billing */}
           <div className="mb-3">
             <div className="px-2 py-1">
-              <span className="text-[10px] font-bold text-[#546882]/80 uppercase tracking-wider">
+              <span className="text-[11.5px] font-bold text-[#546882]/80 uppercase tracking-wider">
                 Records &amp; Billing
               </span>
             </div>
@@ -330,30 +335,30 @@ export function NavigationDrawer({
               <button
                 type="button"
                 onClick={() => go('clinical-records')}
-                className="w-full text-left flex items-center justify-between p-2.5 rounded-xl hover:bg-[#eff3ff] active:bg-[#e6eeff] transition-colors group cursor-pointer"
+                className="w-full text-left flex items-center justify-between gap-2 p-2.5 rounded-xl hover:bg-[#eff3ff] active:bg-[#e6eeff] transition-colors group cursor-pointer"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-9 h-9 rounded-xl bg-[#127A48]/10 text-[#127A48] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                    <span className="material-symbols-outlined material-symbols-filled text-[20px]">
+                    <span className="material-symbols-outlined material-symbols-filled text-[16px]">
                       clinical_notes
                     </span>
                   </div>
                   <div className="flex flex-col min-w-0">
-                    <span className="text-[13px] font-semibold text-[#001630] truncate leading-snug">
+                    <span className="text-[11.5px] font-semibold text-[#001630] truncate leading-snug">
                       Lab Reports &amp; Diagnostics
                     </span>
-                    <span className="text-[11px] text-[#546882] leading-tight">
+                    <span className="text-[11.5px] text-[#546882] leading-tight truncate">
                       Blood tests, X-rays &amp; MRI
                     </span>
                   </div>
                 </div>
-                <div className="flex items-center gap-1.5 shrink-0">
+                <div className="flex items-center gap-1 shrink-0">
                   {!isGuest && newReportsCount > 0 && (
-                    <span className="px-2 py-0.5 rounded-full bg-[#127A48] text-white text-[10px] font-bold leading-none shadow-xs">
+                    <span className="px-2 py-0.5 rounded-full bg-[#127A48] text-white text-[11.5px] font-bold leading-none whitespace-nowrap shadow-xs">
                       {newReportsCount} New
                     </span>
                   )}
-                  <span className="material-symbols-outlined text-[18px] text-[#546882]/60">
+                  <span className="material-symbols-outlined text-[14px] text-[#546882]/60">
                     chevron_right
                   </span>
                 </div>
@@ -362,30 +367,30 @@ export function NavigationDrawer({
               <button
                 type="button"
                 onClick={() => go('clinical-records')}
-                className="w-full text-left flex items-center justify-between p-2.5 rounded-xl hover:bg-[#eff3ff] active:bg-[#e6eeff] transition-colors group cursor-pointer"
+                className="w-full text-left flex items-center justify-between gap-2 p-2.5 rounded-xl hover:bg-[#eff3ff] active:bg-[#e6eeff] transition-colors group cursor-pointer"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-9 h-9 rounded-xl bg-[#9C27B0]/10 text-[#9C27B0] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                    <span className="material-symbols-outlined material-symbols-filled text-[20px]">
+                    <span className="material-symbols-outlined material-symbols-filled text-[16px]">
                       medication
                     </span>
                   </div>
                   <div className="flex flex-col min-w-0">
-                    <span className="text-[13px] font-semibold text-[#001630] truncate leading-snug">
+                    <span className="text-[11.5px] font-semibold text-[#001630] truncate leading-snug">
                       Prescriptions &amp; Refill
                     </span>
-                    <span className="text-[11px] text-[#546882] leading-tight">
+                    <span className="text-[11.5px] text-[#546882] leading-tight truncate">
                       Active dosages &amp; pharmacy
                     </span>
                   </div>
                 </div>
-                <div className="flex items-center gap-1.5 shrink-0">
+                <div className="flex items-center gap-1 shrink-0">
                   {!isGuest && (
-                    <span className="px-1.5 py-0.5 rounded-md bg-[#9C27B0]/10 text-[#9C27B0] text-[9.5px] font-bold leading-none">
+                    <span className="px-1.5 py-0.5 rounded-md bg-[#9C27B0]/10 text-[#9C27B0] text-[11.5px] font-bold leading-none whitespace-nowrap">
                       Refill due
                     </span>
                   )}
-                  <span className="material-symbols-outlined text-[18px] text-[#546882]/60">
+                  <span className="material-symbols-outlined text-[14px] text-[#546882]/60">
                     chevron_right
                   </span>
                 </div>
@@ -398,26 +403,26 @@ export function NavigationDrawer({
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-9 h-9 rounded-xl bg-[#FFF4E5] text-[#B45309] flex items-center justify-center shrink-0 border border-[#B45309]/20 group-hover:scale-105 transition-transform">
-                    <span className="material-symbols-outlined material-symbols-filled text-[20px]">
+                    <span className="material-symbols-outlined material-symbols-filled text-[16px]">
                       account_balance_wallet
                     </span>
                   </div>
                   <div className="flex flex-col min-w-0">
-                    <span className="text-[13px] font-semibold text-[#001630] truncate leading-snug">
+                    <span className="text-[11.5px] font-semibold text-[#001630] truncate leading-snug">
                       My WalleTree
                     </span>
-                    <span className="text-[11px] font-bold text-[#B45309] leading-tight tabular-nums">
+                    <span className="text-[11.5px] font-bold text-[#B45309] leading-tight tabular-nums">
                       {isGuest ? 'Sign in to view' : `₹ ${formattedWallet}`}
                     </span>
                   </div>
                 </div>
                 <div className="flex items-center gap-1 shrink-0">
                   {!isGuest && (
-                    <span className="px-1.5 py-0.5 rounded bg-[#B45309]/10 text-[#B45309] text-[9px] font-bold">
+                    <span className="px-1.5 py-0.5 rounded bg-[#B45309]/10 text-[#B45309] text-[11.5px] font-bold">
                       Active
                     </span>
                   )}
-                  <span className="material-symbols-outlined text-[18px] text-[#546882]/60">
+                  <span className="material-symbols-outlined text-[14px] text-[#546882]/60">
                     chevron_right
                   </span>
                 </div>
@@ -430,7 +435,7 @@ export function NavigationDrawer({
           {/* Group 3: Account & Support */}
           <div className="mb-1">
             <div className="px-2 py-1">
-              <span className="text-[10px] font-bold text-[#546882]/80 uppercase tracking-wider">
+              <span className="text-[11.5px] font-bold text-[#546882]/80 uppercase tracking-wider">
                 Account &amp; Support
               </span>
             </div>
@@ -442,18 +447,18 @@ export function NavigationDrawer({
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-9 h-9 rounded-xl bg-[#EBF3FC] text-[#125db2] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                    <span className="material-symbols-outlined material-symbols-filled text-[20px]">groups</span>
+                    <span className="material-symbols-outlined material-symbols-filled text-[16px]">groups</span>
                   </div>
                   <div className="flex flex-col min-w-0">
-                    <span className="text-[13px] font-semibold text-[#001630] truncate leading-snug">
+                    <span className="text-[11.5px] font-semibold text-[#001630] truncate leading-snug">
                       Family Members
                     </span>
-                    <span className="text-[11px] text-[#546882] leading-tight">
+                    <span className="text-[11.5px] text-[#546882] leading-tight">
                       {isGuest ? 'Sign in to link family' : `${familyCount} Members linked`}
                     </span>
                   </div>
                 </div>
-                <span className="material-symbols-outlined text-[18px] text-[#546882]/60 shrink-0">
+                <span className="material-symbols-outlined text-[14px] text-[#546882]/60 shrink-0">
                   chevron_right
                 </span>
               </button>
@@ -465,16 +470,16 @@ export function NavigationDrawer({
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-9 h-9 rounded-xl bg-[#e6eeff] text-[#546882] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                    <span className="material-symbols-outlined text-[20px]">tune</span>
+                    <span className="material-symbols-outlined text-[16px]">tune</span>
                   </div>
                   <div className="flex flex-col min-w-0">
-                    <span className="text-[13px] font-semibold text-[#001630] truncate leading-snug">
+                    <span className="text-[11.5px] font-semibold text-[#001630] truncate leading-snug">
                       Settings &amp; Security
                     </span>
-                    <span className="text-[11px] text-[#546882] leading-tight">mPIN, biometrics</span>
+                    <span className="text-[11.5px] text-[#546882] leading-tight">mPIN, biometrics</span>
                   </div>
                 </div>
-                <span className="material-symbols-outlined text-[18px] text-[#546882]/60 shrink-0">
+                <span className="material-symbols-outlined text-[14px] text-[#546882]/60 shrink-0">
                   chevron_right
                 </span>
               </button>
@@ -486,21 +491,74 @@ export function NavigationDrawer({
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-9 h-9 rounded-xl bg-[#127A48]/10 text-[#127A48] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                    <span className="material-symbols-outlined text-[20px]">help_center</span>
+                    <span className="material-symbols-outlined text-[16px]">help_center</span>
                   </div>
                   <div className="flex flex-col min-w-0">
-                    <span className="text-[13px] font-semibold text-[#001630] truncate leading-snug">
+                    <span className="text-[11.5px] font-semibold text-[#001630] truncate leading-snug">
                       Help &amp; Support
                     </span>
-                    <span className="text-[11px] text-[#546882] leading-tight">24×7 assistance</span>
+                    <span className="text-[11.5px] text-[#546882] leading-tight">24×7 assistance</span>
                   </div>
                 </div>
-                <span className="material-symbols-outlined text-[18px] text-[#546882]/60 shrink-0">
+                <span className="material-symbols-outlined text-[14px] text-[#546882]/60 shrink-0">
                   chevron_right
                 </span>
               </button>
             </div>
           </div>
+
+          {!isGuest && (
+            <>
+              <div className="my-2 border-t border-[#D8E3EF]/60" />
+
+              {/* Group 4: App Theme Switcher */}
+              <div className="mb-1 px-2 py-1.5">
+                <div className="flex items-center justify-between mb-2">
+                  <div className="flex items-center gap-1.5">
+                    <span className="material-symbols-outlined text-[13px] text-[#125db2]">
+                      palette
+                    </span>
+                    <span className="text-[11.5px] font-bold text-[#546882]/90 uppercase tracking-wider">
+                      App Theme
+                    </span>
+                  </div>
+                  <span className="text-[11.5px] font-semibold text-[#125db2]">
+                    {APP_THEMES.find((t) => t.id === theme)?.label}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-2 py-0.5">
+                  {APP_THEMES.map((option) => {
+                    const active = option.id === theme;
+                    return (
+                      <button
+                        key={option.id}
+                        type="button"
+                        title={option.label}
+                        aria-label={`Set theme to ${option.label}`}
+                        aria-pressed={active}
+                        onClick={() => onThemeChange(option.id)}
+                        className={`w-10 h-10 rounded-full flex items-center justify-center transition-all active:scale-95 cursor-pointer ${
+                          active
+                            ? 'ring-2 ring-offset-2 shadow-sm scale-105'
+                            : 'ring-1 ring-[#D8E3EF] hover:scale-105 opacity-90 hover:opacity-100'
+                        }`}
+                        style={{
+                          backgroundColor: option.accent,
+                          ...(active ? { boxShadow: `0 0 0 2px #fff, 0 0 0 4px ${option.accent}` } : {}),
+                        }}
+                      >
+                        {active && (
+                          <span className="material-symbols-outlined text-[15px] text-white font-bold">
+                            check
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </>
+          )}
         </div>
 
         {/* Drawer Footer */}
@@ -512,9 +570,9 @@ export function NavigationDrawer({
                 onClose();
                 onSignIn();
               }}
-              className="w-full h-10 rounded-xl bg-[#001630] hover:bg-[#125db2] text-white text-[13px] font-semibold flex items-center justify-center gap-2 transition-colors active:scale-98 cursor-pointer"
+              className="w-full h-10 rounded-xl bg-[#001630] hover:bg-[#125db2] text-white text-[11.5px] font-semibold flex items-center justify-center gap-2 transition-colors active:scale-98 cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[18px]">login</span>
+              <span className="material-symbols-outlined text-[14px]">login</span>
               <span>Sign In / Create Account</span>
             </button>
           ) : (
@@ -524,25 +582,25 @@ export function NavigationDrawer({
                 onClose();
                 onLogout();
               }}
-              className="w-full h-10 rounded-xl bg-red-50 hover:bg-red-100 text-[#C5221F] text-[13px] font-semibold flex items-center justify-center gap-2 transition-colors active:scale-98 cursor-pointer"
+              className="w-full h-10 rounded-xl bg-red-50 hover:bg-red-100 text-[#C5221F] text-[11.5px] font-semibold flex items-center justify-center gap-2 transition-colors active:scale-98 cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[18px]">logout</span>
+              <span className="material-symbols-outlined text-[14px]">logout</span>
               <span>Log Out</span>
             </button>
           )}
           <div className="mt-3 flex flex-col items-center justify-center text-center gap-1">
-            <div className="flex items-center gap-2 text-[#546882] text-[10px] font-medium">
+            <div className="flex items-center gap-2 text-[#546882] text-[11.5px] font-medium">
               <span className="flex items-center gap-0.5">
-                <span className="material-symbols-outlined text-[11px] text-[#127A48]">verified</span> NABH
+                <span className="material-symbols-outlined text-[10px] text-[#127A48]">verified</span> NABH
               </span>
               <span>•</span>
               <span className="flex items-center gap-0.5">
-                <span className="material-symbols-outlined text-[11px] text-[#125db2]">verified_user</span> ABDM
+                <span className="material-symbols-outlined text-[10px] text-[#125db2]">verified_user</span> ABDM
               </span>
               <span>•</span>
               <span>v2.4.1</span>
             </div>
-            <p className="text-[10px] text-[#546882]/80">Powered by Triotree Technologies Pvt. Ltd.</p>
+            <p className="text-[11.5px] text-[#546882]/80">Powered by Triotree Technologies Pvt. Ltd.</p>
           </div>
         </div>
       </aside>

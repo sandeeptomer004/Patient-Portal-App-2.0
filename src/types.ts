@@ -23,6 +23,8 @@ export type AppScreen =
 
 export type LanguageCode = 'en' | 'bn' | 'hi';
 
+export type AppThemeId = 'blue' | 'teal' | 'indigo' | 'emerald' | 'plum';
+
 export type ConsultationMode = 'opd' | 'tele';
 
 export interface PatientProfile {

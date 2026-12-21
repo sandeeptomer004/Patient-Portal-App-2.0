@@ -134,9 +134,9 @@ export function VitalTrackerScreen({
             onClick={onBack}
             className="w-9 h-9 -ml-1 rounded-full flex items-center justify-center text-[#0D1B2A] hover:bg-[#EFF4FA] active:scale-95 transition-all cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[22px]">arrow_back</span>
+            <span className="material-symbols-outlined text-[18px]">arrow_back</span>
           </button>
-          <h1 className="text-[17px] font-bold text-[#0D1B2A] tracking-tight">Vital Tracker</h1>
+          <h1 className="text-[13.5px] font-bold text-[#0D1B2A] tracking-tight">Vital Tracker</h1>
         </div>
       </header>
 
@@ -144,11 +144,11 @@ export function VitalTrackerScreen({
         {/* Hero Heading & Overall Status Banner */}
         <div className="px-4 pt-4 pb-3 space-y-3.5">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-[21px] font-extrabold text-[#0D1B2A] tracking-tight">
+            <h2 className="text-[17px] font-extrabold text-[#0D1B2A] tracking-tight">
               Health Vitals
             </h2>
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11px] font-bold">
-              <span className="material-symbols-outlined material-symbols-filled text-[14px]">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11.5px] font-bold">
+              <span className="material-symbols-outlined material-symbols-filled text-[11px]">
                 verified
               </span>
               <span>Synced • Today</span>
@@ -158,15 +158,15 @@ export function VitalTrackerScreen({
           <div className="rounded-2xl bg-[#EFFAF5] border border-[#057A55]/25 p-3.5 flex items-center justify-between gap-3 shadow-xs">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-11 h-11 rounded-2xl bg-[#D1F5E5] text-[#046C4E] flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined material-symbols-filled text-[24px]">
+                <span className="material-symbols-outlined material-symbols-filled text-[19px]">
                   monitor_heart
                 </span>
               </div>
               <div className="min-w-0">
-                <span className="block text-[10px] font-extrabold uppercase tracking-wider text-[#046C4E]">
+                <span className="block text-[11.5px] font-extrabold uppercase tracking-wider text-[#046C4E]">
                   OVERALL STATUS
                 </span>
-                <p className="text-[15.5px] font-extrabold text-[#0D1B2A] leading-snug truncate">
+                <p className="text-[12.5px] font-extrabold text-[#0D1B2A] leading-snug truncate">
                   {normalCount === 4 ? 'All 4 Vitals Normal' : `${normalCount} of 4 Vitals Normal`}
                 </p>
               </div>
@@ -175,22 +175,22 @@ export function VitalTrackerScreen({
             <button
               type="button"
               onClick={() => onOpenLogVital('bp')}
-              className="h-10 px-4 rounded-xl bg-[#00695C] hover:bg-[#00554A] text-white text-[13px] font-semibold flex items-center gap-1 shadow-sm active:scale-95 transition-all shrink-0 cursor-pointer"
+              className="h-10 px-4 rounded-xl bg-[#00695C] hover:bg-[#00554A] text-white text-[11.5px] font-semibold flex items-center gap-1 shadow-sm active:scale-95 transition-all shrink-0 cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[16px] font-bold">add</span>
+              <span className="material-symbols-outlined text-[13px] font-bold">add</span>
               <span>Log Vital</span>
             </button>
           </div>
         </div>
 
         {/* Category Tabs Bar */}
-        <div className="px-4 pt-2 bg-gradient-to-r from-[#EEF4FB] via-[#F1F3FC] to-[#FCEEEB]">
+        <div className="px-4 pt-2 bg-gradient-to-r from-[#EEF4FB] via-[#F1F3FC] to-[#FCEEEB] border-b border-[#D8E3EF]/60">
           <div className="grid grid-cols-4 gap-1">
             {[
-              { id: 'all' as VitalTab, label: 'All Vitals', icon: 'monitor_heart', color: 'text-[#046C4E]' },
-              { id: 'heart-bp' as VitalTab, label: 'Heart & BP', icon: 'favorite', color: 'text-[#E11D48]' },
-              { id: 'sugar' as VitalTab, label: 'Blood Sugar', icon: 'water_drop', color: 'text-[#1D63B8]' },
-              { id: 'spo2-temp' as VitalTab, label: 'SpO2 & Temp', icon: 'spo2', color: 'text-[#057A55]' },
+              { id: 'all' as VitalTab, label: 'All', icon: 'monitor_heart' },
+              { id: 'heart-bp' as VitalTab, label: 'Heart & BP', icon: 'favorite' },
+              { id: 'sugar' as VitalTab, label: 'Sugar', icon: 'water_drop' },
+              { id: 'spo2-temp' as VitalTab, label: 'SpO2', icon: 'spo2' },
             ].map((tab) => {
               const active = activeTab === tab.id;
               return (
@@ -198,23 +198,27 @@ export function VitalTrackerScreen({
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`relative pt-2.5 pb-2 px-1 flex flex-col items-center justify-center gap-1 rounded-t-2xl transition-all cursor-pointer ${
-                    active ? 'bg-white shadow-[0_-2px_10px_rgba(11,43,78,0.04)]' : 'bg-transparent hover:bg-white/40'
+                  className={`relative min-w-0 pt-2 pb-1.5 px-1 flex flex-col items-center justify-center gap-1 rounded-t-xl transition-all cursor-pointer ${
+                    active ? 'bg-white shadow-[0_-2px_8px_rgba(11,43,78,0.04)]' : 'bg-transparent hover:bg-white/50'
                   }`}
                 >
-                  <span className={`material-symbols-outlined text-[20px] ${tab.color}`}>
+                  <span
+                    className={`material-symbols-outlined text-[16px] ${
+                      active ? 'text-[#125db2]' : 'text-[#546882]'
+                    }`}
+                  >
                     {tab.icon}
                   </span>
                   <span
-                    className={`text-[11px] leading-tight whitespace-nowrap ${
-                      active ? 'font-bold text-[#0D1B2A]' : 'font-medium text-[#475569]'
+                    className={`text-[11.5px] leading-tight whitespace-nowrap truncate max-w-full ${
+                      active ? 'font-bold text-[#001630]' : 'font-medium text-[#546882]'
                     }`}
                   >
                     {tab.label}
                   </span>
                   <span
-                    className={`h-[2.5px] w-5 rounded-full mt-0.5 transition-opacity ${
-                      active ? 'bg-[#D93025] opacity-100' : 'opacity-0'
+                    className={`h-[2.5px] w-6 rounded-full mt-0.5 transition-opacity ${
+                      active ? 'bg-[#125db2] opacity-100' : 'opacity-0'
                     }`}
                   />
                 </button>
@@ -226,8 +230,8 @@ export function VitalTrackerScreen({
         {/* Metrics & Logs */}
         <main className="px-4 pt-4 space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-[15.5px] font-bold text-[#0D1B2A]">Today&apos;s Vitals</h3>
-            <span className="px-2.5 py-0.5 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11px] font-bold">
+            <h3 className="text-[12.5px] font-bold text-[#0D1B2A]">Today&apos;s Vitals</h3>
+            <span className="px-2.5 py-0.5 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11.5px] font-bold">
               {visibleMetricCount} {visibleMetricCount === 1 ? 'Metric' : 'Metrics'}
             </span>
           </div>
@@ -245,22 +249,22 @@ export function VitalTrackerScreen({
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-3">
                     <div className="w-11 h-11 rounded-2xl bg-[#FFF0F3] border border-[#FECDD3] text-[#E11D48] flex items-center justify-center shrink-0">
-                      <span className="material-symbols-outlined text-[22px]">monitor_heart</span>
+                      <span className="material-symbols-outlined text-[18px]">monitor_heart</span>
                     </div>
                     <div>
-                      <span className="inline-block px-2 py-0.5 rounded-full bg-[#FFE4E8] text-[#BE123C] text-[10px] font-bold uppercase tracking-wide">
+                      <span className="inline-block px-2 py-0.5 rounded-full bg-[#FFE4E8] text-[#BE123C] text-[11.5px] font-bold uppercase tracking-wide">
                         BLOOD PRESSURE
                       </span>
                       <div className="flex items-baseline gap-1.5 mt-1">
-                        <span className="text-[24px] font-extrabold text-[#0D1B2A] tabular-nums leading-none">
+                        <span className="text-[19px] font-extrabold text-[#0D1B2A] tabular-nums leading-none">
                           {latestBp.bpSystolic} / {latestBp.bpDiastolic}
                         </span>
-                        <span className="text-[12px] font-medium text-[#64748B]">mmHg</span>
+                        <span className="text-[11.5px] font-medium text-[#64748B]">mmHg</span>
                       </div>
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11px] font-bold shrink-0">
-                    <span className="material-symbols-outlined material-symbols-filled text-[13px]">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11.5px] font-bold shrink-0">
+                    <span className="material-symbols-outlined material-symbols-filled text-[10px]">
                       check_circle
                     </span>
                     {bpNormal ? 'Normal' : 'Elevated'}
@@ -270,10 +274,10 @@ export function VitalTrackerScreen({
                 <div className="rounded-xl bg-[#FFF5F7] border border-[#FFE4E8] px-3.5 py-2.5 flex items-center justify-between gap-2">
                   <Sparkline color="#C5221F" points="4,22 24,18 44,20 64,14 84,18 104,15 118,16" />
                   <div className="text-right">
-                    <p className="text-[12px] font-bold text-[#0D1B2A] tabular-nums">
+                    <p className="text-[11.5px] font-bold text-[#0D1B2A] tabular-nums">
                       7-Day Avg: {avgSys}/{avgDia}
                     </p>
-                    <p className="text-[11px] text-[#64748B]">{latestBp.recordedAt}</p>
+                    <p className="text-[11.5px] text-[#64748B]">{latestBp.recordedAt}</p>
                   </div>
                 </div>
               </div>
@@ -291,22 +295,22 @@ export function VitalTrackerScreen({
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-3">
                     <div className="w-11 h-11 rounded-2xl bg-[#EEF0FF] border border-[#DCE1FF] text-[#4F46E5] flex items-center justify-center shrink-0">
-                      <span className="material-symbols-outlined text-[22px]">favorite</span>
+                      <span className="material-symbols-outlined text-[18px]">favorite</span>
                     </div>
                     <div>
-                      <span className="inline-block px-2 py-0.5 rounded-full bg-[#E6E9FF] text-[#4338CA] text-[10px] font-bold uppercase tracking-wide">
+                      <span className="inline-block px-2 py-0.5 rounded-full bg-[#E6E9FF] text-[#4338CA] text-[11.5px] font-bold uppercase tracking-wide">
                         HEART RATE
                       </span>
                       <div className="flex items-baseline gap-1.5 mt-1">
-                        <span className="text-[24px] font-extrabold text-[#0D1B2A] tabular-nums leading-none">
+                        <span className="text-[19px] font-extrabold text-[#0D1B2A] tabular-nums leading-none">
                           {latestHr.pulse}
                         </span>
-                        <span className="text-[12px] font-medium text-[#64748B]">bpm • Resting</span>
+                        <span className="text-[11.5px] font-medium text-[#64748B]">bpm • Resting</span>
                       </div>
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11px] font-bold shrink-0">
-                    <span className="material-symbols-outlined material-symbols-filled text-[13px]">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11.5px] font-bold shrink-0">
+                    <span className="material-symbols-outlined material-symbols-filled text-[10px]">
                       check_circle
                     </span>
                     {hrNormal ? 'Optimal' : 'Check'}
@@ -316,10 +320,10 @@ export function VitalTrackerScreen({
                 <div className="rounded-xl bg-[#F5F6FF] border border-[#E6E9FF] px-3.5 py-2.5 flex items-center justify-between gap-2">
                   <Sparkline color="#4F46E5" points="4,18 24,22 44,15 64,18 84,13 104,17 118,15" />
                   <div className="text-right">
-                    <p className="text-[12px] font-bold text-[#0D1B2A] tabular-nums">
+                    <p className="text-[11.5px] font-bold text-[#0D1B2A] tabular-nums">
                       Range: 64–88 bpm
                     </p>
-                    <p className="text-[11px] text-[#64748B]">{latestHr.recordedAt}</p>
+                    <p className="text-[11.5px] text-[#64748B]">{latestHr.recordedAt}</p>
                   </div>
                 </div>
               </div>
@@ -337,24 +341,24 @@ export function VitalTrackerScreen({
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-3">
                     <div className="w-11 h-11 rounded-2xl bg-[#EAF3FF] border border-[#D3E6FF] text-[#1D63B8] flex items-center justify-center shrink-0">
-                      <span className="material-symbols-outlined text-[22px]">water_drop</span>
+                      <span className="material-symbols-outlined text-[18px]">water_drop</span>
                     </div>
                     <div>
-                      <span className="inline-block px-2 py-0.5 rounded-full bg-[#E1EFFD] text-[#1D63B8] text-[10px] font-bold uppercase tracking-wide">
+                      <span className="inline-block px-2 py-0.5 rounded-full bg-[#E1EFFD] text-[#1D63B8] text-[11.5px] font-bold uppercase tracking-wide">
                         BLOOD GLUCOSE
                       </span>
                       <div className="flex items-baseline gap-1.5 mt-1">
-                        <span className="text-[24px] font-extrabold text-[#0D1B2A] tabular-nums leading-none">
+                        <span className="text-[19px] font-extrabold text-[#0D1B2A] tabular-nums leading-none">
                           {latestSugar.sugarFasting}
                         </span>
-                        <span className="text-[12px] font-medium text-[#64748B]">
+                        <span className="text-[11.5px] font-medium text-[#64748B]">
                           mg/dL • {latestSugar.sugarType ?? 'Fasting'}
                         </span>
                       </div>
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11px] font-bold shrink-0">
-                    <span className="material-symbols-outlined material-symbols-filled text-[13px]">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11.5px] font-bold shrink-0">
+                    <span className="material-symbols-outlined material-symbols-filled text-[10px]">
                       check_circle
                     </span>
                     {sugarNormal ? 'Normal' : 'Monitor'}
@@ -364,10 +368,10 @@ export function VitalTrackerScreen({
                 <div className="rounded-xl bg-[#F0F7FF] border border-[#DCEBFF] px-3.5 py-2.5 flex items-center justify-between gap-2">
                   <Sparkline color="#0284C7" points="4,22 24,19 44,17 64,20 84,15 104,16 118,13" />
                   <div className="text-right">
-                    <p className="text-[12px] font-bold text-[#0D1B2A] tabular-nums">
+                    <p className="text-[11.5px] font-bold text-[#0D1B2A] tabular-nums">
                       Target: &lt;100 mg/dL
                     </p>
-                    <p className="text-[11px] text-[#64748B]">{latestSugar.recordedAt}</p>
+                    <p className="text-[11.5px] text-[#64748B]">{latestSugar.recordedAt}</p>
                   </div>
                 </div>
               </div>
@@ -383,7 +387,7 @@ export function VitalTrackerScreen({
                 className="bg-white rounded-2xl p-4 shadow-[0_2px_12px_rgba(11,43,78,0.05)] border border-[#E5ECF4]/90 space-y-3 hover:shadow-md transition-shadow cursor-pointer"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[10px] font-bold uppercase tracking-wide">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11.5px] font-bold uppercase tracking-wide">
                     OXYGEN &amp; TEMPERATURE
                   </span>
                   <span className="text-[11.5px] font-medium text-[#64748B]">
@@ -394,36 +398,36 @@ export function VitalTrackerScreen({
                 <div className="grid grid-cols-2 gap-3">
                   <div className="rounded-xl bg-[#EFFAF5] border border-[#A7F3D0]/70 p-3">
                     <div className="flex items-center justify-between">
-                      <span className="material-symbols-outlined text-[20px] text-[#046C4E]">
+                      <span className="material-symbols-outlined text-[16px] text-[#046C4E]">
                         spo2
                       </span>
                       <span className="text-[11.5px] font-bold text-[#046C4E]">SpO2</span>
                     </div>
                     <div className="flex items-baseline gap-1 mt-2">
-                      <span className="text-[24px] font-extrabold text-[#0D1B2A] tabular-nums leading-none">
+                      <span className="text-[19px] font-extrabold text-[#0D1B2A] tabular-nums leading-none">
                         {latestSpo2.spo2}
                       </span>
-                      <span className="text-[12px] font-semibold text-[#64748B]">%</span>
+                      <span className="text-[11.5px] font-semibold text-[#64748B]">%</span>
                     </div>
-                    <p className="text-[11px] font-semibold text-[#046C4E] mt-1">
+                    <p className="text-[11.5px] font-semibold text-[#046C4E] mt-1">
                       Optimal (95–100%)
                     </p>
                   </div>
 
                   <div className="rounded-xl bg-[#FFF9EB] border border-[#FDE68A]/80 p-3">
                     <div className="flex items-center justify-between">
-                      <span className="material-symbols-outlined text-[20px] text-[#B45309]">
+                      <span className="material-symbols-outlined text-[16px] text-[#B45309]">
                         device_thermostat
                       </span>
                       <span className="text-[11.5px] font-bold text-[#B45309]">Temp</span>
                     </div>
                     <div className="flex items-baseline gap-1 mt-2">
-                      <span className="text-[24px] font-extrabold text-[#0D1B2A] tabular-nums leading-none">
+                      <span className="text-[19px] font-extrabold text-[#0D1B2A] tabular-nums leading-none">
                         {(latestSpo2.temperature ?? 98.4).toFixed(1)}
                       </span>
-                      <span className="text-[12px] font-semibold text-[#64748B]">°F</span>
+                      <span className="text-[11.5px] font-semibold text-[#64748B]">°F</span>
                     </div>
-                    <p className="text-[11px] font-semibold text-[#B45309] mt-1">Normal Range</p>
+                    <p className="text-[11.5px] font-semibold text-[#B45309] mt-1">Normal Range</p>
                   </div>
                 </div>
               </div>
@@ -433,14 +437,14 @@ export function VitalTrackerScreen({
           {/* Recent Vital Logs */}
           <section className="pt-1 space-y-2.5">
             <div className="flex items-center justify-between">
-              <h3 className="text-[15.5px] font-bold text-[#0D1B2A]">Recent Vital Logs</h3>
+              <h3 className="text-[12.5px] font-bold text-[#0D1B2A]">Recent Vital Logs</h3>
               <button
                 type="button"
                 onClick={() => {
                   setShowAllHistory((s) => !s);
                   onNotify(showAllHistory ? 'Showing recent logs' : 'Showing full vital log history');
                 }}
-                className="text-[12.5px] font-semibold text-[#00695C] hover:underline cursor-pointer"
+                className="text-[11.5px] font-semibold text-[#00695C] hover:underline cursor-pointer"
               >
                 {showAllHistory ? 'Show Less' : 'History'}
               </button>
@@ -448,7 +452,7 @@ export function VitalTrackerScreen({
 
             <div className="bg-white rounded-2xl border border-[#E5ECF4] shadow-xs divide-y divide-[#EEF2F7]">
               {filteredLogs.length === 0 ? (
-                <div className="p-5 text-center text-[13px] text-[#64748B]">
+                <div className="p-5 text-center text-[11.5px] text-[#64748B]">
                   No readings logged in this category yet. Tap <strong>+ Log Vital</strong> to add one.
                 </div>
               ) : (
@@ -457,13 +461,13 @@ export function VitalTrackerScreen({
                   return (
                     <div key={entry.id} className="p-3.5 flex items-center justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="text-[13.5px] font-bold text-[#0D1B2A] truncate">
+                        <p className="text-[11.5px] font-bold text-[#0D1B2A] truncate">
                           {row.title}
                         </p>
                         <p className="text-[11.5px] text-[#64748B] mt-0.5 truncate">{row.sub}</p>
                       </div>
                       <span
-                        className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${row.badgeClass}`}
+                        className={`px-2.5 py-0.5 rounded-full text-[11.5px] font-bold shrink-0 ${row.badgeClass}`}
                       >
                         {row.badge}
                       </span>
@@ -549,9 +553,9 @@ export function LogVitalScreen({
             onClick={onBack}
             className="w-9 h-9 -ml-1 rounded-full flex items-center justify-center text-[#0D1B2A] hover:bg-[#EFF4FA] active:scale-95 transition-all cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[22px]">arrow_back</span>
+            <span className="material-symbols-outlined text-[18px]">arrow_back</span>
           </button>
-          <h1 className="text-[17px] font-bold text-[#0D1B2A] tracking-tight">
+          <h1 className="text-[13.5px] font-bold text-[#0D1B2A] tracking-tight">
             Log Vital Reading
           </h1>
         </div>
@@ -560,11 +564,11 @@ export function LogVitalScreen({
       <div className="w-full max-w-3xl mx-auto">
         {/* New Measurement Heading + Patient Pill */}
         <div className="px-4 pt-4 pb-3 flex items-center justify-between gap-2">
-          <h2 className="text-[21px] font-extrabold text-[#0D1B2A] tracking-tight">
+          <h2 className="text-[17px] font-extrabold text-[#0D1B2A] tracking-tight">
             New Measurement
           </h2>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EAF3FF] text-[#046C4E] text-[12px] font-semibold">
-            <span className="material-symbols-outlined text-[15px] text-[#1D63B8]">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EAF3FF] text-[#046C4E] text-[11.5px] font-semibold">
+            <span className="material-symbols-outlined text-[12px] text-[#1D63B8]">
               account_circle
             </span>
             <span className="max-w-[130px] truncate">{patient.name}</span>
@@ -572,13 +576,13 @@ export function LogVitalScreen({
         </div>
 
         {/* Category Tabs Bar */}
-        <div className="px-4 pt-2 bg-gradient-to-r from-[#EEF4FB] via-[#F1F3FC] to-[#FCEEEB]">
+        <div className="px-4 pt-2 bg-gradient-to-r from-[#EEF4FB] via-[#F1F3FC] to-[#FCEEEB] border-b border-[#D8E3EF]/60">
           <div className="grid grid-cols-4 gap-1">
             {[
-              { id: 'bp' as LogVitalTab, label: 'BP', icon: 'monitor_heart', color: 'text-[#E11D48]' },
-              { id: 'hr' as LogVitalTab, label: 'Heart Rate', icon: 'favorite', color: 'text-[#4F46E5]' },
-              { id: 'sugar' as LogVitalTab, label: 'Blood Sugar', icon: 'water_drop', color: 'text-[#1D63B8]' },
-              { id: 'spo2-temp' as LogVitalTab, label: 'SpO2 & Temp', icon: 'spo2', color: 'text-[#057A55]' },
+              { id: 'bp' as LogVitalTab, label: 'BP', icon: 'monitor_heart' },
+              { id: 'hr' as LogVitalTab, label: 'Pulse', icon: 'favorite' },
+              { id: 'sugar' as LogVitalTab, label: 'Sugar', icon: 'water_drop' },
+              { id: 'spo2-temp' as LogVitalTab, label: 'SpO2', icon: 'spo2' },
             ].map((tab) => {
               const active = activeTab === tab.id;
               return (
@@ -586,23 +590,27 @@ export function LogVitalScreen({
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`relative pt-2.5 pb-2 px-1 flex flex-col items-center justify-center gap-1 rounded-t-2xl transition-all cursor-pointer ${
-                    active ? 'bg-white shadow-[0_-2px_10px_rgba(11,43,78,0.04)]' : 'bg-transparent hover:bg-white/40'
+                  className={`relative min-w-0 pt-2 pb-1.5 px-1 flex flex-col items-center justify-center gap-1 rounded-t-xl transition-all cursor-pointer ${
+                    active ? 'bg-white shadow-[0_-2px_8px_rgba(11,43,78,0.04)]' : 'bg-transparent hover:bg-white/50'
                   }`}
                 >
-                  <span className={`material-symbols-outlined text-[20px] ${tab.color}`}>
+                  <span
+                    className={`material-symbols-outlined text-[16px] ${
+                      active ? 'text-[#125db2]' : 'text-[#546882]'
+                    }`}
+                  >
                     {tab.icon}
                   </span>
                   <span
-                    className={`text-[11px] leading-tight whitespace-nowrap ${
-                      active ? 'font-bold text-[#0D1B2A]' : 'font-medium text-[#475569]'
+                    className={`text-[11.5px] leading-tight whitespace-nowrap truncate max-w-full ${
+                      active ? 'font-bold text-[#001630]' : 'font-medium text-[#546882]'
                     }`}
                   >
                     {tab.label}
                   </span>
                   <span
-                    className={`h-[2.5px] w-5 rounded-full mt-0.5 transition-opacity ${
-                      active ? 'bg-[#D93025] opacity-100' : 'opacity-0'
+                    className={`h-[2.5px] w-6 rounded-full mt-0.5 transition-opacity ${
+                      active ? 'bg-[#125db2] opacity-100' : 'opacity-0'
                     }`}
                   />
                 </button>
@@ -620,17 +628,17 @@ export function LogVitalScreen({
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-3">
                     <div className="w-11 h-11 rounded-2xl bg-[#FFF0F3] border border-[#FECDD3] text-[#E11D48] flex items-center justify-center shrink-0">
-                      <span className="material-symbols-outlined text-[22px]">monitor_heart</span>
+                      <span className="material-symbols-outlined text-[18px]">monitor_heart</span>
                     </div>
                     <div>
-                      <h3 className="text-[15.5px] font-bold text-[#0D1B2A]">Blood Pressure</h3>
-                      <p className="text-[12px] text-[#64748B]">Normal target: &lt; 120 / 80 mmHg</p>
+                      <h3 className="text-[12.5px] font-bold text-[#0D1B2A]">Blood Pressure</h3>
+                      <p className="text-[11.5px] text-[#64748B]">Normal target: &lt; 120 / 80 mmHg</p>
                     </div>
                   </div>
                   <span
-                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 ${bpStatus.cls}`}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11.5px] font-bold shrink-0 ${bpStatus.cls}`}
                   >
-                    <span className="material-symbols-outlined material-symbols-filled text-[13px]">
+                    <span className="material-symbols-outlined material-symbols-filled text-[10px]">
                       check_circle
                     </span>
                     {bpStatus.label}
@@ -647,9 +655,9 @@ export function LogVitalScreen({
                         max={240}
                         value={systolic}
                         onChange={(e) => setSystolic(e.target.value)}
-                        className="w-full bg-transparent text-[24px] font-extrabold text-[#0D1B2A] focus:outline-none tabular-nums"
+                        className="w-full bg-transparent text-[19px] font-extrabold text-[#0D1B2A] focus:outline-none tabular-nums"
                       />
-                      <span className="text-[12px] font-medium text-[#64748B] shrink-0">mmHg</span>
+                      <span className="text-[11.5px] font-medium text-[#64748B] shrink-0">mmHg</span>
                     </div>
                   </label>
                   <label className="rounded-xl bg-[#FFF6F7] border border-[#FECDD3]/80 p-3 block">
@@ -661,15 +669,15 @@ export function LogVitalScreen({
                         max={150}
                         value={diastolic}
                         onChange={(e) => setDiastolic(e.target.value)}
-                        className="w-full bg-transparent text-[24px] font-extrabold text-[#0D1B2A] focus:outline-none tabular-nums"
+                        className="w-full bg-transparent text-[19px] font-extrabold text-[#0D1B2A] focus:outline-none tabular-nums"
                       />
-                      <span className="text-[12px] font-medium text-[#64748B] shrink-0">mmHg</span>
+                      <span className="text-[11.5px] font-medium text-[#64748B] shrink-0">mmHg</span>
                     </div>
                   </label>
                 </div>
 
                 <label className="rounded-xl bg-[#F4F8FB] border border-[#E5ECF4] px-3.5 py-2.5 flex items-center justify-between gap-3">
-                  <span className="text-[13px] font-semibold text-[#0D1B2A]">Pulse (Optional)</span>
+                  <span className="text-[11.5px] font-semibold text-[#0D1B2A]">Pulse (Optional)</span>
                   <div className="flex items-baseline gap-1.5">
                     <input
                       type="number"
@@ -677,9 +685,9 @@ export function LogVitalScreen({
                       max={200}
                       value={pulse}
                       onChange={(e) => setPulse(e.target.value)}
-                      className="w-16 text-right bg-transparent text-[18px] font-extrabold text-[#005A52] focus:outline-none tabular-nums"
+                      className="w-16 text-right bg-transparent text-[14.5px] font-extrabold text-[#005A52] focus:outline-none tabular-nums"
                     />
-                    <span className="text-[12px] text-[#64748B] font-medium">bpm</span>
+                    <span className="text-[11.5px] text-[#64748B] font-medium">bpm</span>
                   </div>
                 </label>
               </>
@@ -690,15 +698,15 @@ export function LogVitalScreen({
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-3">
                     <div className="w-11 h-11 rounded-2xl bg-[#EEF0FF] border border-[#DCE1FF] text-[#4F46E5] flex items-center justify-center shrink-0">
-                      <span className="material-symbols-outlined text-[22px]">favorite</span>
+                      <span className="material-symbols-outlined text-[18px]">favorite</span>
                     </div>
                     <div>
-                      <h3 className="text-[15.5px] font-bold text-[#0D1B2A]">Heart Rate</h3>
-                      <p className="text-[12px] text-[#64748B]">Normal resting: 60 – 100 bpm</p>
+                      <h3 className="text-[12.5px] font-bold text-[#0D1B2A]">Heart Rate</h3>
+                      <p className="text-[11.5px] text-[#64748B]">Normal resting: 60 – 100 bpm</p>
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11px] font-bold">
-                    <span className="material-symbols-outlined material-symbols-filled text-[13px]">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11.5px] font-bold">
+                    <span className="material-symbols-outlined material-symbols-filled text-[10px]">
                       check_circle
                     </span>
                     Optimal
@@ -713,9 +721,9 @@ export function LogVitalScreen({
                       max={220}
                       value={pulse}
                       onChange={(e) => setPulse(e.target.value)}
-                      className="w-full bg-transparent text-[26px] font-extrabold text-[#0D1B2A] focus:outline-none tabular-nums"
+                      className="w-full bg-transparent text-[21px] font-extrabold text-[#0D1B2A] focus:outline-none tabular-nums"
                     />
-                    <span className="text-[13px] font-semibold text-[#64748B]">bpm</span>
+                    <span className="text-[11.5px] font-semibold text-[#64748B]">bpm</span>
                   </div>
                 </label>
               </>
@@ -726,15 +734,15 @@ export function LogVitalScreen({
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-3">
                     <div className="w-11 h-11 rounded-2xl bg-[#EAF3FF] border border-[#D3E6FF] text-[#1D63B8] flex items-center justify-center shrink-0">
-                      <span className="material-symbols-outlined text-[22px]">water_drop</span>
+                      <span className="material-symbols-outlined text-[18px]">water_drop</span>
                     </div>
                     <div>
-                      <h3 className="text-[15.5px] font-bold text-[#0D1B2A]">Blood Glucose</h3>
-                      <p className="text-[12px] text-[#64748B]">Fasting target: &lt; 100 mg/dL</p>
+                      <h3 className="text-[12.5px] font-bold text-[#0D1B2A]">Blood Glucose</h3>
+                      <p className="text-[11.5px] text-[#64748B]">Fasting target: &lt; 100 mg/dL</p>
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11px] font-bold">
-                    <span className="material-symbols-outlined material-symbols-filled text-[13px]">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11.5px] font-bold">
+                    <span className="material-symbols-outlined material-symbols-filled text-[10px]">
                       check_circle
                     </span>
                     {Number(glucose) <= 110 ? 'Normal' : 'Monitor'}
@@ -749,9 +757,9 @@ export function LogVitalScreen({
                       max={450}
                       value={glucose}
                       onChange={(e) => setGlucose(e.target.value)}
-                      className="w-full bg-transparent text-[26px] font-extrabold text-[#0D1B2A] focus:outline-none tabular-nums"
+                      className="w-full bg-transparent text-[21px] font-extrabold text-[#0D1B2A] focus:outline-none tabular-nums"
                     />
-                    <span className="text-[13px] font-semibold text-[#64748B]">mg/dL</span>
+                    <span className="text-[11.5px] font-semibold text-[#64748B]">mg/dL</span>
                   </div>
                 </label>
                 <div className="flex items-center gap-2">
@@ -760,7 +768,7 @@ export function LogVitalScreen({
                       key={t}
                       type="button"
                       onClick={() => setSugarType(t)}
-                      className={`px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-all cursor-pointer ${
+                      className={`px-3.5 py-1.5 rounded-full text-[11.5px] font-semibold transition-all cursor-pointer ${
                         sugarType === t
                           ? 'bg-[#00695C] text-white'
                           : 'bg-[#EFF4FA] text-[#475569] hover:bg-[#E2E8F0]'
@@ -778,17 +786,17 @@ export function LogVitalScreen({
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-3">
                     <div className="w-11 h-11 rounded-2xl bg-[#EFFAF5] border border-[#A7F3D0] text-[#046C4E] flex items-center justify-center shrink-0">
-                      <span className="material-symbols-outlined text-[22px]">spo2</span>
+                      <span className="material-symbols-outlined text-[18px]">spo2</span>
                     </div>
                     <div>
-                      <h3 className="text-[15.5px] font-bold text-[#0D1B2A]">
+                      <h3 className="text-[12.5px] font-bold text-[#0D1B2A]">
                         Oxygen &amp; Temperature
                       </h3>
-                      <p className="text-[12px] text-[#64748B]">Optimal: 95–100% • 97.8–99.1°F</p>
+                      <p className="text-[11.5px] text-[#64748B]">Optimal: 95–100% • 97.8–99.1°F</p>
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11px] font-bold">
-                    <span className="material-symbols-outlined material-symbols-filled text-[13px]">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11.5px] font-bold">
+                    <span className="material-symbols-outlined material-symbols-filled text-[10px]">
                       check_circle
                     </span>
                     Normal
@@ -804,9 +812,9 @@ export function LogVitalScreen({
                         max={100}
                         value={spo2}
                         onChange={(e) => setSpo2(e.target.value)}
-                        className="w-full bg-transparent text-[24px] font-extrabold text-[#0D1B2A] focus:outline-none tabular-nums"
+                        className="w-full bg-transparent text-[19px] font-extrabold text-[#0D1B2A] focus:outline-none tabular-nums"
                       />
-                      <span className="text-[12px] font-medium text-[#64748B]">%</span>
+                      <span className="text-[11.5px] font-medium text-[#64748B]">%</span>
                     </div>
                   </label>
                   <label className="rounded-xl bg-[#FFF9EB] border border-[#FDE68A]/80 p-3 block">
@@ -819,9 +827,9 @@ export function LogVitalScreen({
                         max={106}
                         value={temperature}
                         onChange={(e) => setTemperature(e.target.value)}
-                        className="w-full bg-transparent text-[24px] font-extrabold text-[#0D1B2A] focus:outline-none tabular-nums"
+                        className="w-full bg-transparent text-[19px] font-extrabold text-[#0D1B2A] focus:outline-none tabular-nums"
                       />
-                      <span className="text-[12px] font-medium text-[#64748B]">°F</span>
+                      <span className="text-[11.5px] font-medium text-[#64748B]">°F</span>
                     </div>
                   </label>
                 </div>
@@ -831,42 +839,42 @@ export function LogVitalScreen({
 
           {/* Measurement Details Card */}
           <section className="bg-white rounded-2xl p-4 shadow-[0_2px_12px_rgba(11,43,78,0.05)] border border-[#E5ECF4]/90 space-y-3.5">
-            <h3 className="text-[15px] font-bold text-[#0D1B2A]">Measurement Details</h3>
+            <h3 className="text-[12px] font-bold text-[#0D1B2A]">Measurement Details</h3>
 
             <div className="grid grid-cols-2 gap-3">
               <label className="rounded-xl bg-[#F4F8FB] border border-[#E5ECF4] px-3 py-2.5 flex items-center gap-2.5">
-                <span className="material-symbols-outlined text-[18px] text-[#00695C] shrink-0">
+                <span className="material-symbols-outlined text-[14px] text-[#00695C] shrink-0">
                   calendar_today
                 </span>
                 <div className="min-w-0 flex-1">
-                  <span className="block text-[10.5px] font-medium text-[#64748B]">Date</span>
+                  <span className="block text-[11.5px] font-medium text-[#64748B]">Date</span>
                   <input
                     type="text"
                     value={dateLabel}
                     onChange={(e) => setDateLabel(e.target.value)}
-                    className="w-full bg-transparent text-[13px] font-bold text-[#0D1B2A] focus:outline-none"
+                    className="w-full bg-transparent text-[11.5px] font-bold text-[#0D1B2A] focus:outline-none"
                   />
                 </div>
               </label>
 
               <label className="rounded-xl bg-[#F4F8FB] border border-[#E5ECF4] px-3 py-2.5 flex items-center gap-2.5">
-                <span className="material-symbols-outlined text-[18px] text-[#00695C] shrink-0">
+                <span className="material-symbols-outlined text-[14px] text-[#00695C] shrink-0">
                   schedule
                 </span>
                 <div className="min-w-0 flex-1">
-                  <span className="block text-[10.5px] font-medium text-[#64748B]">Time</span>
+                  <span className="block text-[11.5px] font-medium text-[#64748B]">Time</span>
                   <input
                     type="text"
                     value={timeLabel}
                     onChange={(e) => setTimeLabel(e.target.value)}
-                    className="w-full bg-transparent text-[13px] font-bold text-[#0D1B2A] focus:outline-none"
+                    className="w-full bg-transparent text-[11.5px] font-bold text-[#0D1B2A] focus:outline-none"
                   />
                 </div>
               </label>
             </div>
 
             <div>
-              <p className="text-[12.5px] font-semibold text-[#475569] mb-2">Measured Using</p>
+              <p className="text-[11.5px] font-semibold text-[#475569] mb-2">Measured Using</p>
               <div className="flex items-center flex-wrap gap-2">
                 {(['Home Monitor', 'Smartwatch', 'Hospital OPD'] as DeviceSource[]).map((dev) => {
                   const active = source === dev;
@@ -875,7 +883,7 @@ export function LogVitalScreen({
                       key={dev}
                       type="button"
                       onClick={() => setSource(dev)}
-                      className={`px-3.5 py-2 rounded-full text-[12px] font-semibold transition-all cursor-pointer ${
+                      className={`px-3.5 py-2 rounded-full text-[11.5px] font-semibold transition-all cursor-pointer ${
                         active
                           ? 'bg-[#005A52] text-white shadow-xs'
                           : 'bg-[#EFF4FA] text-[#475569] hover:bg-[#E2E8F0]'
@@ -889,22 +897,22 @@ export function LogVitalScreen({
             </div>
 
             <label className="block">
-              <span className="text-[12.5px] font-semibold text-[#475569]">Notes (Optional)</span>
+              <span className="text-[11.5px] font-semibold text-[#475569]">Notes (Optional)</span>
               <textarea
                 rows={3}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Add symptoms, posture, or medication notes..."
-                className="mt-1.5 w-full rounded-xl bg-[#F8FAFC] border border-[#94A3B8]/60 focus:border-[#00695C] focus:ring-2 focus:ring-[#00695C]/15 px-3.5 py-2.5 text-[13px] text-[#0D1B2A] placeholder:text-[#64748B] focus:outline-none resize-none"
+                className="mt-1.5 w-full rounded-xl bg-[#F8FAFC] border border-[#94A3B8]/60 focus:border-[#00695C] focus:ring-2 focus:ring-[#00695C]/15 px-3.5 py-2.5 text-[11.5px] text-[#0D1B2A] placeholder:text-[#64748B] focus:outline-none resize-none"
               />
             </label>
           </section>
 
           <button
             type="submit"
-            className="w-full h-12 rounded-xl bg-[#00695C] hover:bg-[#00554A] text-white text-[14.5px] font-semibold flex items-center justify-center gap-2 shadow-md active:scale-[0.99] transition-all cursor-pointer"
+            className="w-full h-12 rounded-xl bg-[#00695C] hover:bg-[#00554A] text-white text-[11.5px] font-semibold flex items-center justify-center gap-2 shadow-md active:scale-[0.99] transition-all cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[20px]">check_circle</span>
+            <span className="material-symbols-outlined text-[16px]">check_circle</span>
             <span>Save Vital Reading</span>
           </button>
         </form>

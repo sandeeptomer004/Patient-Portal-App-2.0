@@ -74,10 +74,10 @@ export function BrandWordmark({
           <LotusLogoIcon variant="dashboard" className="w-8 h-8" />
         </div>
         <div className="flex flex-col min-w-0">
-          <span className="font-bold tracking-tight text-[16px] leading-none text-[#7A1528] uppercase whitespace-nowrap">
+          <span className="font-bold tracking-tight text-[13px] leading-none text-[#7A1528] uppercase whitespace-nowrap">
             WOODLANDS
           </span>
-          <span className="text-[9px] font-bold tracking-[0.22em] text-[#00838F] uppercase leading-tight mt-0.5 whitespace-nowrap">
+          <span className="text-[11.5px] font-bold tracking-[0.06em] text-[#00838F] uppercase leading-tight mt-0.5 whitespace-nowrap">
             HOSPITAL
           </span>
         </div>
@@ -90,10 +90,10 @@ export function BrandWordmark({
       <div className="flex items-center gap-2 min-w-0">
         <LotusLogoIcon variant="login" className="w-7 h-7 flex-shrink-0" />
         <div className="flex flex-col leading-none">
-          <span className="text-sm font-bold tracking-wider text-[#991b1b] uppercase whitespace-nowrap">
+          <span className="text-[11.5px] font-bold tracking-wider text-[#991b1b] uppercase whitespace-nowrap">
             WOODLANDS
           </span>
-          <span className="text-[9px] font-semibold text-emerald-800 tracking-wider uppercase whitespace-nowrap">
+          <span className="text-[11.5px] font-semibold text-emerald-800 tracking-normal uppercase whitespace-nowrap">
             HOSPITAL
           </span>
         </div>
@@ -107,10 +107,10 @@ export function BrandWordmark({
         <LotusLogoIcon variant="login" className="w-full h-full drop-shadow-sm" />
       </div>
       <div className="flex flex-col leading-tight">
-        <span className="font-extrabold text-[17px] tracking-wide text-[#BD1B40] leading-none whitespace-nowrap">
+        <span className="font-extrabold text-[13.5px] tracking-wide text-[#BD1B40] leading-none whitespace-nowrap">
           WOODLANDS
         </span>
-        <span className="font-bold text-[11px] tracking-[0.2em] text-[#BD1B40] mt-0.5 whitespace-nowrap">
+        <span className="font-bold text-[11.5px] tracking-[0.06em] text-[#BD1B40] mt-0.5 whitespace-nowrap">
           HOSPITAL
         </span>
       </div>
@@ -133,7 +133,7 @@ export function LanguageSelector({
         type="button"
         aria-label="Language Selector"
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-gray-300/80 bg-white/90 backdrop-blur-sm text-gray-700 shadow-sm hover:bg-gray-50 active:scale-95 transition-all text-[13px] font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+        className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-gray-300/80 bg-white/90 backdrop-blur-sm text-gray-700 shadow-sm hover:bg-gray-50 active:scale-95 transition-all text-[11.5px] font-semibold whitespace-nowrap shrink-0 cursor-pointer"
       >
         <svg
           className="w-4 h-4 text-gray-600"
@@ -173,13 +173,13 @@ export function LanguageSelector({
                   onChange(code);
                   setOpen(false);
                 }}
-                className={`w-full text-left px-3.5 py-2 text-[13px] font-semibold flex items-center justify-between hover:bg-slate-50 transition-colors ${
+                className={`w-full text-left px-3.5 py-2 text-[11.5px] font-semibold flex items-center justify-between hover:bg-slate-50 transition-colors ${
                   language === code ? 'text-[#006B5E] bg-teal-50/50' : 'text-slate-700'
                 }`}
               >
                 <span>{TRANSLATIONS.languageLabel[code]}</span>
                 {language === code && (
-                  <span className="material-symbols-outlined text-[16px] text-[#006B5E]">check</span>
+                  <span className="material-symbols-outlined text-[13px] text-[#006B5E]">check</span>
                 )}
               </button>
             ))}
@@ -210,9 +210,9 @@ export function SafeImage({
         aria-label={alt}
       >
         {fallbackText ? (
-          <span className="text-sm">{fallbackText}</span>
+          <span className="text-[11.5px]">{fallbackText}</span>
         ) : (
-          <span className="material-symbols-outlined text-[24px] text-[#125db2]">person</span>
+          <span className="material-symbols-outlined text-[19px] text-[#125db2]">person</span>
         )}
       </div>
     );
@@ -232,7 +232,7 @@ export function SafeImage({
 export function TrustFooter() {
   return (
     <div className="flex flex-col items-center justify-center text-center pt-2 pb-1 gap-1.5">
-      <div className="flex items-center justify-center gap-2.5 py-1 text-[11px] font-semibold text-slate-500 whitespace-nowrap flex-wrap">
+      <div className="flex items-center justify-center gap-x-1.5 gap-y-0.5 py-0.5 text-[11.5px] font-semibold text-slate-500 whitespace-nowrap flex-wrap">
         <div className="flex items-center gap-1 text-emerald-700">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
           <span>ABDM Integrated</span>
@@ -248,7 +248,7 @@ export function TrustFooter() {
           <span>256-Bit SSL</span>
         </div>
       </div>
-      <div className="text-center text-[11px] font-medium text-slate-400 tracking-wide">
+      <div className="text-center text-[11.5px] font-medium text-slate-400 tracking-wide">
         Powered by <span className="font-semibold text-slate-500">Triotree Technologies Pvt. Ltd.</span>
       </div>
     </div>

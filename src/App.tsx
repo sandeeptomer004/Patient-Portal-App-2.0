@@ -47,7 +47,14 @@ import {
   INITIAL_VITALS,
 } from './data/hospitalData';
 import {
+  APP_THEMES,
+  DEFAULT_THEME_ID,
+  THEME_STORAGE_KEY,
+  isValidThemeId,
+} from './data/themes';
+import {
   AppScreen,
+  AppThemeId,
   AppointmentRecord,
   ConsultationMode,
   DoctorItem,
@@ -151,6 +158,14 @@ export default function App() {
   }, []);
   const [otpFlow, setOtpFlow] = useState<'login' | 'forgot-mpin'>('login');
   const [language, setLanguage] = useState<LanguageCode>('en');
+  const [theme, setTheme] = useState<AppThemeId>(() => {
+    try {
+      const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+      return isValidThemeId(saved) ? saved : DEFAULT_THEME_ID;
+    } catch {
+      return DEFAULT_THEME_ID;
+    }
+  });
   const [mobileNumber, setMobileNumber] = useState('9830144820');
   const [savedMpin, setSavedMpin] = useState('2840');
   const [biometricsEnabled, setBiometricsEnabled] = useState(true);
@@ -198,6 +213,15 @@ export default function App() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [screen]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [theme]);
 
   const activePatient =
     patients.find((p) => p.id === activePatientId) ?? patients[0];
@@ -804,6 +828,12 @@ export default function App() {
           upcomingCount={upcomingCount}
           newReportsCount={newReportsCount}
           familyCount={patients.length}
+          theme={theme}
+          onThemeChange={(nextTheme) => {
+            setTheme(nextTheme);
+            const label = APP_THEMES.find((t) => t.id === nextTheme)?.label ?? nextTheme;
+            notify(`App theme changed to ${label}`);
+          }}
           onNavigate={handleNavigate}
           onSignIn={() =>
             promptLogin(
@@ -907,9 +937,9 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed top-4 left-1/2 -translate-x-1/2 z-[110] px-4 py-2.5 rounded-full bg-[#001630] text-white text-[12.5px] font-semibold shadow-xl flex items-center gap-2 max-w-[92vw]"
+          className="fixed top-4 left-1/2 -translate-x-1/2 z-[110] px-4 py-2.5 rounded-full bg-[#001630] text-white text-[11.5px] font-semibold shadow-xl flex items-center gap-2 max-w-[92vw]"
         >
-          <span className="material-symbols-outlined text-[16px] text-emerald-400 shrink-0">
+          <span className="material-symbols-outlined text-[13px] text-emerald-400 shrink-0">
             check_circle
           </span>
           <span className="truncate">{toast}</span>
@@ -936,13 +966,13 @@ function LoginPromptModal({
         <div className="flex items-start justify-between gap-3 pb-3 border-b border-[#D8E3EF]/80">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-11 h-11 rounded-2xl bg-[#eff3ff] text-[#125db2] flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[24px]">verified_user</span>
+              <span className="material-symbols-outlined text-[19px]">verified_user</span>
             </div>
             <div className="min-w-0">
-              <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-[#125db2]">
+              <span className="inline-block text-[11.5px] font-bold uppercase tracking-wider text-[#125db2]">
                 Patient Login Required
               </span>
-              <h3 className="text-[16px] font-bold text-[#001630] leading-snug">{title}</h3>
+              <h3 className="text-[13px] font-bold text-[#001630] leading-snug">{title}</h3>
             </div>
           </div>
           <button
@@ -951,44 +981,44 @@ function LoginPromptModal({
             onClick={onClose}
             className="w-8 h-8 rounded-full bg-[#eff3ff] flex items-center justify-center text-[#546882] hover:bg-[#dfe9ff] shrink-0 cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[18px]">close</span>
+            <span className="material-symbols-outlined text-[14px]">close</span>
           </button>
         </div>
 
-        <p className="text-[13px] text-[#546882] leading-relaxed py-4">{message}</p>
+        <p className="text-[11.5px] text-[#546882] leading-relaxed py-4">{message}</p>
 
         <div className="space-y-2.5">
           <button
             type="button"
             onClick={() => onChooseAuth('mobile-login')}
-            className="w-full h-11 rounded-xl bg-[#001630] hover:bg-[#125db2] text-white text-[13.5px] font-semibold flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-all cursor-pointer"
+            className="w-full h-11 rounded-xl bg-[#001630] hover:bg-[#125db2] text-white text-[11.5px] font-semibold flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-all cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[18px]">sms</span>
+            <span className="material-symbols-outlined text-[14px]">sms</span>
             <span>Login with Mobile OTP</span>
           </button>
 
           <button
             type="button"
             onClick={() => onChooseAuth('mpin-login')}
-            className="w-full h-11 rounded-xl bg-[#eff3ff] hover:bg-[#e1ecff] text-[#125db2] text-[13.5px] font-semibold flex items-center justify-center gap-2 active:scale-[0.98] transition-all cursor-pointer"
+            className="w-full h-11 rounded-xl bg-[#eff3ff] hover:bg-[#e1ecff] text-[#125db2] text-[11.5px] font-semibold flex items-center justify-center gap-2 active:scale-[0.98] transition-all cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[18px]">dialpad</span>
+            <span className="material-symbols-outlined text-[14px]">dialpad</span>
             <span>Login with 4-Digit mPIN</span>
           </button>
 
           <button
             type="button"
             onClick={() => onChooseAuth('register')}
-            className="w-full h-10 rounded-xl border border-[#D8E3EF] bg-white hover:bg-[#F5F8FC] text-[#001630] text-[13px] font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+            className="w-full h-10 rounded-xl border border-[#D8E3EF] bg-white hover:bg-[#F5F8FC] text-[#001630] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[17px] text-[#125db2]">person_add</span>
+            <span className="material-symbols-outlined text-[14px] text-[#125db2]">person_add</span>
             <span>New to Woodlands? Sign Up Now</span>
           </button>
 
           <button
             type="button"
             onClick={onClose}
-            className="w-full pt-1 text-[12.5px] font-semibold text-[#546882] hover:text-[#001630] transition-colors cursor-pointer"
+            className="w-full pt-1 text-[11.5px] font-semibold text-[#546882] hover:text-[#001630] transition-colors cursor-pointer"
           >
             Continue Browsing as Guest
           </button>
@@ -1015,8 +1045,8 @@ function WalletTopUpModal({
       <div className="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl">
         <div className="flex items-center justify-between pb-3 border-b border-[#D8E3EF]">
           <div>
-            <h3 className="text-[16px] font-bold text-[#001630]">Top Up My WalleTree</h3>
-            <p className="text-[12px] text-[#546882] tabular-nums">
+            <h3 className="text-[13px] font-bold text-[#001630]">Top Up My WalleTree</h3>
+            <p className="text-[11.5px] text-[#546882] tabular-nums">
               Current Balance: ₹{currentBalance.toLocaleString('en-IN')}
             </p>
           </div>
@@ -1025,7 +1055,7 @@ function WalletTopUpModal({
             onClick={onClose}
             className="w-8 h-8 rounded-full bg-[#eff3ff] flex items-center justify-center text-[#546882] cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[18px]">close</span>
+            <span className="material-symbols-outlined text-[14px]">close</span>
           </button>
         </div>
 
@@ -1036,7 +1066,7 @@ function WalletTopUpModal({
                 key={val}
                 type="button"
                 onClick={() => setAmount(String(val))}
-                className={`h-10 rounded-xl text-[12.5px] font-bold tabular-nums border transition-all cursor-pointer ${
+                className={`h-10 rounded-xl text-[11.5px] font-bold tabular-nums border transition-all cursor-pointer ${
                   Number(amount) === val
                     ? 'bg-[#001630] text-white border-[#001630]'
                     : 'bg-[#F5F8FC] text-[#001630] border-[#D8E3EF] hover:bg-[#eff3ff]'
@@ -1048,7 +1078,7 @@ function WalletTopUpModal({
           </div>
 
           <label className="block">
-            <span className="text-[12px] font-semibold text-[#546882]">
+            <span className="text-[11.5px] font-semibold text-[#546882]">
               Or enter custom amount (INR)
             </span>
             <div className="mt-1.5 flex items-center h-12 rounded-xl border border-[#D8E3EF] px-3.5 bg-[#F5F8FC] focus-within:bg-white focus-within:border-[#125db2]">
@@ -1058,7 +1088,7 @@ function WalletTopUpModal({
                 min={100}
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="w-full bg-transparent font-bold text-[16px] text-[#001630] focus:outline-none tabular-nums"
+                className="w-full bg-transparent font-bold text-[13px] text-[#001630] focus:outline-none tabular-nums"
               />
             </div>
           </label>
@@ -1067,10 +1097,10 @@ function WalletTopUpModal({
         <button
           type="button"
           onClick={() => onConfirmTopUp(Math.max(0, Number(amount) || 0))}
-          className="w-full h-11 rounded-xl bg-[#001630] hover:bg-[#125db2] text-white text-[14px] font-semibold flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+          className="w-full h-11 rounded-xl bg-[#001630] hover:bg-[#125db2] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
         >
           <span>Add ₹{(Number(amount) || 0).toLocaleString('en-IN')} via UPI</span>
-          <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+          <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
         </button>
       </div>
     </div>
@@ -1091,7 +1121,7 @@ function DigitalQrPassModal({
       <div className="w-full max-w-sm bg-white rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl">
         <div className="flex items-center justify-between pb-3 border-b border-[#D8E3EF]">
           <div>
-            <h3 className="text-[16px] font-bold text-[#001630]">Digital Hospital QR Pass</h3>
+            <h3 className="text-[13px] font-bold text-[#001630]">Digital Hospital QR Pass</h3>
             <p className="text-[11.5px] text-[#127A48] font-semibold">ABDM Synced • Active</p>
           </div>
           <button
@@ -1099,7 +1129,7 @@ function DigitalQrPassModal({
             onClick={onClose}
             className="w-8 h-8 rounded-full bg-[#eff3ff] flex items-center justify-center text-[#546882] cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[18px]">close</span>
+            <span className="material-symbols-outlined text-[14px]">close</span>
           </button>
         </div>
 
@@ -1111,9 +1141,9 @@ function DigitalQrPassModal({
               className="w-12 h-12 rounded-xl object-cover shrink-0"
             />
             <div className="min-w-0">
-              <p className="text-[14.5px] font-bold text-[#001630] truncate">{patient.name}</p>
-              <p className="text-[12px] text-[#546882] font-mono">UHID: {patient.uhid}</p>
-              <p className="text-[11px] text-[#125db2] font-semibold">
+              <p className="text-[11.5px] font-bold text-[#001630] truncate">{patient.name}</p>
+              <p className="text-[11.5px] text-[#546882] font-mono">UHID: {patient.uhid}</p>
+              <p className="text-[11.5px] text-[#125db2] font-semibold">
                 ABHA: {patient.abhaId} • Blood Group: {patient.bloodGroup}
               </p>
             </div>
@@ -1151,7 +1181,7 @@ function DigitalQrPassModal({
               <rect x="14" y="28" width="3" height="3" fill="#0b2b4e" rx="0.5" />
             </svg>
           </div>
-          <p className="text-[12px] text-[#546882] mt-3">
+          <p className="text-[11.5px] text-[#546882] mt-3">
             Scan at OPD Reception, Pharmacy &amp; NABL Lab Kiosks for zero-queue check-in.
           </p>
         </div>
@@ -1163,14 +1193,14 @@ function DigitalQrPassModal({
               navigator.clipboard?.writeText(patient.uhid).catch(() => {});
               onNotify(`UHID ${patient.uhid} copied`);
             }}
-            className="h-10 rounded-xl bg-[#eff3ff] text-[#125db2] text-[13px] font-semibold cursor-pointer"
+            className="h-10 rounded-xl bg-[#eff3ff] text-[#125db2] text-[11.5px] font-semibold cursor-pointer"
           >
             Copy UHID
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="h-10 rounded-xl bg-[#001630] text-white text-[13px] font-semibold cursor-pointer"
+            className="h-10 rounded-xl bg-[#001630] text-white text-[11.5px] font-semibold cursor-pointer"
           >
             Done
           </button>
@@ -1213,7 +1243,7 @@ function EditProfileModal({
       >
         <div className="flex items-center justify-between pb-3 border-b border-[#D8E3EF]">
           <div>
-            <h3 className="text-[16px] font-bold text-[#001630]">Edit Patient Profile</h3>
+            <h3 className="text-[13px] font-bold text-[#001630]">Edit Patient Profile</h3>
             <p className="text-[11.5px] text-[#546882] font-mono">UHID: {patient.uhid}</p>
           </div>
           <button
@@ -1221,36 +1251,36 @@ function EditProfileModal({
             onClick={onClose}
             className="w-8 h-8 rounded-full bg-[#eff3ff] flex items-center justify-center text-[#546882] cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[18px]">close</span>
+            <span className="material-symbols-outlined text-[14px]">close</span>
           </button>
         </div>
 
         <div className="space-y-3">
-          <label className="block text-[12px] font-semibold text-[#546882]">
+          <label className="block text-[11.5px] font-semibold text-[#546882]">
             Full Name
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1 w-full h-10 rounded-xl border border-[#D8E3EF] px-3 text-[13.5px] font-semibold text-[#001630]"
+              className="mt-1 w-full h-10 rounded-xl border border-[#D8E3EF] px-3 text-[11.5px] font-semibold text-[#001630]"
             />
           </label>
           <div className="grid grid-cols-2 gap-3">
-            <label className="block text-[12px] font-semibold text-[#546882]">
+            <label className="block text-[11.5px] font-semibold text-[#546882]">
               Phone Number
               <input
                 type="text"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="mt-1 w-full h-10 rounded-xl border border-[#D8E3EF] px-3 text-[13px] font-semibold text-[#001630]"
+                className="mt-1 w-full h-10 rounded-xl border border-[#D8E3EF] px-3 text-[11.5px] font-semibold text-[#001630]"
               />
             </label>
-            <label className="block text-[12px] font-semibold text-[#546882]">
+            <label className="block text-[11.5px] font-semibold text-[#546882]">
               Blood Group
               <select
                 value={bloodGroup}
                 onChange={(e) => setBloodGroup(e.target.value)}
-                className="mt-1 w-full h-10 rounded-xl border border-[#D8E3EF] px-3 text-[13px] font-semibold text-[#001630]"
+                className="mt-1 w-full h-10 rounded-xl border border-[#D8E3EF] px-3 text-[11.5px] font-semibold text-[#001630]"
               >
                 {['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map((bg) => (
                   <option key={bg} value={bg}>
@@ -1260,13 +1290,13 @@ function EditProfileModal({
               </select>
             </label>
           </div>
-          <label className="block text-[12px] font-semibold text-[#546882]">
+          <label className="block text-[11.5px] font-semibold text-[#546882]">
             Street Address
             <input
               type="text"
               value={address}
               onChange={(e) => setAddress(e.target.value)}
-              className="mt-1 w-full h-10 rounded-xl border border-[#D8E3EF] px-3 text-[13px] font-semibold text-[#001630]"
+              className="mt-1 w-full h-10 rounded-xl border border-[#D8E3EF] px-3 text-[11.5px] font-semibold text-[#001630]"
             />
           </label>
         </div>
@@ -1275,13 +1305,13 @@ function EditProfileModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-10 rounded-xl bg-[#eff3ff] text-[#001630] text-[13px] font-semibold cursor-pointer"
+            className="h-10 rounded-xl bg-[#eff3ff] text-[#001630] text-[11.5px] font-semibold cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="submit"
-            className="h-10 rounded-xl bg-[#001630] hover:bg-[#125db2] text-white text-[13px] font-semibold cursor-pointer"
+            className="h-10 rounded-xl bg-[#001630] hover:bg-[#125db2] text-white text-[11.5px] font-semibold cursor-pointer"
           >
             Save Changes
           </button>
