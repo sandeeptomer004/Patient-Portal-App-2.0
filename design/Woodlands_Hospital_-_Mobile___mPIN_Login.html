@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>Woodlands Hospital - Mobile Login</title>
+<!-- Tailwind CSS CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              teal: '#006B5E',
+              'teal-dark': '#00584D',
+              'teal-light': '#E6F4F2',
+              navy: '#102A30',
+              accent: '#C7243A',
+              emergency: '#C62828',
+              'emergency-bg': '#FDEBEC',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          boxShadow: {
+            'card': '0 10px 30px -4px rgba(0, 71, 62, 0.08), 0 4px 12px -2px rgba(0, 0, 0, 0.04)',
+            'btn': '0 4px 14px 0 rgba(0, 107, 94, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Styles for Layout & Graphics -->
+<style data-purpose="base-layout">
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F0F4F6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Hide number arrows */
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+  </style>
+<style data-purpose="hospital-illustration">
+    /* Subtle decorative hospital building elements */
+    .hospital-window {
+      background: #B2DFDB;
+      border-radius: 2px;
+    }
+    .soft-blur-glow {
+      filter: blur(28px);
+    }
+  </style>
+<!-- END: Custom Styles for Layout & Graphics -->
+</head>
+<body class="p-0 sm:p-4">
+<!-- BEGIN: Mobile Device Simulation Container -->
+<main class="w-full max-w-[420px] min-h-[860px] bg-[#F7FAFA] relative overflow-hidden flex flex-col justify-between shadow-2xl sm:rounded-[36px] border border-gray-100/60 select-none" data-purpose="mobile-screen-wrapper">
+<!-- BEGIN: Background Decorative Graphics -->
+<!-- Teal Wave Curves & Hospital Illustration in Hero Area -->
+<div class="absolute top-0 right-0 left-0 h-[420px] pointer-events-none overflow-hidden z-0" data-purpose="hero-illustration-background"><div class="absolute -top-24 -left-20 w-80 h-80 rounded-full bg-gradient-to-tr from-cyan-400/25 via-teal-300/20 to-emerald-200/10 blur-3xl pointer-events-none"></div><div class="absolute -top-16 -right-16 w-80 h-80 rounded-full bg-gradient-to-bl from-rose-400/25 via-amber-300/20 to-indigo-300/15 blur-3xl pointer-events-none"></div><div class="absolute top-28 left-1/3 w-64 h-64 rounded-full bg-gradient-to-r from-blue-400/15 to-teal-200/20 blur-2xl pointer-events-none"></div><img alt="Woodlands Hospital Modern Facility" class="w-full h-full object-cover object-center opacity-30 mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZWCglL5mjKgBskUdBA0CwFmtCUVdq_xMKYEfPDeGZ2L91MvT5vy025mk8qWjaxvXLneyRpDNNhdzMJS5AHY115A8z_xVquo_0o0WtUhbyrGgpgWEbCa-vZfoRUxbHXQr09bAYmQGUCk0jg6ad4JPu-tQq0uXoqxXOEPcudSIq1h9pn6l_m3MbRPZjIT0HDMqlqfTefa1ZHt8ZDIW51cPJQbIQh691HQdM4u8B-FI"><div class="absolute inset-0 bg-gradient-to-b from-white/40 via-[#F7FAFA]/85 to-[#F7FAFA]"></div></div>
+<!-- END: Background Decorative Graphics -->
+<!-- Top & Middle Content Wrapper -->
+<div class="relative z-10 px-5 pt-8 pb-3">
+<!-- BEGIN: MainHeader -->
+<header class="flex items-center justify-between w-full mb-7" data-purpose="top-navigation-bar">
+<!-- Woodlands Hospital Brand Logo -->
+<div class="flex items-center gap-2.5" data-purpose="brand-logo">
+<!-- Custom Vector Petal/Lotus Icon -->
+<div class="w-8 h-9 relative flex-shrink-0">
+<svg class="w-full h-full drop-shadow-sm" fill="none" viewBox="0 0 36 40" xmlns="http://www.w3.org/2000/svg">
+<!-- Left Ruby/Pink Leaf -->
+<path d="M18 36C18 36 4 29 4 16C4 7 12 4 18 18" fill="#C41646"></path>
+<!-- Center Orange Flame -->
+<path d="M18 36C18 36 10 21 18 4C26 21 18 36 18 36Z" fill="#F4511E"></path>
+<!-- Right Coral/Gold Leaf -->
+<path d="M18 36C18 36 32 29 32 16C32 7 24 4 18 18" fill="#FB8C00"></path>
+<!-- Inner Soft Highlights -->
+<path d="M18 36C18 36 14 26 18 12C22 26 18 36 18 36Z" fill="#FFB300" opacity="0.6"></path>
+</svg>
+</div>
+<!-- Logo Wordmark -->
+<div class="flex flex-col leading-tight">
+<span class="font-extrabold text-[17px] tracking-wide text-[#BD1B40] leading-none">WOODLANDS</span>
+<span class="font-bold text-[11px] tracking-[0.2em] text-[#BD1B40] mt-0.5">HOSPITAL</span>
+</div>
+</div>
+<!-- Language Selector Pill Dropdown -->
+<button aria-label="Language Selector" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-gray-300/80 bg-white/90 backdrop-blur-sm text-gray-700 shadow-sm hover:bg-gray-50 active:scale-95 transition-all text-[13px] font-semibold" data-purpose="language-selector" type="button">
+<!-- Globe Icon -->
+<svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="2" x2="22" y1="12" y2="12"></line>
+<path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+</svg>
+<span>English</span>
+<!-- Dropdown Chevron -->
+<svg class="w-3.5 h-3.5 text-gray-600 stroke-[2.5]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+<polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</button>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: HeroHeadlineSection -->
+<section class="mt-4 mb-6 relative" data-purpose="welcome-intro"><div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-teal-500/10 via-cyan-500/10 to-indigo-500/10 border border-teal-500/20 mb-2.5 backdrop-blur-sm"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span class="text-[11px] font-bold text-teal-800 uppercase tracking-wider">Trusted Healthcare Portal</span></div><h1 class="text-[28px] leading-[1.2] font-extrabold text-gray-900 tracking-tight"><span class="text-gray-900">Welcome to </span><br><span class="bg-gradient-to-r from-[#006B5E] via-[#0284c7] to-[#4f46e5] bg-clip-text text-transparent">Woodlands Hospital</span></h1><p class="mt-2.5 text-[13.5px] leading-relaxed text-gray-600 font-medium max-w-[280px]">Manage your appointments, lab reports, smart bills, and family health records seamlessly.</p></section>
+<!-- END: HeroHeadlineSection -->
+<!-- BEGIN: LoginCard -->
+<section class="bg-white rounded-[26px] p-5 pt-4 shadow-card border border-teal-900/5 relative backdrop-blur-sm" data-purpose="login-authentication-card"><form action="#" data-purpose="login-form" method="POST" onsubmit="event.preventDefault();"><div class="flex items-center justify-between mb-2"><label class="block text-gray-900 font-bold text-[14px] tracking-tight" for="mobile-input">Mobile Number</label><span class="text-[11.5px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/60">Fast &amp; Secure</span></div><div class="flex items-center w-full rounded-2xl border border-indigo-100 bg-slate-50/50 px-3.5 py-1.5 focus-within:border-[#006B5E] focus-within:bg-white focus-within:ring-2 focus-within:ring-cyan-500/20 transition-all mb-3.5 shadow-sm"><button aria-label="Country Code Selector" class="flex items-center gap-1.5 text-gray-800 font-bold text-[14.5px] pr-2 focus:outline-none" type="button"><span class="text-base leading-none">🇮🇳</span><span>+91</span><svg class="w-3.5 h-3.5 text-gray-600 stroke-[2.5]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div aria-hidden="true" class="h-6 w-[1.5px] bg-gradient-to-b from-teal-300 via-indigo-300 to-rose-300 mx-2 flex-shrink-0"></div><input class="w-full border-none bg-transparent p-2 text-[14.5px] font-medium text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-0" id="mobile-input" inputmode="numeric" maxlength="10" placeholder="Enter your 10-digit number" required="" type="tel"></div><div class="mb-4"><div class="flex items-center justify-between mb-1.5"><div class="flex items-center gap-1.5"></div></div></div><button class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#0b2b4e] via-[#0284c7] to-[#059669] hover:opacity-95 active:scale-[0.99] text-white font-bold text-[15.5px] flex items-center justify-center gap-2.5 shadow-lg shadow-cyan-900/20 transition-all duration-200 mb-4 group cursor-pointer" data-purpose="submit-otp-button" type="submit"><span>Send OTP</span><svg class="w-4 h-4 stroke-[2.5] transition-transform group-hover:translate-x-1 text-cyan-200" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="5" x2="19" y1="12" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button></form><button type="button" class="w-full py-2.5 px-4 rounded-xl border border-teal-500/20 bg-white hover:bg-gray-50 active:scale-[0.99] text-teal-800 font-semibold text-[14px] flex items-center justify-center gap-2 transition-all duration-200 shadow-sm mb-3.5" data-purpose="login-mpin-button"><svg class="w-4 h-4 text-[#006B5E]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>Login with mPIN</span></button><div id="mpin-section" class="text-center text-[13.5px] text-gray-600 font-medium mb-3" data-purpose="signup-redirect">New to Woodlands? <a class="bg-gradient-to-r from-indigo-600 to-rose-600 bg-clip-text text-transparent font-extrabold hover:underline ml-1" href="#signup">Sign Up Now</a></div><div id="otp-view-actions" class="flex items-center gap-3 my-3"><div class="h-px flex-1 bg-gradient-to-r from-transparent via-gray-200 to-transparent"></div><span class="text-[11px] font-bold tracking-wider text-slate-400 uppercase">OR</span><div class="h-px flex-1 bg-gradient-to-r from-transparent via-gray-200 to-transparent"></div></div><button class="w-full py-2.5 px-4 rounded-xl border border-cyan-700/25 bg-gradient-to-r from-cyan-50/60 via-teal-50/40 to-indigo-50/40 hover:from-cyan-100/60 hover:to-indigo-100/40 active:scale-[0.99] text-[#006B5E] font-semibold text-[14px] flex items-center justify-center gap-2 transition-all duration-200 group shadow-sm" data-purpose="guest-continue-button" type="button"><div class="w-5 h-5 rounded-full bg-teal-600/10 flex items-center justify-center text-teal-700"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div><span>Continue as a guest</span><svg class="w-4 h-4 stroke-[2.2] transition-transform group-hover:translate-x-0.5 text-[#006B5E]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="5" x2="19" y1="12" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button></section>
+<!-- END: LoginCard -->
+</div>
+<!-- BEGIN: EmergencyAssistanceAndFooter -->
+<div class="relative z-10 px-5 pb-6 pt-3 flex flex-col items-center"><a class="w-full bg-red-500/10 backdrop-blur-md border border-red-500/20 rounded-2xl p-3.5 flex items-center justify-between shadow-sm active:scale-[0.99] transition-all mb-3.5 group cursor-pointer" data-purpose="emergency-button" href="tel:1066"><div class="flex items-center gap-3"><div class="w-11 h-11 rounded-xl bg-red-600 flex items-center justify-center text-white shrink-0 shadow-md shadow-red-500/30"><svg class="w-5 h-5 fill-white" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div><div><div class="flex items-center gap-2"><span class="text-red-600 font-bold text-sm tracking-wide">Emergency 24×7</span><span class="bg-red-500/20 text-red-600 text-[10px] font-extrabold px-1.5 py-0.5 rounded">SOS</span></div><span class="text-slate-700 text-xs font-medium block mt-0.5">Call 1066 for immediate ambulance</span></div></div><div class="w-9 h-9 rounded-full bg-red-100 flex items-center justify-center text-red-600 shrink-0 hover:bg-red-200 transition-colors"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"></path></svg></div></a><div class="flex items-center justify-center gap-2.5 py-1 text-[11px] font-semibold text-slate-500 whitespace-nowrap"><div class="flex items-center gap-1 text-emerald-700"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>ABDM Integrated</span></div><span class="text-slate-300">•</span><div class="flex items-center gap-1 text-indigo-700"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span><span>NABH Accredited</span></div><span class="text-slate-300">•</span><div class="flex items-center gap-1 text-cyan-700"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span><span>256-Bit SSL</span></div></div><div class="text-center text-[11px] font-medium text-slate-400 mt-2 mb-0.5 tracking-wide">Powered by <span class="font-semibold text-slate-500">Triotree Technologies Pvt. Ltd.</span></div><div class="w-32 h-1 bg-gray-300 rounded-full mt-2"></div></div>
+<!-- END: EmergencyAssistanceAndFooter -->
+<!-- BEGIN: Bottom Mint Wave Graphic -->
+<!-- END: Bottom Mint Wave Graphic -->
+</main>
+<!-- END: Mobile Device Simulation Container -->
+
+
+</body></html>
