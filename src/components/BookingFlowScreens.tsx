@@ -39,9 +39,9 @@ function BookingHeader({
             onClick={onBack}
             className="w-11 h-11 flex items-center justify-center text-[#031e2b] hover:text-[#125db2] active:scale-95 transition-transform -ml-2 rounded-full cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[19px]">arrow_back</span>
+            <span className="material-symbols-outlined text-[20.5px]">arrow_back</span>
           </button>
-          <h1 className="text-[13.5px] font-semibold text-[#031e2b] truncate">{title}</h1>
+          <h1 className="text-[14.5px] font-semibold text-[#031e2b] truncate">{title}</h1>
         </div>
         <div className="flex items-center gap-1.5">
           {showHospitalIcon && (
@@ -51,7 +51,7 @@ function BookingHeader({
               onClick={onHospitalInfo}
               className="w-10 h-10 flex items-center justify-center text-[#43474e] hover:text-[#125db2] rounded-full active:scale-95 transition-transform cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[18px]">local_hospital</span>
+              <span className="material-symbols-outlined text-[19.5px]">local_hospital</span>
             </button>
           )}
           <SafeImage
@@ -102,21 +102,21 @@ export function SelectSpecialtyScreen({
 
       <main className="flex-1 w-full max-w-5xl mx-auto px-5 pt-3 pb-12 space-y-4">
         <section className="flex flex-col gap-2">
-          <h2 className="text-[16px] text-[#031e2b] font-semibold tracking-tight">Select Specialty</h2>
+          <h2 className="text-[17.5px] text-[#031e2b] font-semibold tracking-tight">Select Specialty</h2>
         </section>
 
         {/* Search Section */}
         <section className="flex flex-col space-y-2">
           <div className="relative flex items-center w-full">
             <div className="absolute left-3.5 flex items-center pointer-events-none text-[#546882]">
-              <span className="material-symbols-outlined text-[18px]">search</span>
+              <span className="material-symbols-outlined text-[19.5px]">search</span>
             </div>
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search specialty, doctor, or condition..."
-              className="w-full h-[52px] pl-11 pr-24 rounded-2xl bg-white text-[#031e2b] text-[11.5px] placeholder:text-[#546882]/70 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#125db2]/40 transition-all"
+              className="w-full h-[52px] pl-11 pr-24 rounded-2xl bg-white text-[#031e2b] text-[12.5px] placeholder:text-[#546882]/70 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#125db2]/40 transition-all"
             />
             <div className="absolute right-2.5 flex items-center gap-1">
               {search.length > 0 && (
@@ -126,7 +126,7 @@ export function SelectSpecialtyScreen({
                   onClick={() => setSearch('')}
                   className="w-7 h-7 rounded-full bg-[#ddf1ff] text-[#546882] flex items-center justify-center hover:text-[#031e2b] cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-[13px]">close</span>
+                  <span className="material-symbols-outlined text-[14px]">close</span>
                 </button>
               )}
               <button
@@ -138,7 +138,7 @@ export function SelectSpecialtyScreen({
                 }}
                 className="w-8 h-8 rounded-full bg-[#EBF3FC] text-[#125db2] flex items-center justify-center active:scale-95 transition-transform cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[14px]">mic</span>
+                <span className="material-symbols-outlined text-[15px]">mic</span>
               </button>
             </div>
           </div>
@@ -148,8 +148,8 @@ export function SelectSpecialtyScreen({
         <section className="flex flex-col space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <h3 className="text-[14.5px] font-semibold text-[#031e2b]">All Specialties</h3>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#ddf1ff] text-[#546882] text-[11.5px] font-medium">
+              <h3 className="text-[15.5px] font-semibold text-[#031e2b]">All Specialties</h3>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#ddf1ff] text-[#546882] text-[12.5px] font-medium">
                 {filteredSpecialties.length > 0
                   ? `${filteredSpecialties.length} Available`
                   : '0 Matches'}
@@ -166,9 +166,9 @@ export function SelectSpecialtyScreen({
                     : 'Sorted: Highest Doctor Availability'
                 );
               }}
-              className="flex items-center gap-1 text-[#125db2] text-[11.5px] px-2.5 py-1 rounded-xl bg-[#EBF3FC] hover:bg-[#ddf1ff] transition-colors cursor-pointer"
+              className="flex items-center gap-1 text-[#125db2] text-[12.5px] px-2.5 py-1 rounded-xl bg-[#EBF3FC] hover:bg-[#ddf1ff] transition-colors cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[13px]">swap_vert</span>
+              <span className="material-symbols-outlined text-[14px]">swap_vert</span>
               <span className="font-semibold">{sortMode === 'alpha' ? 'Doctors' : 'A-Z'}</span>
             </button>
           </div>
@@ -201,7 +201,7 @@ export function SelectSpecialtyScreen({
                             : 'bg-amber-500'
                         }`}
                       />
-                      <span className="text-[11.5px] font-semibold leading-none">{spec.badge.label}</span>
+                      <span className="text-[12.5px] font-semibold leading-none">{spec.badge.label}</span>
                     </div>
                   )}
 
@@ -210,10 +210,10 @@ export function SelectSpecialtyScreen({
                   >
                     <SpecialtySvgIcon id={spec.id} />
                   </div>
-                  <span className="font-semibold text-slate-800 text-[11.5px] sm:text-[11.5px] tracking-tight truncate w-full mt-1.5">
+                  <span className="font-semibold text-slate-800 text-[12.5px] sm:text-[12.5px] tracking-tight truncate w-full mt-1.5">
                     {spec.shortName}
                   </span>
-                  <span className="text-[11.5px] font-medium text-blue-700 bg-blue-50/90 px-2 py-0.5 rounded-full mt-1 border border-blue-100/60 tabular-nums">
+                  <span className="text-[12.5px] font-medium text-blue-700 bg-blue-50/90 px-2 py-0.5 rounded-full mt-1 border border-blue-100/60 tabular-nums">
                     {spec.doctorsCount} Doctors
                   </span>
                 </button>
@@ -222,16 +222,16 @@ export function SelectSpecialtyScreen({
           ) : (
             <div className="flex flex-col items-center justify-center py-10 text-center bg-white rounded-2xl p-6 shadow-sm">
               <div className="w-14 h-14 rounded-full bg-[#EBF3FC] text-[#125db2] flex items-center justify-center mb-3">
-                <span className="material-symbols-outlined text-[22px]">search_off</span>
+                <span className="material-symbols-outlined text-[24px]">search_off</span>
               </div>
-              <h4 className="text-[13.5px] font-semibold text-[#031e2b]">No specialty found</h4>
-              <p className="text-[11.5px] text-[#546882] max-w-xs mt-1">
+              <h4 className="text-[14.5px] font-semibold text-[#031e2b]">No specialty found</h4>
+              <p className="text-[12.5px] text-[#546882] max-w-xs mt-1">
                 We couldn&apos;t find a direct match. Try searching symptoms or reset your filter.
               </p>
               <button
                 type="button"
                 onClick={() => setSearch('')}
-                className="mt-4 px-4 py-2 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white text-[11.5px] font-semibold shadow-sm active:scale-95 transition-all cursor-pointer"
+                className="mt-4 px-4 py-2 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white text-[12.5px] font-semibold shadow-sm active:scale-95 transition-all cursor-pointer"
               >
                 Reset Filter
               </button>
@@ -351,8 +351,8 @@ export function DoctorSelectionScreen({
       <main className="flex-1 w-full max-w-5xl mx-auto pb-10">
         <div className="px-5 pt-3 pb-3 flex flex-col gap-2.5">
           <div className="flex items-center justify-between">
-            <span className="text-[16px] font-semibold text-[#031e2b]">Select Doctor</span>
-            <span className="text-[11.5px] font-semibold text-[#50625e] bg-[#e9f5ff] px-2.5 py-1 rounded-full">
+            <span className="text-[17.5px] font-semibold text-[#031e2b]">Select Doctor</span>
+            <span className="text-[12.5px] font-semibold text-[#50625e] bg-[#e9f5ff] px-2.5 py-1 rounded-full">
               {campus.split(',')[0]}
             </span>
           </div>
@@ -362,12 +362,12 @@ export function DoctorSelectionScreen({
             <div className="flex items-center gap-2.5 min-w-0 flex-1">
               <div className="relative flex items-center justify-center shrink-0">
                 <div className="w-9 h-9 rounded-xl bg-[#EBF3FC] text-[#00524c] flex items-center justify-center shadow-xs">
-                  <span className="material-symbols-outlined text-[16px] text-[#125db2]">cardiology</span>
+                  <span className="material-symbols-outlined text-[17.5px] text-[#125db2]">cardiology</span>
                 </div>
                 <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 bg-[#127A48] rounded-full ring-2 ring-white" />
               </div>
               <div className="min-w-0 flex-1">
-                <h2 className="text-[11.5px] text-[#031e2b] font-bold leading-tight truncate">
+                <h2 className="text-[12.5px] text-[#031e2b] font-bold leading-tight truncate">
                   {specialty}
                 </h2>
               </div>
@@ -375,16 +375,16 @@ export function DoctorSelectionScreen({
             <button
               type="button"
               onClick={onChangeSpecialty}
-              className="shrink-0 h-7 px-2.5 rounded-full bg-[#e9f5ff] hover:bg-[#EBF3FC] text-[#125db2] text-[11.5px] font-semibold flex items-center gap-1 active:scale-95 transition-all shadow-xs cursor-pointer"
+              className="shrink-0 h-7 px-2.5 rounded-full bg-[#e9f5ff] hover:bg-[#EBF3FC] text-[#125db2] text-[12.5px] font-semibold flex items-center gap-1 active:scale-95 transition-all shadow-xs cursor-pointer"
             >
               <span>Change</span>
-              <span className="material-symbols-outlined text-[11px]">sync_alt</span>
+              <span className="material-symbols-outlined text-[12px]">sync_alt</span>
             </button>
           </div>
 
           {/* Search Input */}
           <div className="relative flex items-center w-full mt-1">
-            <span className="material-symbols-outlined absolute left-3.5 text-[#546882] pointer-events-none text-[16px]">
+            <span className="material-symbols-outlined absolute left-3.5 text-[#546882] pointer-events-none text-[17.5px]">
               search
             </span>
             <input
@@ -392,7 +392,7 @@ export function DoctorSelectionScreen({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by doctor name, specialty, symptom..."
-              className="w-full h-[50px] bg-white rounded-xl pl-11 pr-12 text-[11.5px] text-[#031e2b] placeholder:text-[#546882] outline-none shadow-sm focus:ring-2 focus:ring-[#125db2]/25 transition-all"
+              className="w-full h-[50px] bg-white rounded-xl pl-11 pr-12 text-[12.5px] text-[#031e2b] placeholder:text-[#546882] outline-none shadow-sm focus:ring-2 focus:ring-[#125db2]/25 transition-all"
             />
             <button
               type="button"
@@ -403,7 +403,7 @@ export function DoctorSelectionScreen({
               }}
               className="absolute right-2.5 w-8 h-8 rounded-lg bg-[#e9f5ff] flex items-center justify-center text-[#031e2b] active:scale-90 transition-transform cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[14px]">tune</span>
+              <span className="material-symbols-outlined text-[15px]">tune</span>
             </button>
           </div>
         </div>
@@ -425,14 +425,14 @@ export function DoctorSelectionScreen({
                   }`}
                 >
                   <span
-                    className={`material-symbols-outlined text-[16px] ${
+                    className={`material-symbols-outlined text-[17.5px] ${
                       active ? 'text-[#125db2]' : 'text-[#546882]'
                     }`}
                   >
                     {chip.icon}
                   </span>
                   <span
-                    className={`text-[11.5px] leading-tight whitespace-nowrap truncate max-w-full ${
+                    className={`text-[12.5px] leading-tight whitespace-nowrap truncate max-w-full ${
                       active ? 'font-bold text-[#001630]' : 'font-medium text-[#546882]'
                     }`}
                   >
@@ -465,25 +465,25 @@ export function DoctorSelectionScreen({
                     className="w-12 h-12 rounded-xl object-cover ring-1 ring-[#D8E3EF]"
                   />
                   <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-[#127A48] text-white rounded-full flex items-center justify-center ring-2 ring-white">
-                    <span className="material-symbols-outlined text-[9px]">verified</span>
+                    <span className="material-symbols-outlined text-[10px]">verified</span>
                   </span>
                 </div>
 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-[12.5px] text-[#001630] font-bold truncate leading-tight">
+                    <h3 className="text-[13.5px] text-[#001630] font-bold truncate leading-tight">
                       {doc.name}
                     </h3>
-                    <span className="text-[13px] font-extrabold text-[#125db2] leading-tight shrink-0 tabular-nums">
+                    <span className="text-[14px] font-extrabold text-[#125db2] leading-tight shrink-0 tabular-nums">
                       ₹{doc.opdFee.toLocaleString('en-IN')}
                     </span>
                   </div>
-                  <p className="text-[11.5px] text-[#546882] truncate mt-0.5">{doc.title}</p>
+                  <p className="text-[12.5px] text-[#546882] truncate mt-0.5">{doc.title}</p>
                   <div className="flex items-center gap-1.5 mt-1 min-w-0 flex-wrap">
-                    <span className="text-[11.5px] font-semibold text-[#125db2] bg-[#EBF3FC] px-2 py-0.5 rounded-full tabular-nums">
+                    <span className="text-[12.5px] font-semibold text-[#125db2] bg-[#EBF3FC] px-2 py-0.5 rounded-full tabular-nums">
                       {doc.experienceYears}+ yrs
                     </span>
-                    <span className="text-[11.5px] text-[#546882] truncate">
+                    <span className="text-[12.5px] text-[#546882] truncate">
                       OPD • Video
                     </span>
                   </div>
@@ -494,22 +494,22 @@ export function DoctorSelectionScreen({
               <div className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-[#F5F8FC] border border-[#D8E3EF]/60 min-w-0">
                 <div className="flex items-center gap-1.5 min-w-0">
                   <span
-                    className={`material-symbols-outlined text-[13px] shrink-0 ${
+                    className={`material-symbols-outlined text-[14px] shrink-0 ${
                       doc.availableToday ? 'text-[#127A48]' : 'text-[#125db2]'
                     }`}
                   >
                     {doc.availableToday ? 'event_available' : 'schedule'}
                   </span>
-                  <span className="text-[11.5px] font-semibold text-[#001630] truncate">
+                  <span className="text-[12.5px] font-semibold text-[#001630] truncate">
                     {doc.nextSlotLabel}
                   </span>
                   {doc.availableToday && (
-                    <span className="text-[11.5px] font-bold text-[#127A48] bg-[#127A48]/10 px-1.5 py-0.5 rounded-full leading-none shrink-0">
+                    <span className="text-[12.5px] font-bold text-[#127A48] bg-[#127A48]/10 px-1.5 py-0.5 rounded-full leading-none shrink-0">
                       Next
                     </span>
                   )}
                 </div>
-                <span className="text-[11.5px] text-[#546882] truncate shrink-0 max-w-[115px]">
+                <span className="text-[12.5px] text-[#546882] truncate shrink-0 max-w-[115px]">
                   {doc.location.split(',')[0]}
                 </span>
               </div>
@@ -519,7 +519,7 @@ export function DoctorSelectionScreen({
                 <button
                   type="button"
                   onClick={() => setProfileDoctor(doc)}
-                  className="col-span-2 h-9 bg-[#EBF3FC] hover:bg-[#dde9ff] text-[#125db2] text-[11.5px] font-semibold rounded-xl flex items-center justify-center active:scale-95 transition-all cursor-pointer whitespace-nowrap"
+                  className="col-span-2 h-9 bg-[#EBF3FC] hover:bg-[#dde9ff] text-[#125db2] text-[12.5px] font-semibold rounded-xl flex items-center justify-center active:scale-95 transition-all cursor-pointer whitespace-nowrap"
                 >
                   Profile
                 </button>
@@ -528,10 +528,10 @@ export function DoctorSelectionScreen({
                   onClick={() =>
                     onSelectDoctor(doc, activeFilter === 'tele' ? 'tele' : 'opd')
                   }
-                  className="col-span-3 h-9 bg-[#125db2] hover:bg-[#0f4f99] text-white text-[11.5px] font-semibold rounded-xl flex items-center justify-center gap-1 shadow-xs active:scale-95 transition-all cursor-pointer whitespace-nowrap"
+                  className="col-span-3 h-9 bg-[#125db2] hover:bg-[#0f4f99] text-white text-[12.5px] font-semibold rounded-xl flex items-center justify-center gap-1 shadow-xs active:scale-95 transition-all cursor-pointer whitespace-nowrap"
                 >
                   <span>Book Slot</span>
-                  <span className="material-symbols-outlined text-[13px]">arrow_forward</span>
+                  <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
                 </button>
               </div>
             </article>
@@ -540,8 +540,8 @@ export function DoctorSelectionScreen({
 
         {filteredDoctors.length === 0 && (
           <div className="mx-4 mt-4 bg-white rounded-2xl p-6 text-center shadow-sm border border-[#D8E3EF]/80">
-            <p className="text-[12px] font-bold text-[#001630]">No matching doctors found</p>
-            <p className="text-[11.5px] text-[#546882] mt-1">
+            <p className="text-[13px] font-bold text-[#001630]">No matching doctors found</p>
+            <p className="text-[12.5px] text-[#546882] mt-1">
               Try clearing your filter chips or searching a different name.
             </p>
             <button
@@ -550,7 +550,7 @@ export function DoctorSelectionScreen({
                 setSearch('');
                 setActiveFilter('all');
               }}
-              className="mt-3 px-4 py-2 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white text-[11.5px] font-semibold cursor-pointer"
+              className="mt-3 px-4 py-2 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white text-[12.5px] font-semibold cursor-pointer"
             >
               Show All Doctors
             </button>
@@ -571,13 +571,13 @@ export function DoctorSelectionScreen({
                 />
                 <div>
                   <div className="flex items-center gap-1">
-                    <h3 className="text-[13px] font-bold text-[#001630]">{profileDoctor.name}</h3>
-                    <span className="material-symbols-outlined material-symbols-filled text-[#125db2] text-[13px]">
+                    <h3 className="text-[14px] font-bold text-[#001630]">{profileDoctor.name}</h3>
+                    <span className="material-symbols-outlined material-symbols-filled text-[#125db2] text-[14px]">
                       verified
                     </span>
                   </div>
-                  <p className="text-[11.5px] text-[#546882]">{profileDoctor.title}</p>
-                  <p className="text-[11.5px] text-[#125db2] font-semibold mt-0.5">
+                  <p className="text-[12.5px] text-[#546882]">{profileDoctor.title}</p>
+                  <p className="text-[12.5px] text-[#125db2] font-semibold mt-0.5">
                     {profileDoctor.qualifications}
                   </p>
                 </div>
@@ -587,21 +587,21 @@ export function DoctorSelectionScreen({
                 onClick={() => setProfileDoctor(null)}
                 className="w-8 h-8 rounded-full bg-[#eff3ff] flex items-center justify-center text-[#546882] cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[14px]">close</span>
+                <span className="material-symbols-outlined text-[15px]">close</span>
               </button>
             </div>
 
-            <div className="py-4 space-y-3 text-[11.5px] text-[#43474e]">
+            <div className="py-4 space-y-3 text-[12.5px] text-[#43474e]">
               <p className="leading-relaxed">{profileDoctor.bio}</p>
               <div className="grid grid-cols-2 gap-2.5 bg-[#F5F8FC] rounded-xl p-3">
                 <div>
-                  <span className="text-[11.5px] text-[#546882] block">Languages</span>
+                  <span className="text-[12.5px] text-[#546882] block">Languages</span>
                   <span className="font-semibold text-[#001630]">
                     {profileDoctor.languages.join(', ')}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[11.5px] text-[#546882] block">Location</span>
+                  <span className="text-[12.5px] text-[#546882] block">Location</span>
                   <span className="font-semibold text-[#001630]">{profileDoctor.location}</span>
                 </div>
               </div>
@@ -614,10 +614,10 @@ export function DoctorSelectionScreen({
                 setProfileDoctor(null);
                 onSelectDoctor(doc, 'opd');
               }}
-              className="w-full h-11 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white font-semibold text-[11.5px] flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full h-11 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white font-semibold text-[12.5px] flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Book Appointment (₹{profileDoctor.opdFee.toLocaleString('en-IN')})</span>
-              <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
+              <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
             </button>
           </div>
         </div>
@@ -694,25 +694,25 @@ export function BookAppointmentScreen({
                     className="w-12 h-12 rounded-xl object-cover ring-1 ring-[#D8E3EF]"
                   />
                   <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-[#127A48] text-white rounded-full flex items-center justify-center ring-2 ring-white">
-                    <span className="material-symbols-outlined text-[9px]">verified</span>
+                    <span className="material-symbols-outlined text-[10px]">verified</span>
                   </span>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h2 className="text-[12.5px] text-[#001630] font-bold truncate leading-tight">
+                  <h2 className="text-[13.5px] text-[#001630] font-bold truncate leading-tight">
                     {doctor.name}
                   </h2>
-                  <p className="text-[11.5px] text-[#546882] truncate mt-0.5">{doctor.title}</p>
-                  <span className="inline-flex items-center text-[11.5px] text-[#125db2] bg-[#EBF3FC] px-2 py-0.5 rounded-full font-semibold tabular-nums mt-1">
+                  <p className="text-[12.5px] text-[#546882] truncate mt-0.5">{doctor.title}</p>
+                  <span className="inline-flex items-center text-[12.5px] text-[#125db2] bg-[#EBF3FC] px-2 py-0.5 rounded-full font-semibold tabular-nums mt-1">
                     {doctor.experienceYears}+ yrs exp
                   </span>
                 </div>
               </div>
 
               <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#F5F8FC] text-[#546882] border border-[#D8E3EF]/70 min-w-0">
-                <span className="material-symbols-outlined text-[13px] text-[#125db2] shrink-0">
+                <span className="material-symbols-outlined text-[14px] text-[#125db2] shrink-0">
                   location_on
                 </span>
-                <p className="text-[11.5px] text-[#43474e] truncate">
+                <p className="text-[12.5px] text-[#43474e] truncate">
                   <span className="font-semibold text-[#001630]">Woodlands:</span>{' '}
                   {doctor.location} • {doctor.campus}
                 </p>
@@ -722,7 +722,7 @@ export function BookAppointmentScreen({
             {/* 2. Patient Selector */}
             <section className="bg-white rounded-2xl p-3.5 shadow-sm ring-1 ring-[#D8E3EF]/80 flex flex-col gap-2">
               <div className="flex items-center justify-between">
-                <span className="text-[11.5px] uppercase tracking-wider text-[#546882] font-semibold">
+                <span className="text-[12.5px] uppercase tracking-wider text-[#546882] font-semibold">
                   Booking Patient
                 </span>
                 {isGuest ? (
@@ -734,18 +734,18 @@ export function BookAppointmentScreen({
                         'Log in or register to link your UHID and choose who this appointment is for.'
                       )
                     }
-                    className="text-[#125db2] text-[11.5px] font-semibold flex items-center gap-0.5 hover:underline active:scale-95 transition-transform cursor-pointer"
+                    className="text-[#125db2] text-[12.5px] font-semibold flex items-center gap-0.5 hover:underline active:scale-95 transition-transform cursor-pointer"
                   >
-                    <span className="material-symbols-outlined text-[12px]">login</span>
+                    <span className="material-symbols-outlined text-[13px]">login</span>
                     Sign In
                   </button>
                 ) : (
                   <button
                     type="button"
                     onClick={() => setShowPatientModal(true)}
-                    className="text-[#125db2] text-[11.5px] font-semibold flex items-center gap-0.5 hover:underline active:scale-95 transition-transform cursor-pointer"
+                    className="text-[#125db2] text-[12.5px] font-semibold flex items-center gap-0.5 hover:underline active:scale-95 transition-transform cursor-pointer"
                   >
-                    <span className="material-symbols-outlined text-[12px]">swap_horiz</span>
+                    <span className="material-symbols-outlined text-[13px]">swap_horiz</span>
                     Switch / Add
                   </button>
                 )}
@@ -753,17 +753,17 @@ export function BookAppointmentScreen({
               <div className="bg-[#F5F8FC] rounded-xl px-3 py-2 flex items-center justify-between gap-2.5 ring-1 ring-[#D8E3EF]/60">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="w-8 h-8 rounded-full bg-[#EBF3FC] flex items-center justify-center text-[#125db2] shrink-0">
-                    <span className="material-symbols-outlined text-[14px]">
+                    <span className="material-symbols-outlined text-[15px]">
                       {isGuest ? 'person_outline' : 'person'}
                     </span>
                   </div>
                   <div className="min-w-0 flex flex-col justify-center">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[11.5px] text-[#0b1c31] font-semibold truncate leading-tight">
+                      <span className="text-[12.5px] text-[#0b1c31] font-semibold truncate leading-tight">
                         {isGuest ? 'Guest Visitor' : patient.name}
                       </span>
                       <span
-                        className={`text-[11.5px] px-1.5 py-0.5 rounded-full shrink-0 font-medium ${
+                        className={`text-[12.5px] px-1.5 py-0.5 rounded-full shrink-0 font-medium ${
                           isGuest
                             ? 'bg-amber-100 text-amber-800'
                             : 'bg-[#EBF3FC] text-[#125db2]'
@@ -772,7 +772,7 @@ export function BookAppointmentScreen({
                         {isGuest ? 'Guest' : patient.relation}
                       </span>
                     </div>
-                    <p className="text-[11.5px] text-[#546882] truncate leading-tight mt-0.5 font-mono">
+                    <p className="text-[12.5px] text-[#546882] truncate leading-tight mt-0.5 font-mono">
                       {isGuest
                         ? 'Login required to generate hospital OPD token'
                         : `UHID: ${patient.uhid} • ${patient.age} Yrs / ${patient.gender}`}
@@ -786,14 +786,14 @@ export function BookAppointmentScreen({
             <section className="flex flex-col gap-2.5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-[#125db2] text-[16px]">
+                  <span className="material-symbols-outlined text-[#125db2] text-[17.5px]">
                     calendar_month
                   </span>
-                  <h3 className="text-[13px] text-[#001630] font-semibold">Select Date</h3>
+                  <h3 className="text-[14px] text-[#001630] font-semibold">Select Date</h3>
                 </div>
-                <div className="flex items-center gap-1 text-[#125db2] text-[11.5px] font-semibold bg-white px-3 py-1 rounded-full shadow-xs">
+                <div className="flex items-center gap-1 text-[#125db2] text-[12.5px] font-semibold bg-white px-3 py-1 rounded-full shadow-xs">
                   <span>October 2024</span>
-                  <span className="material-symbols-outlined text-[13px]">arrow_drop_down</span>
+                  <span className="material-symbols-outlined text-[14px]">arrow_drop_down</span>
                 </div>
               </div>
 
@@ -812,13 +812,13 @@ export function BookAppointmentScreen({
                       }`}
                     >
                       <span
-                        className={`text-[11.5px] uppercase tracking-wide leading-tight font-bold ${
+                        className={`text-[12.5px] uppercase tracking-wide leading-tight font-bold ${
                           active ? 'text-white/90' : 'text-[#546882]'
                         }`}
                       >
                         {d.dayLabel}
                       </span>
-                      <span className="text-[14.5px] font-bold leading-tight mt-0.5 tabular-nums">
+                      <span className="text-[15.5px] font-bold leading-tight mt-0.5 tabular-nums">
                         {d.dateNum}
                       </span>
                     </button>
@@ -831,10 +831,10 @@ export function BookAppointmentScreen({
             <section className="bg-white rounded-2xl p-4 shadow-sm ring-1 ring-[#D8E3EF]/80 flex flex-col gap-3.5">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <div className="flex items-center gap-1.5 min-w-0">
-                  <span className="material-symbols-outlined text-[#125db2] text-[16px] shrink-0">
+                  <span className="material-symbols-outlined text-[#125db2] text-[17.5px] shrink-0">
                     schedule
                   </span>
-                  <h3 className="text-[13px] text-[#0b1c31] font-semibold truncate">Available Slots</h3>
+                  <h3 className="text-[14px] text-[#0b1c31] font-semibold truncate">Available Slots</h3>
                 </div>
                 <div
                   role="group"
@@ -845,7 +845,7 @@ export function BookAppointmentScreen({
                     type="button"
                     aria-pressed={mode === 'opd'}
                     onClick={() => setMode('opd')}
-                    className={`px-3 py-1 rounded-full text-[11.5px] font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                    className={`px-3 py-1 rounded-full text-[12.5px] font-semibold transition-all whitespace-nowrap cursor-pointer ${
                       mode === 'opd'
                         ? 'bg-[#125db2] text-white shadow-xs'
                         : 'text-[#546882] hover:text-[#001630]'
@@ -857,7 +857,7 @@ export function BookAppointmentScreen({
                     type="button"
                     aria-pressed={mode === 'tele'}
                     onClick={() => setMode('tele')}
-                    className={`px-3 py-1 rounded-full text-[11.5px] font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                    className={`px-3 py-1 rounded-full text-[12.5px] font-semibold transition-all whitespace-nowrap cursor-pointer ${
                       mode === 'tele'
                         ? 'bg-[#125db2] text-white shadow-xs'
                         : 'text-[#546882] hover:text-[#001630]'
@@ -872,12 +872,12 @@ export function BookAppointmentScreen({
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-amber-500 text-[13px]">
+                    <span className="material-symbols-outlined text-amber-500 text-[14px]">
                       light_mode
                     </span>
-                    <span className="text-[11.5px] text-[#0b1c31] font-semibold">Morning Session</span>
+                    <span className="text-[12.5px] text-[#0b1c31] font-semibold">Morning Session</span>
                   </div>
-                  <span className="text-[#546882] text-[11.5px] font-semibold">09:30 AM – 10:30 AM</span>
+                  <span className="text-[#546882] text-[12.5px] font-semibold">09:30 AM – 10:30 AM</span>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2">
@@ -888,10 +888,10 @@ export function BookAppointmentScreen({
                           key={slot.time}
                           className="py-2 px-2.5 rounded-xl bg-[#eff3ff]/70 text-[#546882]/60 flex flex-col items-center text-center opacity-60 cursor-not-allowed ring-1 ring-[#D8E3EF]/40"
                         >
-                          <span className="text-[11.5px] font-semibold line-through tabular-nums">
+                          <span className="text-[12.5px] font-semibold line-through tabular-nums">
                             {slot.time}
                           </span>
-                          <span className="text-[11.5px] font-bold text-[#C5221F] mt-0.5">Booked</span>
+                          <span className="text-[12.5px] font-bold text-[#C5221F] mt-0.5">Booked</span>
                         </div>
                       );
                     }
@@ -907,16 +907,16 @@ export function BookAppointmentScreen({
                             : 'bg-[#F5F8FC] text-[#001630] border border-[#D8E3EF]/70 hover:bg-[#EBF3FC]'
                         }`}
                       >
-                        <span className="text-[11.5px] font-semibold flex items-center justify-center gap-1 tabular-nums">
+                        <span className="text-[12.5px] font-semibold flex items-center justify-center gap-1 tabular-nums">
                           {isSelected && (
-                            <span className="material-symbols-outlined text-[11px]">check_circle</span>
+                            <span className="material-symbols-outlined text-[12px]">check_circle</span>
                           )}
                           {slot.time}
                         </span>
                         {isSelected ? (
-                          <span className="text-[11.5px] font-semibold text-white/85 mt-0.5">Selected</span>
+                          <span className="text-[12.5px] font-semibold text-white/85 mt-0.5">Selected</span>
                         ) : (
-                          <span className="text-[11.5px] font-bold text-[#127A48] mt-0.5 flex items-center gap-1">
+                          <span className="text-[12.5px] font-bold text-[#127A48] mt-0.5 flex items-center gap-1">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#127A48]" />
                             Available
                           </span>
@@ -931,14 +931,14 @@ export function BookAppointmentScreen({
               <div className="flex flex-col gap-2 pt-2 border-t border-[#D8E3EF]/70">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[#125db2] text-[13px]">
+                    <span className="material-symbols-outlined text-[#125db2] text-[14px]">
                       wb_twilight
                     </span>
-                    <span className="text-[11.5px] text-[#0b1c31] font-semibold">
+                    <span className="text-[12.5px] text-[#0b1c31] font-semibold">
                       Afternoon &amp; Evening
                     </span>
                   </div>
-                  <span className="text-[#546882] text-[11.5px] font-semibold">04:30 PM – 05:30 PM</span>
+                  <span className="text-[#546882] text-[12.5px] font-semibold">04:30 PM – 05:30 PM</span>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2">
@@ -955,16 +955,16 @@ export function BookAppointmentScreen({
                             : 'bg-[#F5F8FC] text-[#001630] border border-[#D8E3EF]/70 hover:bg-[#EBF3FC]'
                         }`}
                       >
-                        <span className="text-[11.5px] font-semibold flex items-center justify-center gap-1 tabular-nums">
+                        <span className="text-[12.5px] font-semibold flex items-center justify-center gap-1 tabular-nums">
                           {isSelected && (
-                            <span className="material-symbols-outlined text-[11px]">check_circle</span>
+                            <span className="material-symbols-outlined text-[12px]">check_circle</span>
                           )}
                           {slot.time}
                         </span>
                         {isSelected ? (
-                          <span className="text-[11.5px] font-semibold text-white/85 mt-0.5">Selected</span>
+                          <span className="text-[12.5px] font-semibold text-white/85 mt-0.5">Selected</span>
                         ) : (
-                          <span className="text-[11.5px] font-bold text-[#127A48] mt-0.5 flex items-center gap-1">
+                          <span className="text-[12.5px] font-bold text-[#127A48] mt-0.5 flex items-center gap-1">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#127A48]" />
                             Available
                           </span>
@@ -981,13 +981,13 @@ export function BookAppointmentScreen({
           <div className="lg:col-span-5 flex flex-col gap-4">
             {/* Payment Summary */}
             <section className="bg-white rounded-2xl p-4 shadow-sm">
-              <h3 className="text-[13px] text-[#0b1c31] font-semibold mb-3 flex items-center justify-between">
+              <h3 className="text-[14px] text-[#0b1c31] font-semibold mb-3 flex items-center justify-between">
                 <span>Payment Summary</span>
-                <span className="text-[#127A48] text-[11.5px] font-semibold flex items-center gap-1">
-                  <span className="material-symbols-outlined text-[13px]">lock</span> 100% Secure
+                <span className="text-[#127A48] text-[12.5px] font-semibold flex items-center gap-1">
+                  <span className="material-symbols-outlined text-[14px]">lock</span> 100% Secure
                 </span>
               </h3>
-              <div className="flex flex-col gap-2 text-[11.5px]">
+              <div className="flex flex-col gap-2 text-[12.5px]">
                 <div className="flex justify-between items-center text-[#546882]">
                   <span>
                     {doctor.specialty} {mode === 'opd' ? 'OPD Consultation' : 'Video Consult'}
@@ -1006,12 +1006,12 @@ export function BookAppointmentScreen({
                 </div>
                 <div className="mt-2 pt-2.5 border-t border-dashed border-[#D8E3EF] flex justify-between items-center">
                   <div>
-                    <span className="text-[13px] text-[#0b1c31] font-bold">Total Amount</span>
-                    <p className="text-[11.5px] font-bold text-[#546882]">
+                    <span className="text-[14px] text-[#0b1c31] font-bold">Total Amount</span>
+                    <p className="text-[12.5px] font-bold text-[#546882]">
                       Inclusive of all medical charges
                     </p>
                   </div>
-                  <span className="text-[16px] text-[#125db2] font-bold tabular-nums">
+                  <span className="text-[17.5px] text-[#125db2] font-bold tabular-nums">
                     ₹{fee.toLocaleString('en-IN')}
                   </span>
                 </div>
@@ -1022,11 +1022,11 @@ export function BookAppointmentScreen({
                 <div className="mt-4 bg-[#EBF3FC] border border-[#D8E3EF]/70 rounded-xl p-3 flex items-center justify-between gap-2.5">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="w-9 h-9 rounded-xl bg-[#125db2] text-white flex items-center justify-center shrink-0">
-                      <span className="material-symbols-outlined text-[16px]">lock</span>
+                      <span className="material-symbols-outlined text-[17.5px]">lock</span>
                     </div>
                     <div className="min-w-0">
-                      <p className="text-[11.5px] font-bold text-[#001630]">Sign In to Confirm Slot</p>
-                      <p className="text-[11.5px] text-[#546882]">
+                      <p className="text-[12.5px] font-bold text-[#001630]">Sign In to Confirm Slot</p>
+                      <p className="text-[12.5px] text-[#546882]">
                         Login via OTP or mPIN to pay via WalleTree, UPI, or Card.
                       </p>
                     </div>
@@ -1036,18 +1036,18 @@ export function BookAppointmentScreen({
                 <label className="mt-4 bg-[#EBF3FC] border border-[#D8E3EF]/70 rounded-xl p-3 flex items-center justify-between gap-2.5 cursor-pointer">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="w-9 h-9 rounded-xl bg-[#125db2] text-white flex items-center justify-center shrink-0 shadow-xs">
-                      <span className="material-symbols-outlined text-[17px] leading-none">
+                      <span className="material-symbols-outlined text-[18.5px] leading-none">
                         account_balance_wallet
                       </span>
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="text-[11.5px] text-[#001630] font-bold">WalleTree Active</span>
-                        <span className="bg-[#127A48]/15 text-[#127A48] text-[11.5px] px-1.5 py-0.5 rounded-full font-bold whitespace-nowrap">
+                        <span className="text-[12.5px] text-[#001630] font-bold">WalleTree Active</span>
+                        <span className="bg-[#127A48]/15 text-[#127A48] text-[12.5px] px-1.5 py-0.5 rounded-full font-bold whitespace-nowrap">
                           1-Tap Debit
                         </span>
                       </div>
-                      <p className="text-[11.5px] text-[#546882] truncate tabular-nums">
+                      <p className="text-[12.5px] text-[#546882] truncate tabular-nums">
                         Bal: ₹{walletBalance.toLocaleString('en-IN')}
                       </p>
                     </div>
@@ -1071,12 +1071,12 @@ export function BookAppointmentScreen({
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0 flex flex-col justify-center">
               <div className="flex items-baseline gap-1.5">
-                <span className="text-[17.5px] text-[#0b1c31] font-bold tracking-tight tabular-nums">
+                <span className="text-[19px] text-[#0b1c31] font-bold tracking-tight tabular-nums">
                   ₹{fee.toLocaleString('en-IN')}
                 </span>
-                <span className="text-[11.5px] text-[#546882] font-medium">all inclusive</span>
+                <span className="text-[12.5px] text-[#546882] font-medium">all inclusive</span>
               </div>
-              <p className="text-[11.5px] text-[#125db2] font-semibold truncate mt-0.5">
+              <p className="text-[12.5px] text-[#125db2] font-semibold truncate mt-0.5">
                 {activeDate.fullLabel}, {selectedSlot} •{' '}
                 {mode === 'opd' ? doctor.location.split(',')[0] : 'Video Call'}
               </p>
@@ -1095,14 +1095,14 @@ export function BookAppointmentScreen({
                   fee,
                 })
               }
-              className="h-12 px-6 rounded-full bg-[#125db2] hover:bg-[#0f4f99] text-white text-[11.5px] font-semibold flex items-center justify-center gap-2 shadow-md active:scale-95 transition-all shrink-0 cursor-pointer"
+              className="h-12 px-6 rounded-full bg-[#125db2] hover:bg-[#0f4f99] text-white text-[12.5px] font-semibold flex items-center justify-center gap-2 shadow-md active:scale-95 transition-all shrink-0 cursor-pointer"
             >
               <span>{isGuest ? 'Sign In & Confirm' : 'Confirm & Pay'}</span>
-              <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
+              <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
             </button>
           </div>
-          <div className="flex items-center justify-center gap-1.5 text-[#546882] text-[11.5px] font-semibold">
-            <span className="material-symbols-outlined text-[10px] text-[#127A48]">verified_user</span>
+          <div className="flex items-center justify-center gap-1.5 text-[#546882] text-[12.5px] font-semibold">
+            <span className="material-symbols-outlined text-[11px] text-[#127A48]">verified_user</span>
             <span className="truncate">Instant SMS confirmation &amp; ABDM sync</span>
           </div>
         </div>
@@ -1113,13 +1113,13 @@ export function BookAppointmentScreen({
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#001630]/45 backdrop-blur-sm p-0 sm:p-4">
           <div className="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl">
             <div className="flex items-center justify-between pb-3 border-b border-[#D8E3EF]">
-              <h3 className="text-[13px] font-bold text-[#001630]">Select Patient</h3>
+              <h3 className="text-[14px] font-bold text-[#001630]">Select Patient</h3>
               <button
                 type="button"
                 onClick={() => setShowPatientModal(false)}
                 className="w-8 h-8 rounded-full bg-[#eff3ff] flex items-center justify-center text-[#546882] cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[14px]">close</span>
+                <span className="material-symbols-outlined text-[15px]">close</span>
               </button>
             </div>
             <div className="space-y-2 my-3 max-h-72 overflow-y-auto">
@@ -1138,11 +1138,11 @@ export function BookAppointmentScreen({
                   }`}
                 >
                   <div>
-                    <p className="text-[11.5px] font-bold text-[#001630]">
+                    <p className="text-[12.5px] font-bold text-[#001630]">
                       {p.name}{' '}
-                      <span className="text-[11.5px] font-semibold text-[#125db2]">({p.relation})</span>
+                      <span className="text-[12.5px] font-semibold text-[#125db2]">({p.relation})</span>
                     </p>
-                    <p className="text-[11.5px] text-[#546882] font-mono">UHID: {p.uhid}</p>
+                    <p className="text-[12.5px] text-[#546882] font-mono">UHID: {p.uhid}</p>
                   </div>
                   {p.id === patient.id && (
                     <span className="material-symbols-outlined material-symbols-filled text-[#125db2]">
@@ -1158,9 +1158,9 @@ export function BookAppointmentScreen({
                 setShowPatientModal(false);
                 onManageFamilyMembers();
               }}
-              className="w-full h-11 rounded-xl bg-[#eff3ff] hover:bg-[#dde9ff] text-[#125db2] font-semibold text-[11.5px] flex items-center justify-center gap-1.5 transition-colors active:scale-[0.99] cursor-pointer"
+              className="w-full h-11 rounded-xl bg-[#eff3ff] hover:bg-[#dde9ff] text-[#125db2] font-semibold text-[12.5px] flex items-center justify-center gap-1.5 transition-colors active:scale-[0.99] cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[14px]">person_add</span>
+              <span className="material-symbols-outlined text-[15px]">person_add</span>
               <span>Add New Member</span>
             </button>
           </div>
@@ -1238,13 +1238,13 @@ export function BookingConfirmedScreen({
             onClick={() => onNavigate('dashboard')}
             className="w-11 h-11 -ml-1.5 flex items-center justify-center rounded-full text-[#001630] hover:bg-[#EBF3FC] active:scale-95 transition-all cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[19px]">close</span>
+            <span className="material-symbols-outlined text-[20.5px]">close</span>
           </button>
-          <h1 className="flex-1 text-center text-[14.5px] font-semibold text-[#001630] tracking-tight truncate">
+          <h1 className="flex-1 text-center text-[15.5px] font-semibold text-[#001630] tracking-tight truncate">
             Booking Confirmed
           </h1>
           <div className="w-8 h-8 rounded-full bg-[#125db2] flex items-center justify-center shadow-sm">
-            <span className="material-symbols-outlined text-white text-[14px]">person</span>
+            <span className="material-symbols-outlined text-white text-[15px]">person</span>
           </div>
         </div>
       </header>
@@ -1253,14 +1253,14 @@ export function BookingConfirmedScreen({
         {/* Compact Success Header */}
         <section className="flex flex-col items-center text-center pt-1">
           <div className="w-14 h-14 rounded-full bg-[#127A48] text-white flex items-center justify-center shadow-md shadow-[#127A48]/25 mb-3">
-            <span className="material-symbols-outlined material-symbols-filled text-[24px]">
+            <span className="material-symbols-outlined material-symbols-filled text-[26px]">
               check
             </span>
           </div>
-          <h2 className="text-[18px] font-bold text-[#001630] tracking-tight">
+          <h2 className="text-[19.5px] font-bold text-[#001630] tracking-tight">
             Appointment Confirmed!
           </h2>
-          <p className="text-[11.5px] text-[#546882] mt-1">
+          <p className="text-[12.5px] text-[#546882] mt-1">
             {appointment.mode === 'opd' ? 'OPD consultation' : 'Video consultation'} reserved •{' '}
             <span className="text-[#127A48] font-bold tabular-nums">
               ₹{appointment.feePaid.toLocaleString('en-IN')} Paid
@@ -1272,18 +1272,18 @@ export function BookingConfirmedScreen({
         <section className="bg-white rounded-2xl overflow-hidden shadow-md border border-[#D8E3EF]/80">
           <div className="px-4 py-3 bg-gradient-to-br from-[#001630] to-[#125db2] text-white flex items-center justify-between gap-2">
             <div>
-              <p className="text-[11.5px] text-white/75 uppercase tracking-wider font-semibold">
+              <p className="text-[12.5px] text-white/75 uppercase tracking-wider font-semibold">
                 Token Number
               </p>
-              <p className="text-[18px] font-bold tracking-tight tabular-nums">
+              <p className="text-[19.5px] font-bold tracking-tight tabular-nums">
                 {appointment.tokenNumber}
               </p>
             </div>
             <div className="text-right">
-              <span className="inline-block px-2 py-0.5 rounded-full bg-white/20 text-white text-[11.5px] font-bold uppercase">
+              <span className="inline-block px-2 py-0.5 rounded-full bg-white/20 text-white text-[12.5px] font-bold uppercase">
                 {appointment.status}
               </span>
-              <p className="text-[11.5px] text-white/80 font-mono mt-1">Ref: {appointment.ref}</p>
+              <p className="text-[12.5px] text-white/80 font-mono mt-1">Ref: {appointment.ref}</p>
             </div>
           </div>
 
@@ -1295,10 +1295,10 @@ export function BookingConfirmedScreen({
                 className="w-11 h-11 rounded-xl object-cover shrink-0 ring-1 ring-[#D8E3EF]"
               />
               <div className="min-w-0 flex-1">
-                <p className="text-[12.5px] text-[#001630] font-bold truncate">
+                <p className="text-[13.5px] text-[#001630] font-bold truncate">
                   {appointment.doctor.name}
                 </p>
-                <p className="text-[11.5px] text-[#546882] truncate">
+                <p className="text-[12.5px] text-[#546882] truncate">
                   {appointment.doctor.specialty} •{' '}
                   {appointment.mode === 'opd' ? 'OPD Visit' : 'Video Consult'}
                 </p>
@@ -1307,28 +1307,28 @@ export function BookingConfirmedScreen({
 
             <div className="grid grid-cols-2 gap-2 p-2.5 rounded-xl bg-[#eff3ff]">
               <div className="min-w-0">
-                <p className="text-[11.5px] font-semibold text-[#546882]">Date &amp; Time</p>
-                <p className="text-[11.5px] text-[#001630] font-bold mt-0.5 tabular-nums truncate">
+                <p className="text-[12.5px] font-semibold text-[#546882]">Date &amp; Time</p>
+                <p className="text-[12.5px] text-[#001630] font-bold mt-0.5 tabular-nums truncate">
                   {appointment.dateLabel}
                 </p>
-                <p className="text-[11.5px] text-[#125db2] font-semibold tabular-nums">
+                <p className="text-[12.5px] text-[#125db2] font-semibold tabular-nums">
                   {appointment.timeSlot}
                 </p>
               </div>
               <div className="min-w-0">
-                <p className="text-[11.5px] font-semibold text-[#546882]">Patient</p>
-                <p className="text-[11.5px] text-[#001630] font-bold mt-0.5 truncate">
+                <p className="text-[12.5px] font-semibold text-[#546882]">Patient</p>
+                <p className="text-[12.5px] text-[#001630] font-bold mt-0.5 truncate">
                   {appointment.patient.name}
                 </p>
-                <p className="text-[11.5px] text-[#546882] font-mono truncate">
+                <p className="text-[12.5px] text-[#546882] font-mono truncate">
                   {appointment.patient.uhid}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-[11.5px] pt-2 border-t border-dashed border-[#D8E3EF]">
+            <div className="flex items-center justify-between text-[12.5px] pt-2 border-t border-dashed border-[#D8E3EF]">
               <span className="text-[#546882] flex items-center gap-1">
-                <span className="material-symbols-outlined text-[12px] text-[#125db2]">
+                <span className="material-symbols-outlined text-[13px] text-[#125db2]">
                   {appointment.mode === 'opd' ? 'location_on' : 'videocam'}
                 </span>
                 <span className="truncate">
@@ -1349,17 +1349,17 @@ export function BookingConfirmedScreen({
           <button
             type="button"
             onClick={handleSavePass}
-            className="h-10 rounded-xl bg-white border border-[#D8E3EF] hover:bg-[#eff3ff] text-[#001630] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer"
+            className="h-10 rounded-xl bg-white border border-[#D8E3EF] hover:bg-[#eff3ff] text-[#001630] text-[12.5px] font-semibold flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[13px] text-[#125db2]">download</span>
+            <span className="material-symbols-outlined text-[14px] text-[#125db2]">download</span>
             Save Pass
           </button>
           <button
             type="button"
             onClick={handleAddCalendar}
-            className="h-10 rounded-xl bg-white border border-[#D8E3EF] hover:bg-[#eff3ff] text-[#001630] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer"
+            className="h-10 rounded-xl bg-white border border-[#D8E3EF] hover:bg-[#eff3ff] text-[#001630] text-[12.5px] font-semibold flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[13px] text-[#125db2]">event</span>
+            <span className="material-symbols-outlined text-[14px] text-[#125db2]">event</span>
             Add Calendar
           </button>
         </div>
@@ -1369,17 +1369,17 @@ export function BookingConfirmedScreen({
           <button
             type="button"
             onClick={() => onNavigate('bookings-hub')}
-            className="w-full h-11 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white text-[11.5px] font-semibold flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.99] cursor-pointer"
+            className="w-full h-11 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white text-[12.5px] font-semibold flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.99] cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[14px]">calendar_today</span>
+            <span className="material-symbols-outlined text-[15px]">calendar_today</span>
             <span>My Appointments</span>
           </button>
           <button
             type="button"
             onClick={() => onNavigate('dashboard')}
-            className="w-full h-10 rounded-xl bg-[#EBF3FC] hover:bg-[#dde9ff] text-[#125db2] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 transition-all active:scale-[0.99] cursor-pointer"
+            className="w-full h-10 rounded-xl bg-[#EBF3FC] hover:bg-[#dde9ff] text-[#125db2] text-[12.5px] font-semibold flex items-center justify-center gap-1.5 transition-all active:scale-[0.99] cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[14px]">home</span>
+            <span className="material-symbols-outlined text-[15px]">home</span>
             <span>Back to Home</span>
           </button>
         </div>

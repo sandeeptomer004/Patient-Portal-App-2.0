@@ -16,7 +16,7 @@ export function BottomNavAndCallSheet({ currentScreen, onNavigate, onNotify }: B
   const isBills = currentScreen === 'billing-wallet';
 
   return (
-    <nav className="fixed bottom-0 inset-x-0 z-50 pointer-events-none pb-2 px-3">
+    <nav className="fixed bottom-0 inset-x-0 z-50 pointer-events-none pb-[max(0.5rem,env(safe-area-inset-bottom))] px-3">
       {/* Backdrop */}
       {callOpen && (
         <div
@@ -27,18 +27,18 @@ export function BottomNavAndCallSheet({ currentScreen, onNavigate, onNotify }: B
 
       {/* Direct Hospital Helplines Sheet */}
       {callOpen && (
-        <div className="fixed bottom-[5.5rem] inset-x-3 max-w-md mx-auto z-50 pointer-events-auto transition-all duration-200">
+        <div className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] inset-x-3 max-w-md mx-auto z-50 pointer-events-auto transition-all duration-200">
           <div className="bg-white/95 backdrop-blur-2xl rounded-3xl p-4 shadow-[0_20px_50px_rgba(11,43,78,0.25),0_1px_1px_rgba(255,255,255,0.8)_inset] border border-white/80 relative overflow-hidden">
             <div className="flex items-center justify-between pb-3 border-b border-[#D8E3EF]/60">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-full bg-[#125db2]/10 flex items-center justify-center text-[#125db2]">
-                  <span className="material-symbols-outlined text-[14px]">support_agent</span>
+                  <span className="material-symbols-outlined text-[15px]">support_agent</span>
                 </div>
                 <div>
-                  <h4 className="text-[#001630] font-bold text-[11.5px] leading-tight">
+                  <h4 className="text-[#001630] font-bold text-[12.5px] leading-tight">
                     Direct Hospital Helplines
                   </h4>
-                  <p className="text-[#546882] text-[11.5px]">Woodlands Multispeciality Hospital</p>
+                  <p className="text-[#546882] text-[12.5px]">Woodlands Multispeciality Hospital</p>
                 </div>
               </div>
               <button
@@ -47,7 +47,7 @@ export function BottomNavAndCallSheet({ currentScreen, onNavigate, onNotify }: B
                 onClick={() => setCallOpen(false)}
                 className="w-7 h-7 rounded-full bg-[#eff3ff] hover:bg-[#d4e3ff] flex items-center justify-center text-[#546882] hover:text-[#001630] transition-colors cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[13px]">close</span>
+                <span className="material-symbols-outlined text-[14px]">close</span>
               </button>
             </div>
 
@@ -63,20 +63,20 @@ export function BottomNavAndCallSheet({ currentScreen, onNavigate, onNotify }: B
               >
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-[#125db2] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                    <span className="material-symbols-outlined text-[16px]">call</span>
+                    <span className="material-symbols-outlined text-[17.5px]">call</span>
                   </div>
                   <div className="flex flex-col">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[11.5px] font-bold text-[#001630]">OPD Appointment Desk</span>
-                      <span className="px-1.5 py-0.5 rounded text-[11.5px] font-bold bg-[#125db2]/10 text-[#125db2]">
+                      <span className="text-[12.5px] font-bold text-[#001630]">OPD Appointment Desk</span>
+                      <span className="px-1.5 py-0.5 rounded text-[12.5px] font-bold bg-[#125db2]/10 text-[#125db2]">
                         MON-SAT
                       </span>
                     </div>
-                    <span className="text-[11.5px] text-[#546882]">8:00 AM - 8:00 PM • +91 33 2456 7000</span>
+                    <span className="text-[12.5px] text-[#546882]">8:00 AM - 8:00 PM • +91 33 2456 7000</span>
                   </div>
                 </div>
                 <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#125db2] shadow-xs">
-                  <span className="material-symbols-outlined text-[13px]">phone_in_talk</span>
+                  <span className="material-symbols-outlined text-[14px]">phone_in_talk</span>
                 </div>
               </a>
 
@@ -91,26 +91,26 @@ export function BottomNavAndCallSheet({ currentScreen, onNavigate, onNotify }: B
               >
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-[#C5221F] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                    <span className="material-symbols-outlined text-[16px] animate-pulse">
+                    <span className="material-symbols-outlined text-[17.5px] animate-pulse">
                       e911_emergency
                     </span>
                   </div>
                   <div className="flex flex-col">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[11.5px] font-bold text-[#C5221F]">
+                      <span className="text-[12.5px] font-bold text-[#C5221F]">
                         Emergency &amp; Trauma (1066)
                       </span>
-                      <span className="px-1.5 py-0.5 rounded text-[11.5px] font-bold bg-[#C5221F] text-white uppercase tracking-wider">
+                      <span className="px-1.5 py-0.5 rounded text-[12.5px] font-bold bg-[#C5221F] text-white uppercase tracking-wider">
                         24x7
                       </span>
                     </div>
-                    <span className="text-[11.5px] text-[#C5221F]/80 font-medium">
+                    <span className="text-[12.5px] text-[#C5221F]/80 font-medium">
                       Instant Ambulance &amp; Critical Care
                     </span>
                   </div>
                 </div>
                 <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#C5221F] shadow-xs">
-                  <span className="material-symbols-outlined text-[13px]">call</span>
+                  <span className="material-symbols-outlined text-[14px]">call</span>
                 </div>
               </a>
             </div>
@@ -134,14 +134,14 @@ export function BottomNavAndCallSheet({ currentScreen, onNavigate, onNotify }: B
               }`}
             >
               <span
-                className={`material-symbols-outlined text-[16px] ${
+                className={`material-symbols-outlined text-[17.5px] ${
                   isHome ? 'material-symbols-filled' : ''
                 }`}
               >
                 home
               </span>
             </div>
-            <span className={`text-[11.5px] leading-tight whitespace-nowrap ${isHome ? 'font-bold' : 'font-medium'}`}>
+            <span className={`text-[12.5px] leading-tight whitespace-nowrap ${isHome ? 'font-bold' : 'font-medium'}`}>
               Home
             </span>
           </button>
@@ -159,14 +159,14 @@ export function BottomNavAndCallSheet({ currentScreen, onNavigate, onNotify }: B
               }`}
             >
               <span
-                className={`material-symbols-outlined text-[16px] ${
+                className={`material-symbols-outlined text-[17.5px] ${
                   isBookings ? 'material-symbols-filled' : ''
                 }`}
               >
                 calendar_month
               </span>
             </div>
-            <span className={`text-[11.5px] leading-tight whitespace-nowrap ${isBookings ? 'font-bold' : 'font-medium'}`}>
+            <span className={`text-[12.5px] leading-tight whitespace-nowrap ${isBookings ? 'font-bold' : 'font-medium'}`}>
               Bookings
             </span>
           </button>
@@ -181,12 +181,12 @@ export function BottomNavAndCallSheet({ currentScreen, onNavigate, onNotify }: B
                 callOpen ? 'rotate-45' : ''
               }`}
             >
-              <span className="material-symbols-outlined text-[18px]">
+              <span className="material-symbols-outlined text-[19.5px]">
                 {callOpen ? 'close' : 'call'}
               </span>
               <span className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#127A48] ring-2 ring-white animate-pulse" />
             </button>
-            <span className="text-[11.5px] font-bold text-[#001630] mt-1 leading-none tracking-tight whitespace-nowrap">
+            <span className="text-[12.5px] font-bold text-[#001630] mt-1 leading-none tracking-tight whitespace-nowrap">
               Call
             </span>
           </div>
@@ -204,14 +204,14 @@ export function BottomNavAndCallSheet({ currentScreen, onNavigate, onNotify }: B
               }`}
             >
               <span
-                className={`material-symbols-outlined text-[16px] ${
+                className={`material-symbols-outlined text-[17.5px] ${
                   isRecords ? 'material-symbols-filled' : ''
                 }`}
               >
                 folder_managed
               </span>
             </div>
-            <span className={`text-[11.5px] leading-tight whitespace-nowrap ${isRecords ? 'font-bold' : 'font-medium'}`}>
+            <span className={`text-[12.5px] leading-tight whitespace-nowrap ${isRecords ? 'font-bold' : 'font-medium'}`}>
               Reports
             </span>
           </button>
@@ -229,14 +229,14 @@ export function BottomNavAndCallSheet({ currentScreen, onNavigate, onNotify }: B
               }`}
             >
               <span
-                className={`material-symbols-outlined text-[16px] ${
+                className={`material-symbols-outlined text-[17.5px] ${
                   isBills ? 'material-symbols-filled' : ''
                 }`}
               >
                 receipt_long
               </span>
             </div>
-            <span className={`text-[11.5px] leading-tight whitespace-nowrap ${isBills ? 'font-bold' : 'font-medium'}`}>
+            <span className={`text-[12.5px] leading-tight whitespace-nowrap ${isBills ? 'font-bold' : 'font-medium'}`}>
               Bills
             </span>
           </button>

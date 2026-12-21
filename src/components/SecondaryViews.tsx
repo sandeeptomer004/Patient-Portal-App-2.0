@@ -34,9 +34,9 @@ function SubViewHeader({
             onClick={onBack}
             className="w-10 h-10 -ml-1 rounded-full flex items-center justify-center text-[#001630] hover:bg-[#EBF3FC] active:scale-95 transition-all cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+            <span className="material-symbols-outlined text-[19.5px]">arrow_back</span>
           </button>
-          <h1 className="text-[13.5px] font-bold text-[#001630] truncate">{title}</h1>
+          <h1 className="text-[14.5px] font-bold text-[#001630] truncate">{title}</h1>
         </div>
         <div className="flex items-center gap-2">
           <button
@@ -45,7 +45,7 @@ function SubViewHeader({
             onClick={onOpenDrawer}
             className="w-9 h-9 rounded-full bg-[#eff3ff] flex items-center justify-center text-[#001630] cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[16px]">menu</span>
+            <span className="material-symbols-outlined text-[17.5px]">menu</span>
           </button>
           <SafeImage
             src={patient.avatarUrl}
@@ -159,13 +159,13 @@ export function BookingsHubView({
         <div className="px-4 pt-4 pb-3 space-y-3">
           <div className="relative">
             <div className="flex items-center h-12 rounded-2xl bg-white border border-[#94A3B8]/60 focus-within:border-[#057A55] focus-within:ring-2 focus-within:ring-[#057A55]/15 px-3.5 gap-2.5 shadow-xs transition-all">
-              <span className="material-symbols-outlined text-[16px] text-[#334155]">search</span>
+              <span className="material-symbols-outlined text-[17.5px] text-[#334155]">search</span>
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search doctors, tests, profiles, packages..."
-                className="flex-1 bg-transparent text-[11.5px] font-medium text-[#0D1B2A] placeholder:text-[#64748B] focus:outline-none min-w-0"
+                className="flex-1 bg-transparent text-[12.5px] font-medium text-[#0D1B2A] placeholder:text-[#64748B] focus:outline-none min-w-0"
               />
               {searchQuery && (
                 <button
@@ -174,7 +174,7 @@ export function BookingsHubView({
                   onClick={() => setSearchQuery('')}
                   className="text-[#64748B] hover:text-[#0D1B2A] cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-[14px]">close</span>
+                  <span className="material-symbols-outlined text-[15px]">close</span>
                 </button>
               )}
               <button
@@ -187,7 +187,7 @@ export function BookingsHubView({
                     : 'bg-[#EAF3FF] text-[#1D63B8] hover:bg-[#dcebfa]'
                 }`}
               >
-                <span className="material-symbols-outlined text-[14px]">tune</span>
+                <span className="material-symbols-outlined text-[15px]">tune</span>
               </button>
             </div>
 
@@ -207,13 +207,13 @@ export function BookingsHubView({
                         setVisitFilter(opt.id);
                         setShowFilterMenu(false);
                       }}
-                      className={`w-full text-left px-3.5 py-2 text-[11.5px] font-semibold flex items-center justify-between hover:bg-[#F5F8FC] cursor-pointer ${
+                      className={`w-full text-left px-3.5 py-2 text-[12.5px] font-semibold flex items-center justify-between hover:bg-[#F5F8FC] cursor-pointer ${
                         visitFilter === opt.id ? 'text-[#125db2] bg-[#EBF3FC]' : 'text-[#001630]'
                       }`}
                     >
                       <span>{opt.label}</span>
                       {visitFilter === opt.id && (
-                        <span className="material-symbols-outlined text-[13px]">check</span>
+                        <span className="material-symbols-outlined text-[14px]">check</span>
                       )}
                     </button>
                   ))}
@@ -246,14 +246,14 @@ export function BookingsHubView({
                   }`}
                 >
                   <span
-                    className={`material-symbols-outlined text-[16px] ${
+                    className={`material-symbols-outlined text-[17.5px] ${
                       active ? 'text-[#125db2]' : 'text-[#546882]'
                     }`}
                   >
                     {item.icon}
                   </span>
                   <span
-                    className={`text-[11.5px] leading-tight whitespace-nowrap truncate max-w-full ${
+                    className={`text-[12.5px] leading-tight whitespace-nowrap truncate max-w-full ${
                       active ? 'font-bold text-[#001630]' : 'font-medium text-[#546882]'
                     }`}
                   >
@@ -273,14 +273,14 @@ export function BookingsHubView({
         <main className="px-4 pt-4 space-y-4">
           {/* Status Filter & Results Count Row */}
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <p className="text-[11.5px] font-medium text-[#475569]">
+            <p className="text-[12.5px] font-medium text-[#475569]">
               Showing {totalShown} {totalShown === 1 ? 'Booking' : 'Bookings'}
             </p>
             <div className="inline-flex p-1 bg-white border border-[#E5ECF4] rounded-xl shadow-xs">
               <button
                 type="button"
                 onClick={() => setStatusTab('upcoming')}
-                className={`px-3 py-1.5 rounded-lg text-[11.5px] font-semibold transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-[12.5px] font-semibold transition-all cursor-pointer ${
                   statusTab === 'upcoming'
                     ? 'bg-[#125db2] text-white shadow-xs'
                     : 'text-[#546882] hover:text-[#001630]'
@@ -291,7 +291,7 @@ export function BookingsHubView({
               <button
                 type="button"
                 onClick={() => setStatusTab('past')}
-                className={`px-3 py-1.5 rounded-lg text-[11.5px] font-semibold transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-[12.5px] font-semibold transition-all cursor-pointer ${
                   statusTab === 'past'
                     ? 'bg-[#125db2] text-white shadow-xs'
                     : 'text-[#546882] hover:text-[#001630]'
@@ -318,19 +318,19 @@ export function BookingsHubView({
                         className="w-12 h-12 rounded-xl object-cover shrink-0"
                       />
                       <div className="min-w-0">
-                        <span className="inline-block px-2 py-0.5 rounded-full bg-[#EAF3FF] text-[#125db2] text-[11.5px] font-bold uppercase tracking-wide mb-0.5">
+                        <span className="inline-block px-2 py-0.5 rounded-full bg-[#EAF3FF] text-[#125db2] text-[12.5px] font-bold uppercase tracking-wide mb-0.5">
                           Doctor Appointment
                         </span>
-                        <h3 className="text-[12px] font-bold text-[#001630] truncate">
+                        <h3 className="text-[13px] font-bold text-[#001630] truncate">
                           {apt.doctor.name}
                         </h3>
-                        <p className="text-[11.5px] text-[#546882] truncate">
+                        <p className="text-[12.5px] text-[#546882] truncate">
                           {apt.doctor.specialty} • {apt.mode === 'opd' ? 'OPD Visit' : 'Video Consult'}
                         </p>
                       </div>
                     </div>
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[11.5px] font-bold shrink-0 ${
+                      className={`px-2 py-0.5 rounded-full text-[12.5px] font-bold shrink-0 ${
                         apt.status === 'Confirmed'
                           ? 'bg-[#127A48]/10 text-[#127A48]'
                           : 'bg-slate-100 text-slate-600'
@@ -340,7 +340,7 @@ export function BookingsHubView({
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 bg-[#F5F8FC] rounded-xl p-3 text-[11.5px]">
+                  <div className="grid grid-cols-2 gap-2 bg-[#F5F8FC] rounded-xl p-3 text-[12.5px]">
                     <div>
                       <span className="text-[#546882] block">Date &amp; Time</span>
                       <span className="font-bold text-[#001630]">
@@ -355,7 +355,7 @@ export function BookingsHubView({
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between text-[11.5px] text-[#546882]">
+                  <div className="flex items-center justify-between text-[12.5px] text-[#546882]">
                     <span>Patient: {apt.patient.name}</span>
                     <span className="font-bold text-[#001630] tabular-nums">
                       ₹{apt.feePaid.toLocaleString('en-IN')}
@@ -367,16 +367,16 @@ export function BookingsHubView({
                       <button
                         type="button"
                         onClick={() => onCancelAppointment(apt.id)}
-                        className="h-9 rounded-xl bg-red-50 hover:bg-red-100 text-[#C5221F] text-[11.5px] font-semibold cursor-pointer"
+                        className="h-9 rounded-xl bg-red-50 hover:bg-red-100 text-[#C5221F] text-[12.5px] font-semibold cursor-pointer"
                       >
                         Cancel Slot
                       </button>
                       <button
                         type="button"
                         onClick={() => onViewPass(apt)}
-                        className="h-9 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1 cursor-pointer"
+                        className="h-9 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white text-[12.5px] font-semibold flex items-center justify-center gap-1 cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[13px]">qr_code_2</span>
+                        <span className="material-symbols-outlined text-[14px]">qr_code_2</span>
                         <span>View E-Pass</span>
                       </button>
                     </div>
@@ -419,33 +419,33 @@ export function BookingsHubView({
                         <div
                           className={`w-11 h-11 rounded-2xl border flex items-center justify-center shrink-0 ${categoryMeta.box}`}
                         >
-                          <span className="material-symbols-outlined text-[18px]">
+                          <span className="material-symbols-outlined text-[19.5px]">
                             {categoryMeta.icon}
                           </span>
                         </div>
                         <div className="min-w-0">
                           <div className="flex items-center flex-wrap gap-1.5">
                             <span
-                              className={`px-2 py-0.5 rounded-full text-[11.5px] font-bold uppercase tracking-wide ${categoryMeta.tag}`}
+                              className={`px-2 py-0.5 rounded-full text-[12.5px] font-bold uppercase tracking-wide ${categoryMeta.tag}`}
                             >
                               {categoryMeta.label}
                             </span>
-                            <span className="px-2 py-0.5 rounded-full bg-[#EEF2F7] text-[#475569] text-[11.5px] font-semibold">
+                            <span className="px-2 py-0.5 rounded-full bg-[#EEF2F7] text-[#475569] text-[12.5px] font-semibold">
                               {totalParams} Parameters
                             </span>
                           </div>
-                          <h3 className="text-[12px] font-bold text-[#0D1B2A] leading-snug mt-1">
+                          <h3 className="text-[13px] font-bold text-[#0D1B2A] leading-snug mt-1">
                             {booking.title}
                           </h3>
                           {booking.items.length > 1 && (
-                            <p className="text-[11.5px] text-[#64748B] truncate mt-0.5">
+                            <p className="text-[12.5px] text-[#64748B] truncate mt-0.5">
                               {booking.items.map((i) => i.title).join(', ')}
                             </p>
                           )}
                         </div>
                       </div>
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[11.5px] font-bold shrink-0 ${
+                        className={`px-2 py-0.5 rounded-full text-[12.5px] font-bold shrink-0 ${
                           booking.status === 'Scheduled'
                             ? 'bg-[#E3F6F0] text-[#046C4E]'
                             : 'bg-slate-100 text-slate-600'
@@ -456,19 +456,19 @@ export function BookingsHubView({
                     </div>
 
                     <div className="flex items-center flex-wrap gap-2">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E6F7EF] text-[#046C4E] text-[11.5px] font-semibold">
-                        <span className="material-symbols-outlined text-[10px]">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E6F7EF] text-[#046C4E] text-[12.5px] font-semibold">
+                        <span className="material-symbols-outlined text-[11px]">
                           {booking.collectionType === 'home' ? 'home_health' : 'domain'}
                         </span>
                         <span>{booking.locationLabel}</span>
                       </span>
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EAF3FF] text-[#1D63B8] text-[11.5px] font-semibold">
-                        <span className="material-symbols-outlined text-[10px]">schedule</span>
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EAF3FF] text-[#1D63B8] text-[12.5px] font-semibold">
+                        <span className="material-symbols-outlined text-[11px]">schedule</span>
                         <span>{booking.items[0]?.reportTime ?? 'Same-day Report'}</span>
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 bg-[#F4F8FB] rounded-xl p-3 text-[11.5px]">
+                    <div className="grid grid-cols-2 gap-2 bg-[#F4F8FB] rounded-xl p-3 text-[12.5px]">
                       <div>
                         <span className="text-[#64748B] block">Collection Slot</span>
                         <span className="font-bold text-[#0D1B2A]">
@@ -481,9 +481,9 @@ export function BookingsHubView({
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between text-[11.5px] text-[#546882]">
+                    <div className="flex items-center justify-between text-[12.5px] text-[#546882]">
                       <span>Patient: {booking.patient.name}</span>
-                      <span className="font-extrabold text-[#005A52] text-[11.5px] tabular-nums">
+                      <span className="font-extrabold text-[#005A52] text-[12.5px] tabular-nums">
                         ₹{booking.totalPaid.toLocaleString('en-IN')}
                       </span>
                     </div>
@@ -493,16 +493,16 @@ export function BookingsHubView({
                         <button
                           type="button"
                           onClick={() => onCancelLabBooking(booking.id)}
-                          className="h-9 rounded-xl bg-red-50 hover:bg-red-100 text-[#C5221F] text-[11.5px] font-semibold cursor-pointer"
+                          className="h-9 rounded-xl bg-red-50 hover:bg-red-100 text-[#C5221F] text-[12.5px] font-semibold cursor-pointer"
                         >
                           Cancel Slot
                         </button>
                         <button
                           type="button"
                           onClick={() => onViewLabPass(booking)}
-                          className="h-9 rounded-xl bg-[#00695C] hover:bg-[#00554A] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1 cursor-pointer"
+                          className="h-9 rounded-xl bg-[#00695C] hover:bg-[#00554A] text-white text-[12.5px] font-semibold flex items-center justify-center gap-1 cursor-pointer"
                         >
-                          <span className="material-symbols-outlined text-[13px]">qr_code_2</span>
+                          <span className="material-symbols-outlined text-[14px]">qr_code_2</span>
                           <span>View E-Pass</span>
                         </button>
                       </div>
@@ -515,27 +515,27 @@ export function BookingsHubView({
 
           {totalShown === 0 && (
             <div className="bg-white rounded-2xl p-8 text-center shadow-sm border border-[#E5ECF4]">
-              <span className="material-symbols-outlined text-[29px] text-[#00695C]">
+              <span className="material-symbols-outlined text-[31px] text-[#00695C]">
                 event_busy
               </span>
-              <p className="text-[12px] font-bold text-[#0D1B2A] mt-2">
+              <p className="text-[13px] font-bold text-[#0D1B2A] mt-2">
                 No {statusTab} bookings found
               </p>
-              <p className="text-[11.5px] text-[#64748B] mt-1">
+              <p className="text-[12.5px] text-[#64748B] mt-1">
                 Book a doctor consultation or schedule a NABL lab test, profile, or health package.
               </p>
               <div className="flex items-center justify-center gap-2.5 mt-4 flex-wrap">
                 <button
                   type="button"
                   onClick={onBookNew}
-                  className="px-4 py-2.5 rounded-xl bg-[#001630] hover:bg-[#125db2] text-white text-[11.5px] font-semibold cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-[#001630] hover:bg-[#125db2] text-white text-[12.5px] font-semibold cursor-pointer"
                 >
                   Book Doctor
                 </button>
                 <button
                   type="button"
                   onClick={onBookLab}
-                  className="px-4 py-2.5 rounded-xl bg-[#00695C] hover:bg-[#00554A] text-white text-[11.5px] font-semibold cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-[#00695C] hover:bg-[#00554A] text-white text-[12.5px] font-semibold cursor-pointer"
                 >
                   Book Test / Package
                 </button>
@@ -580,8 +580,8 @@ export function ClinicalRecordsView({
       <main className="flex-1 w-full max-w-5xl mx-auto px-5 pt-4 space-y-6">
         <section className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-[13px] font-bold text-[#001630]">Diagnostic Lab Reports</h2>
-            <span className="text-[11.5px] font-semibold text-[#127A48]">
+            <h2 className="text-[14px] font-bold text-[#001630]">Diagnostic Lab Reports</h2>
+            <span className="text-[12.5px] font-semibold text-[#127A48]">
               {reports.filter((r) => r.status === 'New').length} Unread
             </span>
           </div>
@@ -596,17 +596,17 @@ export function ClinicalRecordsView({
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5">
                       <div className="w-10 h-10 rounded-xl bg-[#E8F5E9] text-[#127A48] flex items-center justify-center shrink-0">
-                        <span className="material-symbols-outlined text-[18px]">biotech</span>
+                        <span className="material-symbols-outlined text-[19.5px]">biotech</span>
                       </div>
                       <div>
-                        <h3 className="text-[11.5px] font-bold text-[#001630] leading-snug">
+                        <h3 className="text-[12.5px] font-bold text-[#001630] leading-snug">
                           {rep.title}
                         </h3>
-                        <p className="text-[11.5px] text-[#546882]">{rep.category}</p>
+                        <p className="text-[12.5px] text-[#546882]">{rep.category}</p>
                       </div>
                     </div>
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[11.5px] font-bold ${
+                      className={`px-2 py-0.5 rounded-full text-[12.5px] font-bold ${
                         rep.status === 'New'
                           ? 'bg-[#127A48] text-white'
                           : 'bg-[#eff3ff] text-[#546882]'
@@ -615,18 +615,18 @@ export function ClinicalRecordsView({
                       {rep.status}
                     </span>
                   </div>
-                  <p className="text-[11.5px] text-[#43474e] mt-2.5 leading-relaxed">{rep.summary}</p>
+                  <p className="text-[12.5px] text-[#43474e] mt-2.5 leading-relaxed">{rep.summary}</p>
                 </div>
 
                 <div className="flex items-center justify-between pt-2 border-t border-[#D8E3EF]/60">
-                  <span className="text-[11.5px] text-[#546882]">{rep.date}</span>
+                  <span className="text-[12.5px] text-[#546882]">{rep.date}</span>
                   <button
                     type="button"
                     onClick={() => {
                       onMarkReportRead(rep.id);
                       setSelectedReport(rep);
                     }}
-                    className="px-3 py-1.5 rounded-lg bg-[#EBF3FC] hover:bg-[#dcebfa] text-[#125db2] text-[11.5px] font-semibold cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg bg-[#EBF3FC] hover:bg-[#dcebfa] text-[#125db2] text-[12.5px] font-semibold cursor-pointer"
                   >
                     View Report
                   </button>
@@ -638,7 +638,7 @@ export function ClinicalRecordsView({
 
         {/* Active Prescriptions */}
         <section className="space-y-3">
-          <h2 className="text-[13px] font-bold text-[#001630]">Active Prescriptions</h2>
+          <h2 className="text-[14px] font-bold text-[#001630]">Active Prescriptions</h2>
           {prescriptions.map((rx) => (
             <div
               key={rx.id}
@@ -646,22 +646,22 @@ export function ClinicalRecordsView({
             >
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div>
-                  <h3 className="text-[12px] font-bold text-[#001630]">
+                  <h3 className="text-[13px] font-bold text-[#001630]">
                     {rx.doctorName} • {rx.specialty}
                   </h3>
-                  <p className="text-[11.5px] text-[#546882]">Prescribed on {rx.date}</p>
+                  <p className="text-[12.5px] text-[#546882]">Prescribed on {rx.date}</p>
                 </div>
                 {rx.refillDue ? (
                   <button
                     type="button"
                     onClick={() => onRequestRefill(rx.id)}
-                    className="px-3 py-1.5 rounded-lg bg-[#9C27B0] hover:bg-[#7b1fa2] text-white text-[11.5px] font-semibold flex items-center gap-1 cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg bg-[#9C27B0] hover:bg-[#7b1fa2] text-white text-[12.5px] font-semibold flex items-center gap-1 cursor-pointer"
                   >
-                    <span className="material-symbols-outlined text-[12px]">local_pharmacy</span>
+                    <span className="material-symbols-outlined text-[13px]">local_pharmacy</span>
                     <span>Order Pharmacy Refill</span>
                   </button>
                 ) : (
-                  <span className="px-2.5 py-1 rounded-full bg-[#127A48]/10 text-[#127A48] text-[11.5px] font-bold">
+                  <span className="px-2.5 py-1 rounded-full bg-[#127A48]/10 text-[#127A48] text-[12.5px] font-bold">
                     Refill Ordered
                   </span>
                 )}
@@ -671,10 +671,10 @@ export function ClinicalRecordsView({
                 {rx.medications.map((med) => (
                   <div key={med.name} className="py-2.5 flex items-center justify-between gap-2">
                     <div>
-                      <p className="text-[11.5px] font-bold text-[#001630]">{med.name}</p>
-                      <p className="text-[11.5px] text-[#546882]">{med.dosage}</p>
+                      <p className="text-[12.5px] font-bold text-[#001630]">{med.name}</p>
+                      <p className="text-[12.5px] text-[#546882]">{med.dosage}</p>
                     </div>
-                    <span className="text-[11.5px] font-semibold text-[#125db2]">{med.duration}</span>
+                    <span className="text-[12.5px] font-semibold text-[#125db2]">{med.duration}</span>
                   </div>
                 ))}
               </div>
@@ -688,8 +688,8 @@ export function ClinicalRecordsView({
           <div className="w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl">
             <div className="flex items-start justify-between pb-3 border-b border-[#D8E3EF]">
               <div>
-                <h3 className="text-[13px] font-bold text-[#001630]">{selectedReport.title}</h3>
-                <p className="text-[11.5px] text-[#546882]">
+                <h3 className="text-[14px] font-bold text-[#001630]">{selectedReport.title}</h3>
+                <p className="text-[12.5px] text-[#546882]">
                   Ordered by {selectedReport.orderedBy} • {selectedReport.date}
                 </p>
               </div>
@@ -698,7 +698,7 @@ export function ClinicalRecordsView({
                 onClick={() => setSelectedReport(null)}
                 className="w-8 h-8 rounded-full bg-[#eff3ff] flex items-center justify-center text-[#546882] cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[14px]">close</span>
+                <span className="material-symbols-outlined text-[15px]">close</span>
               </button>
             </div>
             <div className="py-4 space-y-2.5">
@@ -708,11 +708,11 @@ export function ClinicalRecordsView({
                   className="flex items-center justify-between p-3 rounded-xl bg-[#F5F8FC]"
                 >
                   <div>
-                    <p className="text-[11.5px] font-semibold text-[#001630]">{m.label}</p>
-                    <p className="text-[11.5px] text-[#546882]">Ref Range: {m.range}</p>
+                    <p className="text-[12.5px] font-semibold text-[#001630]">{m.label}</p>
+                    <p className="text-[12.5px] text-[#546882]">Ref Range: {m.range}</p>
                   </div>
                   <span
-                    className={`text-[11.5px] font-bold tabular-nums ${
+                    className={`text-[12.5px] font-bold tabular-nums ${
                       m.flag === 'high' ? 'text-[#B45309]' : 'text-[#127A48]'
                     }`}
                   >
@@ -724,7 +724,7 @@ export function ClinicalRecordsView({
             <button
               type="button"
               onClick={() => setSelectedReport(null)}
-              className="w-full h-11 rounded-xl bg-[#001630] text-white text-[11.5px] font-semibold cursor-pointer"
+              className="w-full h-11 rounded-xl bg-[#001630] text-white text-[12.5px] font-semibold cursor-pointer"
             >
               Done
             </button>
@@ -763,32 +763,32 @@ export function BillingWalletView({
       <main className="flex-1 w-full max-w-4xl mx-auto px-5 pt-4 space-y-5">
         <div className="rounded-2xl bg-gradient-to-br from-[#001630] via-[#0b2b4e] to-[#125db2] text-white p-5 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <span className="text-[11.5px] uppercase tracking-wider font-bold text-white/75">
+            <span className="text-[12.5px] uppercase tracking-wider font-bold text-white/75">
               Woodlands WalleTree Privilege Balance
             </span>
-            <p className="text-[24px] font-bold mt-1 tabular-nums">
+            <p className="text-[26px] font-bold mt-1 tabular-nums">
               ₹{' '}
               {new Intl.NumberFormat('en-IN', {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2,
               }).format(walletBalance)}
             </p>
-            <p className="text-[11.5px] text-white/80 mt-1">
+            <p className="text-[12.5px] text-white/80 mt-1">
               UHID: {patient.uhid} • Instant 1-Tap OPD &amp; Lab Payments
             </p>
           </div>
           <button
             type="button"
             onClick={onOpenTopUp}
-            className="h-11 px-5 rounded-xl bg-white text-[#001630] font-bold text-[11.5px] flex items-center justify-center gap-1.5 shadow-sm hover:bg-[#eff3ff] active:scale-95 transition-all cursor-pointer shrink-0"
+            className="h-11 px-5 rounded-xl bg-white text-[#001630] font-bold text-[12.5px] flex items-center justify-center gap-1.5 shadow-sm hover:bg-[#eff3ff] active:scale-95 transition-all cursor-pointer shrink-0"
           >
-            <span className="material-symbols-outlined text-[14px]">add</span>
+            <span className="material-symbols-outlined text-[15px]">add</span>
             <span>Top Up</span>
           </button>
         </div>
 
         <section className="space-y-3">
-          <h2 className="text-[13px] font-bold text-[#001630]">Recent Transactions</h2>
+          <h2 className="text-[14px] font-bold text-[#001630]">Recent Transactions</h2>
           <div className="bg-white rounded-2xl border border-[#D8E3EF]/80 divide-y divide-[#D8E3EF]/60 shadow-sm">
             {transactions.map((tx) => (
               <div key={tx.id} className="p-4 flex items-center justify-between gap-3">
@@ -800,19 +800,19 @@ export function BillingWalletView({
                         : 'bg-[#eff3ff] text-[#125db2]'
                     }`}
                   >
-                    <span className="material-symbols-outlined text-[16px]">
+                    <span className="material-symbols-outlined text-[17.5px]">
                       {tx.type === 'credit' ? 'arrow_downward' : 'receipt_long'}
                     </span>
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[11.5px] font-semibold text-[#001630] truncate">{tx.title}</p>
-                    <p className="text-[11.5px] text-[#546882] truncate">
+                    <p className="text-[12.5px] font-semibold text-[#001630] truncate">{tx.title}</p>
+                    <p className="text-[12.5px] text-[#546882] truncate">
                       {tx.subtitle} • {tx.date}
                     </p>
                   </div>
                 </div>
                 <span
-                  className={`text-[11.5px] font-bold shrink-0 tabular-nums ${
+                  className={`text-[12.5px] font-bold shrink-0 tabular-nums ${
                     tx.type === 'credit' ? 'text-[#127A48]' : 'text-[#001630]'
                   }`}
                 >
@@ -877,28 +877,28 @@ export function VitalTrackerView({
       <main className="flex-1 w-full max-w-4xl mx-auto px-5 pt-4 space-y-5">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="bg-white rounded-2xl p-4 shadow-sm border border-[#D8E3EF]/80">
-            <span className="text-[11.5px] font-bold text-[#546882] uppercase">Blood Pressure</span>
-            <p className="text-[17.5px] font-bold text-[#001630] mt-1 tabular-nums">
+            <span className="text-[12.5px] font-bold text-[#546882] uppercase">Blood Pressure</span>
+            <p className="text-[19px] font-bold text-[#001630] mt-1 tabular-nums">
               {latest.bpSystolic}/{latest.bpDiastolic}
             </p>
-            <span className="text-[11.5px] text-[#127A48] font-semibold">mmHg • Normal</span>
+            <span className="text-[12.5px] text-[#127A48] font-semibold">mmHg • Normal</span>
           </div>
           <div className="bg-white rounded-2xl p-4 shadow-sm border border-[#D8E3EF]/80">
-            <span className="text-[11.5px] font-bold text-[#546882] uppercase">Fasting Sugar</span>
-            <p className="text-[17.5px] font-bold text-[#001630] mt-1 tabular-nums">
+            <span className="text-[12.5px] font-bold text-[#546882] uppercase">Fasting Sugar</span>
+            <p className="text-[19px] font-bold text-[#001630] mt-1 tabular-nums">
               {latest.sugarFasting}
             </p>
-            <span className="text-[11.5px] text-[#127A48] font-semibold">mg/dL • Optimal</span>
+            <span className="text-[12.5px] text-[#127A48] font-semibold">mg/dL • Optimal</span>
           </div>
           <div className="bg-white rounded-2xl p-4 shadow-sm border border-[#D8E3EF]/80">
-            <span className="text-[11.5px] font-bold text-[#546882] uppercase">Heart Rate</span>
-            <p className="text-[17.5px] font-bold text-[#001630] mt-1 tabular-nums">{latest.pulse}</p>
-            <span className="text-[11.5px] text-[#125db2] font-semibold">BPM • Resting</span>
+            <span className="text-[12.5px] font-bold text-[#546882] uppercase">Heart Rate</span>
+            <p className="text-[19px] font-bold text-[#001630] mt-1 tabular-nums">{latest.pulse}</p>
+            <span className="text-[12.5px] text-[#125db2] font-semibold">BPM • Resting</span>
           </div>
           <div className="bg-white rounded-2xl p-4 shadow-sm border border-[#D8E3EF]/80">
-            <span className="text-[11.5px] font-bold text-[#546882] uppercase">SpO2 Oxygen</span>
-            <p className="text-[17.5px] font-bold text-[#001630] mt-1 tabular-nums">{latest.spo2}%</p>
-            <span className="text-[11.5px] text-[#127A48] font-semibold">Healthy</span>
+            <span className="text-[12.5px] font-bold text-[#546882] uppercase">SpO2 Oxygen</span>
+            <p className="text-[19px] font-bold text-[#001630] mt-1 tabular-nums">{latest.spo2}%</p>
+            <span className="text-[12.5px] text-[#127A48] font-semibold">Healthy</span>
           </div>
         </div>
 
@@ -906,9 +906,9 @@ export function VitalTrackerView({
           onSubmit={handleLog}
           className="bg-white rounded-2xl p-4 shadow-sm border border-[#D8E3EF]/80 space-y-3"
         >
-          <h2 className="text-[12px] font-bold text-[#001630]">Log Today&apos;s Reading</h2>
+          <h2 className="text-[13px] font-bold text-[#001630]">Log Today&apos;s Reading</h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <label className="text-[11.5px] font-semibold text-[#546882]">
+            <label className="text-[12.5px] font-semibold text-[#546882]">
               Systolic BP
               <input
                 type="number"
@@ -917,7 +917,7 @@ export function VitalTrackerView({
                 className="mt-1 w-full h-10 rounded-xl border border-[#D8E3EF] px-3 text-[#001630] font-bold tabular-nums"
               />
             </label>
-            <label className="text-[11.5px] font-semibold text-[#546882]">
+            <label className="text-[12.5px] font-semibold text-[#546882]">
               Diastolic BP
               <input
                 type="number"
@@ -926,7 +926,7 @@ export function VitalTrackerView({
                 className="mt-1 w-full h-10 rounded-xl border border-[#D8E3EF] px-3 text-[#001630] font-bold tabular-nums"
               />
             </label>
-            <label className="text-[11.5px] font-semibold text-[#546882]">
+            <label className="text-[12.5px] font-semibold text-[#546882]">
               Sugar (mg/dL)
               <input
                 type="number"
@@ -935,7 +935,7 @@ export function VitalTrackerView({
                 className="mt-1 w-full h-10 rounded-xl border border-[#D8E3EF] px-3 text-[#001630] font-bold tabular-nums"
               />
             </label>
-            <label className="text-[11.5px] font-semibold text-[#546882]">
+            <label className="text-[12.5px] font-semibold text-[#546882]">
               Pulse (BPM)
               <input
                 type="number"
@@ -947,18 +947,18 @@ export function VitalTrackerView({
           </div>
           <button
             type="submit"
-            className="h-10 px-5 rounded-xl bg-[#001630] hover:bg-[#125db2] text-white text-[11.5px] font-semibold cursor-pointer"
+            className="h-10 px-5 rounded-xl bg-[#001630] hover:bg-[#125db2] text-white text-[12.5px] font-semibold cursor-pointer"
           >
             Save Vital Reading
           </button>
         </form>
 
         <section className="space-y-2.5">
-          <h3 className="text-[12px] font-bold text-[#001630]">History</h3>
+          <h3 className="text-[13px] font-bold text-[#001630]">History</h3>
           {vitals.map((v) => (
             <div
               key={v.id}
-              className="bg-white rounded-xl p-3.5 border border-[#D8E3EF]/80 flex items-center justify-between text-[11.5px]"
+              className="bg-white rounded-xl p-3.5 border border-[#D8E3EF]/80 flex items-center justify-between text-[12.5px]"
             >
               <span className="font-semibold text-[#546882]">{v.recordedAt}</span>
               <span className="font-bold text-[#001630] tabular-nums">
@@ -1000,28 +1000,28 @@ export function HealthPackagesView({
               className="bg-white rounded-2xl p-4 shadow-sm border border-[#D8E3EF]/80 flex flex-col justify-between gap-3"
             >
               <div>
-                <span className="inline-block px-2 py-0.5 rounded-full bg-[#127A48]/10 text-[#127A48] text-[11.5px] font-bold uppercase">
+                <span className="inline-block px-2 py-0.5 rounded-full bg-[#127A48]/10 text-[#127A48] text-[12.5px] font-bold uppercase">
                   {pkg.badge}
                 </span>
-                <h3 className="text-[13px] font-bold text-[#001630] mt-2">{pkg.title}</h3>
-                <p className="text-[11.5px] text-[#546882] mt-1">{pkg.subtitle}</p>
-                <p className="text-[11.5px] font-semibold text-[#125db2] mt-2">
+                <h3 className="text-[14px] font-bold text-[#001630] mt-2">{pkg.title}</h3>
+                <p className="text-[12.5px] text-[#546882] mt-1">{pkg.subtitle}</p>
+                <p className="text-[12.5px] font-semibold text-[#125db2] mt-2">
                   {pkg.testsCount} Parameters • {pkg.fastingRequired ? '8–10 hrs Fasting' : 'No Fasting'}
                 </p>
               </div>
               <div className="flex items-center justify-between pt-3 border-t border-[#D8E3EF]/60">
                 <div>
-                  <span className="text-[11.5px] text-[#546882] line-through mr-2 tabular-nums">
+                  <span className="text-[12.5px] text-[#546882] line-through mr-2 tabular-nums">
                     ₹{pkg.originalPrice.toLocaleString('en-IN')}
                   </span>
-                  <span className="text-[14.5px] font-bold text-[#001630] tabular-nums">
+                  <span className="text-[15.5px] font-bold text-[#001630] tabular-nums">
                     ₹{pkg.offerPrice.toLocaleString('en-IN')}
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => onBookPackage(pkg.title, pkg.offerPrice)}
-                  className="h-9 px-4 rounded-xl bg-[#001630] hover:bg-[#125db2] text-white text-[11.5px] font-semibold cursor-pointer"
+                  className="h-9 px-4 rounded-xl bg-[#001630] hover:bg-[#125db2] text-white text-[12.5px] font-semibold cursor-pointer"
                 >
                   Book via WalleTree
                 </button>
@@ -1059,14 +1059,14 @@ export function IpCareView({
       />
       <main className="flex-1 w-full max-w-3xl mx-auto px-5 pt-4 space-y-4">
         <div className="bg-white rounded-2xl p-4 shadow-sm border border-[#D8E3EF]/80 space-y-3">
-          <h2 className="text-[12px] font-bold text-[#001630]">Track Admitted Patient Status</h2>
+          <h2 className="text-[13px] font-bold text-[#001630]">Track Admitted Patient Status</h2>
           <div className="flex gap-2">
             <input
               type="text"
               value={admissionId}
               onChange={(e) => setAdmissionId(e.target.value)}
               placeholder="Enter IPD Admission ID"
-              className="flex-1 h-11 rounded-xl border border-[#D8E3EF] px-3.5 text-[11.5px] font-semibold"
+              className="flex-1 h-11 rounded-xl border border-[#D8E3EF] px-3.5 text-[12.5px] font-semibold"
             />
             <button
               type="button"
@@ -1074,7 +1074,7 @@ export function IpCareView({
                 setChecked(true);
                 onNotify(`Refreshed live status for ${admissionId}`);
               }}
-              className="h-11 px-4 rounded-xl bg-[#001630] text-white text-[11.5px] font-semibold cursor-pointer"
+              className="h-11 px-4 rounded-xl bg-[#001630] text-white text-[12.5px] font-semibold cursor-pointer"
             >
               Check Status
             </button>
@@ -1083,17 +1083,17 @@ export function IpCareView({
           {checked && (
             <div className="rounded-xl bg-[#EBF3FC] p-4 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[11.5px] font-bold text-[#001630]">
+                <span className="text-[12.5px] font-bold text-[#001630]">
                   Ward: Tower B • Suite 408 (Cardiac Recovery)
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-[#127A48] text-white text-[11.5px] font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-[#127A48] text-white text-[12.5px] font-bold">
                   Stable
                 </span>
               </div>
-              <p className="text-[11.5px] text-[#43474e]">
+              <p className="text-[12.5px] text-[#43474e]">
                 Attending Physician: Dr. Atul Kumar Singh • Next Ward Round: 06:00 PM
               </p>
-              <p className="text-[11.5px] text-[#546882]">
+              <p className="text-[12.5px] text-[#546882]">
                 Visiting Hours: 11:00 AM – 01:00 PM &amp; 05:00 PM – 07:00 PM
               </p>
             </div>
@@ -1182,8 +1182,8 @@ export function FamilyMembersView({
                     className="w-12 h-12 rounded-xl object-cover shrink-0"
                   />
                   <div className="min-w-0">
-                    <p className="text-[11.5px] font-bold text-[#001630] truncate">{p.name}</p>
-                    <p className="text-[11.5px] text-[#546882] font-mono">
+                    <p className="text-[12.5px] font-bold text-[#001630] truncate">{p.name}</p>
+                    <p className="text-[12.5px] text-[#546882] font-mono">
                       {p.relation} • {p.uhid}
                     </p>
                   </div>
@@ -1195,7 +1195,7 @@ export function FamilyMembersView({
                       onSwitchPatient(p.id);
                       onNotify(`Active profile set to ${p.name}`);
                     }}
-                    className={`px-3 py-1.5 rounded-lg text-[11.5px] font-semibold cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-lg text-[12.5px] font-semibold cursor-pointer ${
                       active ? 'bg-[#125db2] text-white' : 'bg-[#eff3ff] text-[#125db2]'
                     }`}
                   >
@@ -1212,7 +1212,7 @@ export function FamilyMembersView({
                       }}
                       className="w-8 h-8 rounded-lg bg-red-50 hover:bg-red-100 text-[#C5221F] flex items-center justify-center transition-colors active:scale-95 cursor-pointer"
                     >
-                      <span className="material-symbols-outlined text-[14px]">delete</span>
+                      <span className="material-symbols-outlined text-[15px]">delete</span>
                     </button>
                   )}
                 </div>
@@ -1225,7 +1225,7 @@ export function FamilyMembersView({
           onSubmit={handleAdd}
           className="bg-white rounded-2xl p-4 shadow-sm border border-[#D8E3EF]/80 space-y-3"
         >
-          <h3 className="text-[12px] font-bold text-[#001630]">Link New Family Member</h3>
+          <h3 className="text-[13px] font-bold text-[#001630]">Link New Family Member</h3>
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <input
               type="text"
@@ -1233,12 +1233,12 @@ export function FamilyMembersView({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Full Name"
-              className="h-10 rounded-xl border border-[#D8E3EF] px-3 text-[11.5px]"
+              className="h-10 rounded-xl border border-[#D8E3EF] px-3 text-[12.5px]"
             />
             <select
               value={relation}
               onChange={(e) => setRelation(e.target.value)}
-              className="h-10 rounded-xl border border-[#D8E3EF] px-3 text-[11.5px]"
+              className="h-10 rounded-xl border border-[#D8E3EF] px-3 text-[12.5px]"
             >
               <option value="Mother">Mother</option>
               <option value="Father">Father</option>
@@ -1253,12 +1253,12 @@ export function FamilyMembersView({
               value={age}
               onChange={(e) => setAge(e.target.value)}
               placeholder="Age"
-              className="h-10 rounded-xl border border-[#D8E3EF] px-3 text-[11.5px]"
+              className="h-10 rounded-xl border border-[#D8E3EF] px-3 text-[12.5px]"
             />
             <select
               value={gender}
               onChange={(e) => setGender(e.target.value as 'Male' | 'Female' | 'Other')}
-              className="h-10 rounded-xl border border-[#D8E3EF] px-3 text-[11.5px]"
+              className="h-10 rounded-xl border border-[#D8E3EF] px-3 text-[12.5px]"
             >
               <option value="Female">Female</option>
               <option value="Male">Male</option>
@@ -1267,7 +1267,7 @@ export function FamilyMembersView({
           </div>
           <button
             type="submit"
-            className="h-10 px-5 rounded-xl bg-[#001630] hover:bg-[#125db2] text-white text-[11.5px] font-semibold cursor-pointer"
+            className="h-10 px-5 rounded-xl bg-[#001630] hover:bg-[#125db2] text-white text-[12.5px] font-semibold cursor-pointer"
           >
             Generate UHID &amp; Link
           </button>
@@ -1304,8 +1304,8 @@ export function SettingsSecurityView({
       <main className="flex-1 w-full max-w-2xl mx-auto px-5 pt-4 space-y-4">
         <div className="bg-white rounded-2xl p-4 shadow-sm border border-[#D8E3EF]/80 flex items-center justify-between">
           <div>
-            <p className="text-[11.5px] font-bold text-[#001630]">Biometric Face ID / Fingerprint</p>
-            <p className="text-[11.5px] text-[#546882]">Unlock Woodlands Portal instantly</p>
+            <p className="text-[12.5px] font-bold text-[#001630]">Biometric Face ID / Fingerprint</p>
+            <p className="text-[12.5px] text-[#546882]">Unlock Woodlands Portal instantly</p>
           </div>
           <button
             type="button"
@@ -1330,15 +1330,15 @@ export function SettingsSecurityView({
           className="w-full bg-white rounded-2xl p-4 shadow-sm border border-[#D8E3EF]/80 flex items-center justify-between hover:bg-[#eff3ff] transition-colors cursor-pointer"
         >
           <div className="text-left">
-            <p className="text-[11.5px] font-bold text-[#001630]">Update 4-Digit mPIN</p>
-            <p className="text-[11.5px] text-[#546882]">Change your personal security PIN</p>
+            <p className="text-[12.5px] font-bold text-[#001630]">Update 4-Digit mPIN</p>
+            <p className="text-[12.5px] text-[#546882]">Change your personal security PIN</p>
           </div>
           <span className="material-symbols-outlined text-[#125db2]">chevron_right</span>
         </button>
 
         <div className="bg-white rounded-2xl p-4 shadow-sm border border-[#D8E3EF]/80">
           <BrandWordmark variant="dashboard" />
-          <p className="text-[11.5px] text-[#546882] mt-2 leading-relaxed">
+          <p className="text-[12.5px] text-[#546882] mt-2 leading-relaxed">
             Your medical data is encrypted under the DPDP Act and synchronized with ABDM Health Locker.
           </p>
         </div>
@@ -1368,10 +1368,10 @@ export function HelpSupportView({
       />
       <main className="flex-1 w-full max-w-2xl mx-auto px-5 pt-4 space-y-4">
         <div className="bg-white rounded-2xl p-5 shadow-sm border border-[#D8E3EF]/80 space-y-3">
-          <h2 className="text-[13px] font-bold text-[#001630]">
+          <h2 className="text-[14px] font-bold text-[#001630]">
             Woodlands Multispeciality Hospital
           </h2>
-          <p className="text-[11.5px] text-[#546882]">
+          <p className="text-[12.5px] text-[#546882]">
             8/5 Alipore Road, Kolkata – 700027, West Bengal
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
@@ -1380,16 +1380,16 @@ export function HelpSupportView({
               onClick={() => onNotify('Calling OPD Helpdesk (+91 33 2456 7000)')}
               className="p-3.5 rounded-xl bg-[#EBF3FC] text-left cursor-pointer"
             >
-              <p className="text-[11.5px] font-bold text-[#001630]">OPD Desk</p>
-              <p className="text-[11.5px] text-[#125db2] font-semibold">+91 33 2456 7000</p>
+              <p className="text-[12.5px] font-bold text-[#001630]">OPD Desk</p>
+              <p className="text-[12.5px] text-[#125db2] font-semibold">+91 33 2456 7000</p>
             </button>
             <button
               type="button"
               onClick={() => onNotify('Calling 24×7 Trauma & Emergency (1066)')}
               className="p-3.5 rounded-xl bg-[#FFF5F3] text-left cursor-pointer"
             >
-              <p className="text-[11.5px] font-bold text-[#C5221F]">Emergency 24×7</p>
-              <p className="text-[11.5px] text-[#C5221F] font-semibold">Dial 1066</p>
+              <p className="text-[12.5px] font-bold text-[#C5221F]">Emergency 24×7</p>
+              <p className="text-[12.5px] text-[#C5221F] font-semibold">Dial 1066</p>
             </button>
           </div>
         </div>

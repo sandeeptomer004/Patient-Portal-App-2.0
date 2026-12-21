@@ -84,10 +84,10 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.22 }}
           className="flex flex-col items-center"
         >
-          <h1 className="text-[22.5px] sm:text-[25.5px] font-extrabold tracking-[0.12em] text-[#BD1B40] leading-none uppercase">
+          <h1 className="text-[24.5px] sm:text-[27.5px] font-extrabold tracking-[0.12em] text-[#BD1B40] leading-none uppercase">
             WOODLANDS
           </h1>
-          <span className="mt-1.5 text-[11.5px] font-bold tracking-[0.16em] text-[#006B5E] uppercase">
+          <span className="mt-1.5 text-[12.5px] font-bold tracking-[0.16em] text-[#006B5E] uppercase">
             MULTISPECIALITY HOSPITAL
           </span>
         </motion.div>
@@ -96,7 +96,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: 'easeOut', delay: 0.42 }}
-          className="mt-3 text-[11.5px] font-medium text-[#546882] tracking-wide"
+          className="mt-3 text-[12.5px] font-medium text-[#546882] tracking-wide"
         >
           Patient Care Portal • Alipore, Kolkata
         </motion.p>
@@ -125,7 +125,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
         transition={{ duration: 0.5, delay: 0.5 }}
         className="relative z-10 flex flex-col items-center text-center gap-1.5"
       >
-        <div className="flex items-center justify-center gap-2.5 text-[11.5px] font-semibold text-slate-500 flex-wrap">
+        <div className="flex items-center justify-center gap-2.5 text-[12.5px] font-semibold text-slate-500 flex-wrap">
           <span className="inline-flex items-center gap-1 text-emerald-700">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
             ABDM Integrated
@@ -141,7 +141,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
             256-Bit SSL
           </span>
         </div>
-        <p className="text-[11.5px] font-medium text-slate-400">
+        <p className="text-[12.5px] font-medium text-slate-400">
           Powered by <span className="font-semibold text-slate-500">Triotree Technologies Pvt. Ltd.</span>
         </p>
       </motion.div>

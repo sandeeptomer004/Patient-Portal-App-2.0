@@ -47,14 +47,14 @@ function AuthPortalLayout({
             </header>
 
             <section className="mt-1 lg:mt-4 relative">
-              <h1 className="text-[22.5px] lg:text-[27px] leading-[1.18] font-extrabold text-gray-900 tracking-tight">
+              <h1 className="text-[24.5px] lg:text-[29px] leading-[1.18] font-extrabold text-gray-900 tracking-tight">
                 <span className="text-gray-900">{TRANSLATIONS.welcomeTo[language]} </span>
                 <br />
                 <span className="bg-gradient-to-r from-[#006B5E] via-[#0284c7] to-[#4f46e5] bg-clip-text text-transparent">
                   {TRANSLATIONS.woodlandsHospital[language]}
                 </span>
               </h1>
-              <p className="mt-2.5 text-[11.5px] lg:text-[11.5px] leading-relaxed text-gray-600 font-medium max-w-[340px]">
+              <p className="mt-2.5 text-[12.5px] lg:text-[12.5px] leading-relaxed text-gray-600 font-medium max-w-[340px]">
                 {TRANSLATIONS.heroDesc[language]}
               </p>
             </section>
@@ -64,14 +64,14 @@ function AuthPortalLayout({
           <div className="hidden lg:flex relative z-10 flex-col gap-4 mt-8">
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-2xl bg-white/85 backdrop-blur-sm p-3.5 border border-teal-900/10 shadow-xs">
-                <span className="material-symbols-outlined text-[#006B5E] text-[18px]">verified_user</span>
-                <p className="text-[11.5px] font-bold text-slate-900 mt-1">Instant Digital UHID</p>
-                <p className="text-[11.5px] text-slate-500 mt-0.5">ABDM synced health locker</p>
+                <span className="material-symbols-outlined text-[#006B5E] text-[19.5px]">verified_user</span>
+                <p className="text-[12.5px] font-bold text-slate-900 mt-1">Instant Digital UHID</p>
+                <p className="text-[12.5px] text-slate-500 mt-0.5">ABDM synced health locker</p>
               </div>
               <div className="rounded-2xl bg-white/85 backdrop-blur-sm p-3.5 border border-teal-900/10 shadow-xs">
-                <span className="material-symbols-outlined text-[#125db2] text-[18px]">calendar_month</span>
-                <p className="text-[11.5px] font-bold text-slate-900 mt-1">Zero-Wait OPD</p>
-                <p className="text-[11.5px] text-slate-500 mt-0.5">Live queue e-token pass</p>
+                <span className="material-symbols-outlined text-[#125db2] text-[19.5px]">calendar_month</span>
+                <p className="text-[12.5px] font-bold text-slate-900 mt-1">Zero-Wait OPD</p>
+                <p className="text-[12.5px] text-slate-500 mt-0.5">Live queue e-token pass</p>
               </div>
             </div>
             <EmergencyBanner onClick={onEmergencyClick} />
@@ -112,22 +112,22 @@ function EmergencyBanner({ onClick }: { onClick?: () => void }) {
     >
       <div className="flex items-center gap-3">
         <div className="w-11 h-11 rounded-xl bg-red-600 flex items-center justify-center text-white shrink-0 shadow-md shadow-red-500/30">
-          <span className="material-symbols-outlined text-[18px]">call</span>
+          <span className="material-symbols-outlined text-[19.5px]">call</span>
         </div>
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-red-600 font-bold text-[11.5px] tracking-wide">Emergency 24×7</span>
-            <span className="bg-red-500/20 text-red-600 text-[11.5px] font-extrabold px-1.5 py-0.5 rounded">
+            <span className="text-red-600 font-bold text-[12.5px] tracking-wide">Emergency 24×7</span>
+            <span className="bg-red-500/20 text-red-600 text-[12.5px] font-extrabold px-1.5 py-0.5 rounded">
               SOS
             </span>
           </div>
-          <span className="text-slate-700 text-[11.5px] font-medium block mt-0.5">
+          <span className="text-slate-700 text-[12.5px] font-medium block mt-0.5">
             Call 1066 for immediate ambulance
           </span>
         </div>
       </div>
       <div className="w-9 h-9 rounded-full bg-red-100 flex items-center justify-center text-red-600 shrink-0 hover:bg-red-200 transition-colors">
-        <span className="material-symbols-outlined text-[14px]">phone_in_talk</span>
+        <span className="material-symbols-outlined text-[15px]">phone_in_talk</span>
       </div>
     </a>
   );
@@ -175,10 +175,10 @@ export function MobileLoginScreen({
       <section className="bg-white rounded-[26px] p-5 pt-4 shadow-[0_10px_30px_-4px_rgba(0,71,62,0.08),0_4px_12px_-2px_rgba(0,0,0,0.04)] border border-teal-900/5 relative backdrop-blur-sm">
         <form onSubmit={handleSubmit}>
           <div className="flex items-center justify-between mb-2">
-            <label className="block text-gray-900 font-bold text-[11.5px] tracking-tight" htmlFor="mobile-input">
+            <label className="block text-gray-900 font-bold text-[12.5px] tracking-tight" htmlFor="mobile-input">
               Mobile Number
             </label>
-            <span className="text-[11.5px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/60">
+            <span className="text-[12.5px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/60">
               Fast &amp; Secure
             </span>
           </div>
@@ -188,11 +188,11 @@ export function MobileLoginScreen({
               type="button"
               aria-label="Country Code Selector"
               onClick={() => setCountryCode((c) => (c === '+91' ? '+880' : '+91'))}
-              className="flex items-center gap-1.5 text-gray-800 font-bold text-[11.5px] pr-2 focus:outline-none cursor-pointer"
+              className="flex items-center gap-1.5 text-gray-800 font-bold text-[12.5px] pr-2 focus:outline-none cursor-pointer"
             >
-              <span className="text-[13px] leading-none">{countryCode === '+91' ? '🇮🇳' : '🇧🇩'}</span>
+              <span className="text-[14px] leading-none">{countryCode === '+91' ? '🇮🇳' : '🇧🇩'}</span>
               <span>{countryCode}</span>
-              <span className="material-symbols-outlined text-[13px] text-gray-500">expand_more</span>
+              <span className="material-symbols-outlined text-[14px] text-gray-500">expand_more</span>
             </button>
             <div
               aria-hidden="true"
@@ -209,20 +209,20 @@ export function MobileLoginScreen({
                 onMobileChange(e.target.value.replace(/\D/g, '').slice(0, 10));
               }}
               placeholder="Enter your 10-digit number"
-              className="w-full border-none bg-transparent p-2 text-[11.5px] font-medium text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-0 tabular-nums"
+              className="w-full border-none bg-transparent p-2 text-[12.5px] font-medium text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-0 tabular-nums"
               required
             />
           </div>
 
-          {error && <p className="text-[11.5px] font-semibold text-red-600 mb-3 px-1">{error}</p>}
+          {error && <p className="text-[12.5px] font-semibold text-red-600 mb-3 px-1">{error}</p>}
           {!error && <div className="mb-4" />}
 
           <button
             type="submit"
-            className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#0b2b4e] via-[#0284c7] to-[#059669] hover:opacity-95 active:scale-[0.99] text-white font-bold text-[12.5px] flex items-center justify-center gap-2.5 shadow-lg shadow-cyan-900/20 transition-all duration-200 mb-4 group cursor-pointer"
+            className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#0b2b4e] via-[#0284c7] to-[#059669] hover:opacity-95 active:scale-[0.99] text-white font-bold text-[13.5px] flex items-center justify-center gap-2.5 shadow-lg shadow-cyan-900/20 transition-all duration-200 mb-4 group cursor-pointer"
           >
             <span>Send OTP</span>
-            <span className="material-symbols-outlined text-[14px] text-cyan-200 transition-transform group-hover:translate-x-1">
+            <span className="material-symbols-outlined text-[15px] text-cyan-200 transition-transform group-hover:translate-x-1">
               arrow_forward
             </span>
           </button>
@@ -231,13 +231,13 @@ export function MobileLoginScreen({
         <button
           type="button"
           onClick={() => onNavigate('mpin-login')}
-          className="w-full py-2.5 px-4 rounded-xl border border-teal-500/20 bg-white hover:bg-gray-50 active:scale-[0.99] text-teal-800 font-semibold text-[11.5px] flex items-center justify-center gap-2 transition-all duration-200 shadow-sm mb-3.5 cursor-pointer"
+          className="w-full py-2.5 px-4 rounded-xl border border-teal-500/20 bg-white hover:bg-gray-50 active:scale-[0.99] text-teal-800 font-semibold text-[12.5px] flex items-center justify-center gap-2 transition-all duration-200 shadow-sm mb-3.5 cursor-pointer"
         >
-          <span className="material-symbols-outlined text-[14px] text-[#006B5E]">lock</span>
+          <span className="material-symbols-outlined text-[15px] text-[#006B5E]">lock</span>
           <span>Login with mPIN</span>
         </button>
 
-        <div className="text-center text-[11.5px] text-gray-600 font-medium mb-3">
+        <div className="text-center text-[12.5px] text-gray-600 font-medium mb-3">
           New to Woodlands?{' '}
           <button
             type="button"
@@ -250,20 +250,20 @@ export function MobileLoginScreen({
 
         <div className="flex items-center gap-3 my-3">
           <div className="h-px flex-1 bg-gradient-to-r from-transparent via-gray-200 to-transparent" />
-          <span className="text-[11.5px] font-bold tracking-wider text-slate-400 uppercase">OR</span>
+          <span className="text-[12.5px] font-bold tracking-wider text-slate-400 uppercase">OR</span>
           <div className="h-px flex-1 bg-gradient-to-r from-transparent via-gray-200 to-transparent" />
         </div>
 
         <button
           type="button"
           onClick={onGuestContinue}
-          className="w-full py-2.5 px-4 rounded-xl border border-cyan-700/25 bg-gradient-to-r from-cyan-50/60 via-teal-50/40 to-indigo-50/40 hover:from-cyan-100/60 hover:to-indigo-100/40 active:scale-[0.99] text-[#006B5E] font-semibold text-[11.5px] flex items-center justify-center gap-2 transition-all duration-200 group shadow-sm cursor-pointer"
+          className="w-full py-2.5 px-4 rounded-xl border border-cyan-700/25 bg-gradient-to-r from-cyan-50/60 via-teal-50/40 to-indigo-50/40 hover:from-cyan-100/60 hover:to-indigo-100/40 active:scale-[0.99] text-[#006B5E] font-semibold text-[12.5px] flex items-center justify-center gap-2 transition-all duration-200 group shadow-sm cursor-pointer"
         >
           <div className="w-5 h-5 rounded-full bg-teal-600/10 flex items-center justify-center text-teal-700">
-            <span className="material-symbols-outlined text-[11px]">person</span>
+            <span className="material-symbols-outlined text-[12px]">person</span>
           </div>
           <span>Continue as a guest</span>
-          <span className="material-symbols-outlined text-[13px] text-[#006B5E] transition-transform group-hover:translate-x-0.5">
+          <span className="material-symbols-outlined text-[14px] text-[#006B5E] transition-transform group-hover:translate-x-0.5">
             arrow_forward
           </span>
         </button>
@@ -321,11 +321,11 @@ export function MpinEntryScreen({
     >
       <section className="bg-white rounded-[26px] p-5 pt-5 shadow-[0_10px_30px_-4px_rgba(0,71,62,0.08),0_4px_12px_-2px_rgba(0,0,0,0.04)] border border-teal-900/5 relative backdrop-blur-sm">
         <div className="mb-4 text-center">
-          <div className="inline-flex items-center justify-center gap-1.5 text-gray-900 font-bold text-[12px] mb-1">
-            <span className="material-symbols-outlined text-[14px] text-[#006B5E]">lock</span>
+          <div className="inline-flex items-center justify-center gap-1.5 text-gray-900 font-bold text-[13px] mb-1">
+            <span className="material-symbols-outlined text-[15px] text-[#006B5E]">lock</span>
             <span>Enter 4-Digit mPIN</span>
           </div>
-          <p className="text-[11.5px] text-gray-500 font-medium">
+          <p className="text-[12.5px] text-gray-500 font-medium">
             Enter your 4-digit security PIN to access your account
           </p>
         </div>
@@ -355,7 +355,7 @@ export function MpinEntryScreen({
               return (
                 <div
                   key={idx}
-                  className={`w-12 h-12 rounded-xl flex items-center justify-center shadow-sm font-extrabold text-[16px] transition-all ${
+                  className={`w-12 h-12 rounded-xl flex items-center justify-center shadow-sm font-extrabold text-[17.5px] transition-all ${
                     isActive
                       ? 'border-2 border-[#006B5E] bg-white ring-2 ring-cyan-500/20'
                       : char
@@ -377,15 +377,15 @@ export function MpinEntryScreen({
             })}
           </div>
 
-          {error && <p className="text-[11.5px] font-semibold text-red-600 text-center mb-2">{error}</p>}
+          {error && <p className="text-[12.5px] font-semibold text-red-600 text-center mb-2">{error}</p>}
 
           <div className="flex items-center justify-between mb-4 px-1">
             <button
               type="button"
               onClick={() => setShowPin((s) => !s)}
-              className="flex items-center gap-1.5 text-[11.5px] font-semibold text-gray-600 hover:text-gray-900 transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 text-[12.5px] font-semibold text-gray-600 hover:text-gray-900 transition-colors cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[14px] text-gray-500">
+              <span className="material-symbols-outlined text-[15px] text-gray-500">
                 {showPin ? 'visibility_off' : 'visibility'}
               </span>
               <span>{showPin ? 'Hide PIN' : 'Show PIN'}</span>
@@ -396,7 +396,7 @@ export function MpinEntryScreen({
                 onNotify('Verification OTP sent to reset your mPIN');
                 onNavigate('otp-verify', { flow: 'forgot-mpin' });
               }}
-              className="text-[11.5px] font-bold text-[#006B5E] hover:underline cursor-pointer"
+              className="text-[12.5px] font-bold text-[#006B5E] hover:underline cursor-pointer"
             >
               Forgot mPIN?
             </button>
@@ -404,10 +404,10 @@ export function MpinEntryScreen({
 
           <button
             type="submit"
-            className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#0b2b4e] via-[#0284c7] to-[#059669] hover:opacity-95 active:scale-[0.99] text-white font-bold text-[12.5px] flex items-center justify-center gap-2.5 shadow-lg shadow-cyan-900/20 transition-all duration-200 mb-3 group cursor-pointer"
+            className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#0b2b4e] via-[#0284c7] to-[#059669] hover:opacity-95 active:scale-[0.99] text-white font-bold text-[13.5px] flex items-center justify-center gap-2.5 shadow-lg shadow-cyan-900/20 transition-all duration-200 mb-3 group cursor-pointer"
           >
             <span>Login with mPIN</span>
-            <span className="material-symbols-outlined text-[14px] text-cyan-200 transition-transform group-hover:translate-x-1">
+            <span className="material-symbols-outlined text-[15px] text-cyan-200 transition-transform group-hover:translate-x-1">
               arrow_forward
             </span>
           </button>
@@ -421,13 +421,13 @@ export function MpinEntryScreen({
             );
             onNavigate('otp-verify', { flow: 'login' });
           }}
-          className="w-full py-2.5 px-4 rounded-xl border border-teal-500/20 bg-white hover:bg-gray-50 active:scale-[0.99] text-teal-800 font-semibold text-[11.5px] flex items-center justify-center gap-2 transition-all duration-200 shadow-sm mb-3.5 cursor-pointer"
+          className="w-full py-2.5 px-4 rounded-xl border border-teal-500/20 bg-white hover:bg-gray-50 active:scale-[0.99] text-teal-800 font-semibold text-[12.5px] flex items-center justify-center gap-2 transition-all duration-200 shadow-sm mb-3.5 cursor-pointer"
         >
-          <span className="material-symbols-outlined text-[14px] text-[#006B5E]">arrow_back</span>
+          <span className="material-symbols-outlined text-[15px] text-[#006B5E]">arrow_back</span>
           <span>Login via SMS OTP instead</span>
         </button>
 
-        <div className="text-center text-[11.5px] text-gray-600 font-medium mb-3">
+        <div className="text-center text-[12.5px] text-gray-600 font-medium mb-3">
           New to Woodlands?{' '}
           <button
             type="button"
@@ -440,20 +440,20 @@ export function MpinEntryScreen({
 
         <div className="flex items-center gap-3 my-3">
           <div className="h-px flex-1 bg-gradient-to-r from-transparent via-gray-200 to-transparent" />
-          <span className="text-[11.5px] font-bold tracking-wider text-slate-400 uppercase">OR</span>
+          <span className="text-[12.5px] font-bold tracking-wider text-slate-400 uppercase">OR</span>
           <div className="h-px flex-1 bg-gradient-to-r from-transparent via-gray-200 to-transparent" />
         </div>
 
         <button
           type="button"
           onClick={onGuestContinue}
-          className="w-full py-2.5 px-4 rounded-xl border border-cyan-700/25 bg-gradient-to-r from-cyan-50/60 via-teal-50/40 to-indigo-50/40 hover:from-cyan-100/60 hover:to-indigo-100/40 active:scale-[0.99] text-[#006B5E] font-semibold text-[11.5px] flex items-center justify-center gap-2 transition-all duration-200 group shadow-sm cursor-pointer"
+          className="w-full py-2.5 px-4 rounded-xl border border-cyan-700/25 bg-gradient-to-r from-cyan-50/60 via-teal-50/40 to-indigo-50/40 hover:from-cyan-100/60 hover:to-indigo-100/40 active:scale-[0.99] text-[#006B5E] font-semibold text-[12.5px] flex items-center justify-center gap-2 transition-all duration-200 group shadow-sm cursor-pointer"
         >
           <div className="w-5 h-5 rounded-full bg-teal-600/10 flex items-center justify-center text-teal-700">
-            <span className="material-symbols-outlined text-[11px]">person</span>
+            <span className="material-symbols-outlined text-[12px]">person</span>
           </div>
           <span>Continue as a guest</span>
-          <span className="material-symbols-outlined text-[13px] text-[#006B5E] transition-transform group-hover:translate-x-0.5">
+          <span className="material-symbols-outlined text-[14px] text-[#006B5E] transition-transform group-hover:translate-x-0.5">
             arrow_forward
           </span>
         </button>
@@ -546,7 +546,7 @@ export function OtpVerificationScreen({
               onClick={onBack}
               className="w-10 h-10 rounded-full flex items-center justify-center text-gray-700 hover:bg-gray-100 active:scale-95 transition-all cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+              <span className="material-symbols-outlined text-[19.5px]">arrow_back</span>
             </button>
             <BrandWordmark variant="login" />
           </div>
@@ -557,13 +557,13 @@ export function OtpVerificationScreen({
       <main className="flex-1 w-full max-w-lg mx-auto px-5 pt-5 pb-10 flex flex-col justify-between relative">
         <div>
           <div className="relative pt-2 pb-5 flex flex-col gap-2">
-            <h1 className="text-[22.5px] leading-[1.2] font-extrabold text-gray-900 tracking-tight">
+            <h1 className="text-[24.5px] leading-[1.2] font-extrabold text-gray-900 tracking-tight">
               <span>Verify </span>
               <span className="bg-gradient-to-r from-[#006B5E] via-[#0284c7] to-[#4f46e5] bg-clip-text text-transparent">
                 Mobile Number
               </span>
             </h1>
-            <p className="text-[11.5px] text-[#546882] leading-relaxed">
+            <p className="text-[12.5px] text-[#546882] leading-relaxed">
               We have sent a 6-digit verification code via SMS to your registered mobile number for instant portal sign-in.
             </p>
           </div>
@@ -572,15 +572,15 @@ export function OtpVerificationScreen({
           <div className="w-full bg-white rounded-2xl p-4 shadow-[0_2px_12px_rgba(11,43,78,0.06)] flex items-center justify-between mb-4">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-11 h-11 rounded-xl bg-[#EBF3FC] flex items-center justify-center shrink-0 text-[#125db2]">
-                <span className="material-symbols-outlined text-[19px]">stay_current_portrait</span>
+                <span className="material-symbols-outlined text-[20.5px]">stay_current_portrait</span>
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="text-[13px] text-[#001630] font-bold tracking-tight truncate tabular-nums">
+                <span className="text-[14px] text-[#001630] font-bold tracking-tight truncate tabular-nums">
                   {formattedPhone}
                 </span>
                 <div className="flex items-center gap-1.5 mt-0.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#127A48]" />
-                  <span className="text-[11.5px] font-bold text-[#127A48]">
+                  <span className="text-[12.5px] font-bold text-[#127A48]">
                     SMS Delivered • Auto-reading
                   </span>
                 </div>
@@ -589,9 +589,9 @@ export function OtpVerificationScreen({
             <button
               type="button"
               onClick={onBack}
-              className="h-8 px-3 rounded-full bg-[#e6eeff] text-[#125db2] text-[11.5px] font-semibold flex items-center gap-1 shrink-0 hover:bg-[#dde9ff] transition-colors active:scale-95 cursor-pointer"
+              className="h-8 px-3 rounded-full bg-[#e6eeff] text-[#125db2] text-[12.5px] font-semibold flex items-center gap-1 shrink-0 hover:bg-[#dde9ff] transition-colors active:scale-95 cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[13px]">edit</span>
+              <span className="material-symbols-outlined text-[14px]">edit</span>
               <span>Edit</span>
             </button>
           </div>
@@ -599,13 +599,13 @@ export function OtpVerificationScreen({
           {/* OTP Input Card */}
           <div className="w-full bg-white rounded-2xl p-5 shadow-[0_4px_20px_rgba(11,43,78,0.06)] flex flex-col gap-4">
             <div className="flex items-center justify-between">
-              <span className="text-[11.5px] text-[#001630] font-semibold">Enter 6-Digit Code</span>
+              <span className="text-[12.5px] text-[#001630] font-semibold">Enter 6-Digit Code</span>
               <button
                 type="button"
                 onClick={handleAutoFill}
-                className="inline-flex items-center gap-1 text-[11.5px] text-[#127A48] bg-[#E8F5E9] hover:bg-[#d7eedb] px-2.5 py-1 rounded-full font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 text-[12.5px] text-[#127A48] bg-[#E8F5E9] hover:bg-[#d7eedb] px-2.5 py-1 rounded-full font-semibold transition-colors cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[12px]">auto_fix_high</span>
+                <span className="material-symbols-outlined text-[13px]">auto_fix_high</span>
                 Auto-fill Active
               </button>
             </div>
@@ -625,7 +625,7 @@ export function OtpVerificationScreen({
                   placeholder="•"
                   onChange={(e) => handleDigitChange(idx, e.target.value)}
                   onKeyDown={(e) => handleKeyDown(idx, e)}
-                  className={`h-13 aspect-square max-h-14 w-full text-center rounded-xl text-[16px] font-bold tabular-nums focus:outline-none transition-all ${
+                  className={`h-13 aspect-square max-h-14 w-full text-center rounded-xl text-[17.5px] font-bold tabular-nums focus:outline-none transition-all ${
                     digit
                       ? 'bg-[#eff3ff] text-[#001630] shadow-inner border border-transparent focus:border-[#006B5E] focus:bg-white'
                       : 'bg-white text-[#006B5E] border border-[#c4c6cf] focus:border-2 focus:border-[#006B5E] shadow-sm'
@@ -634,16 +634,16 @@ export function OtpVerificationScreen({
               ))}
             </div>
 
-            {error && <p className="text-[11.5px] font-semibold text-red-600">{error}</p>}
+            {error && <p className="text-[12.5px] font-semibold text-red-600">{error}</p>}
 
             <div className="flex items-center justify-between pt-1">
               <div className="flex items-center gap-1.5 text-[#546882]">
-                <span className="material-symbols-outlined text-[14px] animate-spin text-[#125db2]">sync</span>
-                <span className="text-[11.5px] font-medium">Listening for SMS...</span>
+                <span className="material-symbols-outlined text-[15px] animate-spin text-[#125db2]">sync</span>
+                <span className="text-[12.5px] font-medium">Listening for SMS...</span>
               </div>
               {secondsLeft > 0 ? (
-                <div className="flex items-center gap-1 text-[11.5px] text-[#546882]">
-                  <span className="material-symbols-outlined text-[13px]">schedule</span>
+                <div className="flex items-center gap-1 text-[12.5px] text-[#546882]">
+                  <span className="material-symbols-outlined text-[14px]">schedule</span>
                   <span>
                     Resend in{' '}
                     <strong className="text-[#001630] font-semibold tabular-nums">
@@ -658,7 +658,7 @@ export function OtpVerificationScreen({
                     setSecondsLeft(24);
                     onNotify(`New SMS OTP sent to ${formattedPhone}`);
                   }}
-                  className="text-[11.5px] text-[#125db2] font-bold hover:underline cursor-pointer"
+                  className="text-[12.5px] text-[#125db2] font-bold hover:underline cursor-pointer"
                 >
                   Resend SMS
                 </button>
@@ -669,10 +669,10 @@ export function OtpVerificationScreen({
           <button
             type="button"
             onClick={handleVerify}
-            className="w-full mt-4 py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#0b2b4e] via-[#0284c7] to-[#059669] hover:opacity-95 active:scale-[0.99] text-white font-bold text-[12.5px] flex items-center justify-center gap-2.5 shadow-lg shadow-cyan-900/20 transition-all duration-200 group cursor-pointer"
+            className="w-full mt-4 py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#0b2b4e] via-[#0284c7] to-[#059669] hover:opacity-95 active:scale-[0.99] text-white font-bold text-[13.5px] flex items-center justify-center gap-2.5 shadow-lg shadow-cyan-900/20 transition-all duration-200 group cursor-pointer"
           >
             <span>Verify &amp; Proceed</span>
-            <span className="material-symbols-outlined text-[14px] text-cyan-200 transition-transform group-hover:translate-x-1">
+            <span className="material-symbols-outlined text-[15px] text-cyan-200 transition-transform group-hover:translate-x-1">
               arrow_forward
             </span>
           </button>
@@ -688,22 +688,22 @@ export function OtpVerificationScreen({
             >
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-lg bg-[#E7F8EE] flex items-center justify-center text-[#128C7E] shrink-0">
-                  <span className="material-symbols-outlined text-[16px]">chat</span>
+                  <span className="material-symbols-outlined text-[17.5px]">chat</span>
                 </div>
                 <div className="flex flex-col text-left">
-                  <span className="text-[11.5px] text-[#001630] font-semibold">Get OTP on WhatsApp</span>
-                  <span className="text-[11.5px] text-[#546882]">Instant delivery to registered account</span>
+                  <span className="text-[12.5px] text-[#001630] font-semibold">Get OTP on WhatsApp</span>
+                  <span className="text-[12.5px] text-[#546882]">Instant delivery to registered account</span>
                 </div>
               </div>
-              <span className="material-symbols-outlined text-[#546882] text-[16px]">chevron_right</span>
+              <span className="material-symbols-outlined text-[#546882] text-[17.5px]">chevron_right</span>
             </button>
 
             <button
               type="button"
               onClick={() => onNavigate('mpin-login')}
-              className="w-full py-2.5 px-4 rounded-xl border border-teal-500/20 bg-white hover:bg-gray-50 active:scale-[0.99] text-teal-800 font-semibold text-[11.5px] flex items-center justify-center gap-2 transition-all duration-200 shadow-sm cursor-pointer"
+              className="w-full py-2.5 px-4 rounded-xl border border-teal-500/20 bg-white hover:bg-gray-50 active:scale-[0.99] text-teal-800 font-semibold text-[12.5px] flex items-center justify-center gap-2 transition-all duration-200 shadow-sm cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[14px] text-[#006B5E]">lock</span>
+              <span className="material-symbols-outlined text-[15px] text-[#006B5E]">lock</span>
               <span>Having trouble? Log in with 4-Digit mPIN</span>
             </button>
           </div>
@@ -793,7 +793,7 @@ export function RegistrationScreen({
               onClick={onBack}
               className="w-9 h-9 -ml-1 rounded-xl flex items-center justify-center text-[#001630] hover:bg-[#EBF3FC] transition-colors cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[16px]">arrow_back</span>
+              <span className="material-symbols-outlined text-[17.5px]">arrow_back</span>
             </button>
             <BrandWordmark variant="reg" />
           </div>
@@ -804,24 +804,24 @@ export function RegistrationScreen({
       <main className="flex-1 w-full max-w-2xl mx-auto px-5 pt-4 pb-10">
         <div className="w-full flex items-center justify-between py-1.5 mb-2">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBF3FC] text-[#125db2] shadow-xs">
-            <span className="material-symbols-outlined text-[11px]">bolt</span>
-            <span className="text-[11.5px] font-bold tracking-wide uppercase">Fast 1-Minute Registration</span>
+            <span className="material-symbols-outlined text-[12px]">bolt</span>
+            <span className="text-[12.5px] font-bold tracking-wide uppercase">Fast 1-Minute Registration</span>
           </div>
-          <div className="flex items-center gap-1 text-[#127A48] text-[11.5px] font-semibold">
-            <span className="material-symbols-outlined text-[12px]">verified</span> Instant UHID
+          <div className="flex items-center gap-1 text-[#127A48] text-[12.5px] font-semibold">
+            <span className="material-symbols-outlined text-[13px]">verified</span> Instant UHID
           </div>
         </div>
 
         <div className="relative w-full rounded-2xl bg-white p-4 shadow-sm mb-3">
           <div className="flex items-start justify-between">
             <div className="flex flex-col">
-              <h1 className="text-[16px] text-[#001630] tracking-tight font-bold">Create Patient Account</h1>
-              <p className="text-[11.5px] text-[#546882] mt-0.5">
+              <h1 className="text-[17.5px] text-[#001630] tracking-tight font-bold">Create Patient Account</h1>
+              <p className="text-[12.5px] text-[#546882] mt-0.5">
                 Instant digital UHID for appointments, lab reports &amp; OPD.
               </p>
             </div>
             <div className="w-9 h-9 rounded-xl bg-[#127A48]/10 text-[#127A48] flex items-center justify-center flex-shrink-0">
-              <span className="material-symbols-outlined text-[16px]">badge</span>
+              <span className="material-symbols-outlined text-[17.5px]">badge</span>
             </div>
           </div>
         </div>
@@ -832,24 +832,24 @@ export function RegistrationScreen({
             <div className="flex items-center justify-between pb-2.5 border-b border-[#e6eeff]">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-xl bg-[#EBF3FC] text-[#125db2] flex items-center justify-center shadow-xs">
-                  <span className="material-symbols-outlined text-[14px]">person</span>
+                  <span className="material-symbols-outlined text-[15px]">person</span>
                 </div>
                 <div className="flex flex-col leading-none">
-                  <span className="text-[11.5px] text-[#001630] font-bold">Personal Details</span>
-                  <span className="text-[11.5px] text-[#546882] mt-0.5">Step 1 of 2 • Basic Information</span>
+                  <span className="text-[12.5px] text-[#001630] font-bold">Personal Details</span>
+                  <span className="text-[12.5px] text-[#546882] mt-0.5">Step 1 of 2 • Basic Information</span>
                 </div>
               </div>
-              <div className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#eff3ff] text-[#546882] text-[11.5px] font-semibold">
+              <div className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#eff3ff] text-[#546882] text-[12.5px] font-semibold">
                 * Required
               </div>
             </div>
 
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-[11.5px] text-[#001630] font-semibold" htmlFor="patient-name">
+                <label className="text-[12.5px] text-[#001630] font-semibold" htmlFor="patient-name">
                   Full Name <span className="text-[#ba1a1a]">*</span>
                 </label>
-                <span className="text-[11.5px] text-[#546882] font-medium">As per Govt ID</span>
+                <span className="text-[12.5px] text-[#546882] font-medium">As per Govt ID</span>
               </div>
               <div className="flex gap-2">
                 <div className="relative flex items-center flex-shrink-0">
@@ -857,14 +857,14 @@ export function RegistrationScreen({
                     aria-label="Title"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    className="w-24 h-11 bg-white rounded-xl pl-3 pr-7 text-[11.5px] text-[#001630] font-semibold focus:outline-none shadow-xs appearance-none cursor-pointer border border-[#e6eeff]"
+                    className="w-24 h-11 bg-white rounded-xl pl-3 pr-7 text-[12.5px] text-[#001630] font-semibold focus:outline-none shadow-xs appearance-none cursor-pointer border border-[#e6eeff]"
                   >
                     <option value="Mr.">Mr.</option>
                     <option value="Ms.">Ms.</option>
                     <option value="Mrs.">Mrs.</option>
                     <option value="Dr.">Dr.</option>
                   </select>
-                  <span className="material-symbols-outlined absolute right-2 text-[#546882] text-[13px] pointer-events-none">
+                  <span className="material-symbols-outlined absolute right-2 text-[#546882] text-[14px] pointer-events-none">
                     expand_more
                   </span>
                 </div>
@@ -876,10 +876,10 @@ export function RegistrationScreen({
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g. Rahul Sharma"
                     required
-                    className="w-full h-11 bg-white rounded-xl pl-3.5 pr-9 text-[11.5px] font-semibold text-[#001630] placeholder:text-[#546882]/60 focus:outline-none focus:ring-2 focus:ring-[#125db2]/30 shadow-xs border border-[#e6eeff]"
+                    className="w-full h-11 bg-white rounded-xl pl-3.5 pr-9 text-[12.5px] font-semibold text-[#001630] placeholder:text-[#546882]/60 focus:outline-none focus:ring-2 focus:ring-[#125db2]/30 shadow-xs border border-[#e6eeff]"
                   />
                   {fullName.trim().length > 2 && (
-                    <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-[#127A48] text-[14px]">
+                    <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-[#127A48] text-[15px]">
                       check_circle
                     </span>
                   )}
@@ -889,7 +889,7 @@ export function RegistrationScreen({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div className="flex flex-col gap-1.5">
-                <label className="text-[11.5px] text-[#001630] font-semibold" htmlFor="dob-input">
+                <label className="text-[12.5px] text-[#001630] font-semibold" htmlFor="dob-input">
                   DOB / Age <span className="text-[#ba1a1a]">*</span>
                 </label>
                 <input
@@ -898,12 +898,12 @@ export function RegistrationScreen({
                   value={dob}
                   onChange={(e) => setDob(e.target.value)}
                   required
-                  className="w-full h-11 bg-white rounded-xl px-3 text-[11.5px] font-medium text-[#001630] focus:outline-none focus:ring-2 focus:ring-[#125db2]/30 shadow-xs border border-[#e6eeff]"
+                  className="w-full h-11 bg-white rounded-xl px-3 text-[12.5px] font-medium text-[#001630] focus:outline-none focus:ring-2 focus:ring-[#125db2]/30 shadow-xs border border-[#e6eeff]"
                 />
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <span className="text-[11.5px] text-[#001630] font-semibold">
+                <span className="text-[12.5px] text-[#001630] font-semibold">
                   Gender <span className="text-[#ba1a1a]">*</span>
                 </span>
                 <div className="grid grid-cols-3 gap-1 h-11 bg-[#eff3ff] p-1 rounded-xl border border-[#e6eeff]">
@@ -912,7 +912,7 @@ export function RegistrationScreen({
                       key={g}
                       type="button"
                       onClick={() => setGender(g)}
-                      className={`flex items-center justify-center rounded-lg text-[11.5px] font-semibold cursor-pointer transition-all ${
+                      className={`flex items-center justify-center rounded-lg text-[12.5px] font-semibold cursor-pointer transition-all ${
                         gender === g
                           ? 'bg-[#001630] text-white shadow-sm'
                           : 'text-[#546882] hover:text-[#001630]'
@@ -928,12 +928,12 @@ export function RegistrationScreen({
             {/* Mobile + OTP Inline Verification */}
             <div className="flex flex-col gap-2 p-3 rounded-xl bg-[#eff3ff]/50 border border-[#e6eeff]">
               <div className="flex items-center justify-between">
-                <label className="text-[11.5px] text-[#001630] font-semibold flex items-center gap-1.5" htmlFor="reg-mobile">
-                  <span className="material-symbols-outlined text-[#125db2] text-[12px]">call</span> Mobile Number{' '}
+                <label className="text-[12.5px] text-[#001630] font-semibold flex items-center gap-1.5" htmlFor="reg-mobile">
+                  <span className="material-symbols-outlined text-[#125db2] text-[13px]">call</span> Mobile Number{' '}
                   <span className="text-[#ba1a1a]">*</span>
                 </label>
-                <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EBF3FC] text-[#125db2] text-[11.5px] font-semibold">
-                  <span className="material-symbols-outlined text-[10px]">
+                <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EBF3FC] text-[#125db2] text-[12.5px] font-semibold">
+                  <span className="material-symbols-outlined text-[11px]">
                     {otpVerified ? 'verified' : 'lock_reset'}
                   </span>
                   {otpVerified ? 'Verified' : 'OTP Verification'}
@@ -942,7 +942,7 @@ export function RegistrationScreen({
 
               <div className="flex items-center gap-2">
                 <div className="relative flex-1 flex items-center">
-                  <div className="absolute left-1.5 flex items-center gap-1 h-8 px-2 rounded-lg bg-white text-[#001630] text-[11.5px] font-bold shadow-xs border border-[#e6eeff] pointer-events-none">
+                  <div className="absolute left-1.5 flex items-center gap-1 h-8 px-2 rounded-lg bg-white text-[#001630] text-[12.5px] font-bold shadow-xs border border-[#e6eeff] pointer-events-none">
                     <span>🇮🇳</span>
                     <span className="text-[#546882] font-semibold">+91</span>
                   </div>
@@ -957,7 +957,7 @@ export function RegistrationScreen({
                     }}
                     placeholder="Enter 10-digit number"
                     required
-                    className="w-full h-11 bg-white rounded-xl pl-16 pr-3 text-[11.5px] font-semibold text-[#001630] focus:outline-none shadow-xs border border-[#e6eeff] tabular-nums"
+                    className="w-full h-11 bg-white rounded-xl pl-16 pr-3 text-[12.5px] font-semibold text-[#001630] focus:outline-none shadow-xs border border-[#e6eeff] tabular-nums"
                   />
                 </div>
                 <button
@@ -966,7 +966,7 @@ export function RegistrationScreen({
                     setOtpSent(true);
                     onNotify(`OTP sent to +91 ${phone}`);
                   }}
-                  className="h-11 px-3.5 rounded-xl bg-gradient-to-r from-[#006B5E] to-[#059669] text-white text-[11.5px] font-bold flex items-center gap-1 hover:brightness-105 active:scale-95 transition-all shadow-sm flex-shrink-0 cursor-pointer"
+                  className="h-11 px-3.5 rounded-xl bg-gradient-to-r from-[#006B5E] to-[#059669] text-white text-[12.5px] font-bold flex items-center gap-1 hover:brightness-105 active:scale-95 transition-all shadow-sm flex-shrink-0 cursor-pointer"
                 >
                   <span>{otpSent ? 'Resend OTP' : 'Send OTP'}</span>
                 </button>
@@ -975,11 +975,11 @@ export function RegistrationScreen({
               {otpSent && (
                 <div className="flex flex-col gap-2 pt-2 border-t border-[#e6eeff]">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11.5px] text-[#546882] font-medium flex items-center gap-1">
-                      <span className="material-symbols-outlined text-[#125db2] text-[10px]">sms</span> Enter 4-digit
+                    <span className="text-[12.5px] text-[#546882] font-medium flex items-center gap-1">
+                      <span className="material-symbols-outlined text-[#125db2] text-[11px]">sms</span> Enter 4-digit
                       code sent via SMS
                     </span>
-                    <span className="text-[11.5px] text-[#546882] font-medium">
+                    <span className="text-[12.5px] text-[#546882] font-medium">
                       {otpVerified ? (
                         <strong className="text-[#127A48]">Verified ✓</strong>
                       ) : (
@@ -1004,7 +1004,7 @@ export function RegistrationScreen({
                             next[i] = e.target.value.replace(/\D/g, '').slice(-1);
                             setOtpDigits(next);
                           }}
-                          className="w-full h-10 text-center font-bold text-[12px] text-[#001630] bg-white rounded-lg border border-[#e6eeff] focus:outline-none focus:ring-2 focus:ring-[#125db2]/30 shadow-xs tabular-nums"
+                          className="w-full h-10 text-center font-bold text-[13px] text-[#001630] bg-white rounded-lg border border-[#e6eeff] focus:outline-none focus:ring-2 focus:ring-[#125db2]/30 shadow-xs tabular-nums"
                         />
                       ))}
                     </div>
@@ -1015,7 +1015,7 @@ export function RegistrationScreen({
                         setOtpVerified(true);
                         onNotify('Mobile number verified for UHID creation');
                       }}
-                      className="h-10 px-3.5 rounded-lg bg-[#001630] text-white text-[11.5px] font-semibold flex items-center gap-1 hover:bg-[#0b2b4e] active:scale-95 transition-all shadow-sm flex-shrink-0 cursor-pointer"
+                      className="h-10 px-3.5 rounded-lg bg-[#001630] text-white text-[12.5px] font-semibold flex items-center gap-1 hover:bg-[#0b2b4e] active:scale-95 transition-all shadow-sm flex-shrink-0 cursor-pointer"
                     >
                       <span>{otpVerified ? 'Verified' : 'Verify'}</span>
                     </button>
@@ -1030,21 +1030,21 @@ export function RegistrationScreen({
             <div className="flex items-center justify-between pb-2.5 border-b border-[#e6eeff]">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-xl bg-[#EBF3FC] text-[#125db2] flex items-center justify-center shadow-xs">
-                  <span className="material-symbols-outlined text-[14px]">verified_user</span>
+                  <span className="material-symbols-outlined text-[15px]">verified_user</span>
                 </div>
                 <div className="flex flex-col leading-none">
-                  <span className="text-[11.5px] text-[#001630] font-bold">Verification &amp; Location</span>
-                  <span className="text-[11.5px] text-[#546882] mt-0.5">Step 2 of 2 • Govt Verified</span>
+                  <span className="text-[12.5px] text-[#001630] font-bold">Verification &amp; Location</span>
+                  <span className="text-[12.5px] text-[#546882] mt-0.5">Step 2 of 2 • Govt Verified</span>
                 </div>
               </div>
-              <div className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#127A48]/10 text-[#127A48] text-[11.5px] font-semibold gap-1">
-                <span className="material-symbols-outlined text-[10px]">check_circle</span> Instant Sync
+              <div className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#127A48]/10 text-[#127A48] text-[12.5px] font-semibold gap-1">
+                <span className="material-symbols-outlined text-[11px]">check_circle</span> Instant Sync
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-2.5">
               <div className="flex flex-col gap-1.5">
-                <label className="text-[11.5px] text-[#001630] font-semibold" htmlFor="pincode-quick">
+                <label className="text-[12.5px] text-[#001630] font-semibold" htmlFor="pincode-quick">
                   Pincode <span className="text-[#ba1a1a]">*</span>
                 </label>
                 <div className="relative flex items-center">
@@ -1056,9 +1056,9 @@ export function RegistrationScreen({
                     onChange={(e) => setPincode(e.target.value.replace(/\D/g, '').slice(0, 6))}
                     placeholder="e.g. 700027"
                     required
-                    className="w-full h-11 bg-white rounded-xl pl-3.5 pr-8 text-[11.5px] font-semibold text-[#001630] focus:outline-none shadow-xs border border-[#e6eeff] tabular-nums"
+                    className="w-full h-11 bg-white rounded-xl pl-3.5 pr-8 text-[12.5px] font-semibold text-[#001630] focus:outline-none shadow-xs border border-[#e6eeff] tabular-nums"
                   />
-                  <span className="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-[#127A48] text-[13px]">
+                  <span className="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-[#127A48] text-[14px]">
                     check
                   </span>
                 </div>
@@ -1066,30 +1066,30 @@ export function RegistrationScreen({
 
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11.5px] text-[#001630] font-semibold">City / State</span>
-                  <span className="text-[11.5px] text-[#546882] font-medium">Auto Detected</span>
+                  <span className="text-[12.5px] text-[#001630] font-semibold">City / State</span>
+                  <span className="text-[12.5px] text-[#546882] font-medium">Auto Detected</span>
                 </div>
-                <div className="w-full h-11 bg-[#eff3ff] rounded-xl px-3 flex items-center justify-between border border-[#e6eeff] text-[#001630] text-[11.5px] font-semibold">
+                <div className="w-full h-11 bg-[#eff3ff] rounded-xl px-3 flex items-center justify-between border border-[#e6eeff] text-[#001630] text-[12.5px] font-semibold">
                   <div className="flex items-center gap-1.5 truncate">
-                    <span className="material-symbols-outlined text-[#125db2] text-[13px]">near_me</span>
+                    <span className="material-symbols-outlined text-[#125db2] text-[14px]">near_me</span>
                     <span className="truncate">{cityLabel}</span>
                   </div>
-                  <span className="material-symbols-outlined text-[#127A48] text-[11px]">check_circle</span>
+                  <span className="material-symbols-outlined text-[#127A48] text-[12px]">check_circle</span>
                 </div>
               </div>
             </div>
 
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-[11.5px] text-[#001630] font-semibold" htmlFor="id-num-quick">
+                <label className="text-[12.5px] text-[#001630] font-semibold" htmlFor="id-num-quick">
                   Aadhaar / ABHA / Govt ID <span className="text-[#ba1a1a]">*</span>
                 </label>
                 <button
                   type="button"
                   onClick={() => onNotify('ABHA Health ID linked with ABDM sandbox')}
-                  className="text-[11.5px] text-[#125db2] font-semibold hover:underline flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EBF3FC] cursor-pointer"
+                  className="text-[12.5px] text-[#125db2] font-semibold hover:underline flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EBF3FC] cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-[10px]">link</span> Link ABHA
+                  <span className="material-symbols-outlined text-[11px]">link</span> Link ABHA
                 </button>
               </div>
               <div className="relative flex items-center">
@@ -1100,20 +1100,20 @@ export function RegistrationScreen({
                   onChange={(e) => setGovtId(e.target.value)}
                   placeholder="XXXX-XXXX-XXXX"
                   required
-                  className="w-full h-11 bg-white rounded-xl pl-3.5 pr-9 text-[11.5px] font-semibold text-[#001630] focus:outline-none shadow-xs border border-[#e6eeff] tracking-wider uppercase tabular-nums"
+                  className="w-full h-11 bg-white rounded-xl pl-3.5 pr-9 text-[12.5px] font-semibold text-[#001630] focus:outline-none shadow-xs border border-[#e6eeff] tracking-wider uppercase tabular-nums"
                 />
-                <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-[#127A48] text-[14px]">
+                <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-[#127A48] text-[15px]">
                   check_circle
                 </span>
               </div>
             </div>
 
             <details className="group rounded-xl border border-[#e6eeff] bg-[#eff3ff]/50 p-2.5" open>
-              <summary className="flex items-center justify-between text-[#125db2] text-[11.5px] font-semibold cursor-pointer select-none">
+              <summary className="flex items-center justify-between text-[#125db2] text-[12.5px] font-semibold cursor-pointer select-none">
                 <span className="flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-[13px]">home_pin</span> Street Address (Optional)
+                  <span className="material-symbols-outlined text-[14px]">home_pin</span> Street Address (Optional)
                 </span>
-                <span className="material-symbols-outlined text-[14px] transition-transform group-open:rotate-180 text-[#546882]">
+                <span className="material-symbols-outlined text-[15px] transition-transform group-open:rotate-180 text-[#546882]">
                   expand_more
                 </span>
               </summary>
@@ -1123,7 +1123,7 @@ export function RegistrationScreen({
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="House/Flat No, Street, Landmark"
-                  className="w-full bg-white rounded-xl p-3 text-[11.5px] font-medium text-[#001630] focus:outline-none shadow-xs border border-[#e6eeff] resize-none"
+                  className="w-full bg-white rounded-xl p-3 text-[12.5px] font-medium text-[#001630] focus:outline-none shadow-xs border border-[#e6eeff] resize-none"
                 />
               </div>
             </details>
@@ -1136,7 +1136,7 @@ export function RegistrationScreen({
               onChange={(e) => setAgreed(e.target.checked)}
               className="mt-0.5 w-4 h-4 accent-[#001630] rounded"
             />
-            <span className="text-[11.5px] text-[#43474e] leading-tight">
+            <span className="text-[12.5px] text-[#43474e] leading-tight">
               I agree to Woodlands Hospital{' '}
               <span className="text-[#125db2] font-semibold">Terms of Service</span> &amp; ABDM consent.
             </span>
@@ -1144,24 +1144,24 @@ export function RegistrationScreen({
 
           <button
             type="submit"
-            className="w-full h-12 rounded-xl text-white font-bold text-[11.5px] flex items-center justify-center gap-2 shadow-[0_4px_14px_rgba(0,107,94,0.35)] active:scale-[0.98] transition-all hover:brightness-105 cursor-pointer"
+            className="w-full h-12 rounded-xl text-white font-bold text-[12.5px] flex items-center justify-center gap-2 shadow-[0_4px_14px_rgba(0,107,94,0.35)] active:scale-[0.98] transition-all hover:brightness-105 cursor-pointer"
             style={{ background: 'linear-gradient(135deg, rgb(0, 107, 94) 0%, rgb(5, 150, 105) 100%)' }}
           >
             <span>Complete Registration</span>
-            <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
+            <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
           </button>
         </form>
 
         <div className="w-full flex items-center justify-center py-3">
-          <p className="text-[11.5px] text-[#546882]">
+          <p className="text-[12.5px] text-[#546882]">
             Already have an account?
             <button
               type="button"
               onClick={onBack}
-              className="text-[11.5px] font-semibold text-[#125db2] hover:underline ml-1 inline-flex items-center gap-0.5 cursor-pointer"
+              className="text-[12.5px] font-semibold text-[#125db2] hover:underline ml-1 inline-flex items-center gap-0.5 cursor-pointer"
             >
               Log In
-              <span className="material-symbols-outlined text-[12px]">chevron_right</span>
+              <span className="material-symbols-outlined text-[13px]">chevron_right</span>
             </button>
           </p>
         </div>
@@ -1174,17 +1174,17 @@ export function RegistrationScreen({
         <div className="fixed inset-0 z-50 flex items-center justify-center p-5 bg-[#001630]/45 backdrop-blur-sm">
           <div className="w-full max-w-sm bg-white rounded-2xl p-6 shadow-2xl flex flex-col items-center text-center">
             <div className="w-14 h-14 rounded-full bg-[#127A48]/10 text-[#127A48] flex items-center justify-center mb-3">
-              <span className="material-symbols-outlined text-[26px]">check_circle</span>
+              <span className="material-symbols-outlined text-[28px]">check_circle</span>
             </div>
-            <h3 className="text-[16px] font-bold text-[#001630]">Registration Successful!</h3>
-            <p className="text-[11.5px] text-[#546882] mt-1 mb-5 leading-relaxed">
+            <h3 className="text-[17.5px] font-bold text-[#001630]">Registration Successful!</h3>
+            <p className="text-[12.5px] text-[#546882] mt-1 mb-5 leading-relaxed">
               Your UHID has been created and linked to{' '}
               <span className="font-semibold text-[#001630]">+91 {phone}</span>.
             </p>
             <div className="w-full bg-[#EBF3FC] rounded-xl p-3 mb-4 text-left flex items-center justify-between">
               <div className="flex flex-col">
-                <span className="text-[11.5px] font-bold text-[#546882] uppercase">Hospital UHID</span>
-                <span className="text-[13px] text-[#001630] font-bold font-mono">{generatedUhid}</span>
+                <span className="text-[12.5px] font-bold text-[#546882] uppercase">Hospital UHID</span>
+                <span className="text-[14px] text-[#001630] font-bold font-mono">{generatedUhid}</span>
               </div>
               <button
                 type="button"
@@ -1195,7 +1195,7 @@ export function RegistrationScreen({
                 }}
                 className="text-[#125db2] p-1.5 rounded-lg hover:bg-white cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[16px]">content_copy</span>
+                <span className="material-symbols-outlined text-[17.5px]">content_copy</span>
               </button>
             </div>
             <button
@@ -1204,7 +1204,7 @@ export function RegistrationScreen({
                 setShowSuccessModal(false);
                 onCompleteRegistration(createdProfile);
               }}
-              className="w-full h-12 rounded-xl bg-[#001630] text-white font-semibold text-[11.5px] hover:bg-[#0b2b4e] active:scale-95 transition-all cursor-pointer"
+              className="w-full h-12 rounded-xl bg-[#001630] text-white font-semibold text-[12.5px] hover:bg-[#0b2b4e] active:scale-95 transition-all cursor-pointer"
             >
               Set 4-Digit mPIN (Step 2 of 2)
             </button>
@@ -1290,7 +1290,7 @@ export function SetMpinScreen({
               onClick={onBack}
               className="w-9 h-9 -ml-1 rounded-xl flex items-center justify-center text-[#001630] hover:bg-[#EBF3FC] transition-colors cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[16px]">arrow_back</span>
+              <span className="material-symbols-outlined text-[17.5px]">arrow_back</span>
             </button>
             <BrandWordmark variant="reg" />
           </div>
@@ -1300,12 +1300,12 @@ export function SetMpinScreen({
 
       <main className="flex-1 w-full max-w-xl mx-auto px-5 pt-4 pb-10 space-y-5">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e6eeff] text-[#127A48] text-[11.5px] font-bold shadow-xs">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e6eeff] text-[#127A48] text-[12.5px] font-bold shadow-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-[#127A48] animate-pulse" />
             <span>STEP 2 OF 2 • REGISTRATION SUCCESSFUL</span>
           </div>
-          <h1 className="text-[21px] font-bold text-[#001630] mt-2 tracking-tight">Set 4-Digit mPIN</h1>
-          <p className="text-[11.5px] text-[#546882] mt-1 leading-relaxed">
+          <h1 className="text-[22.5px] font-bold text-[#001630] mt-2 tracking-tight">Set 4-Digit mPIN</h1>
+          <p className="text-[12.5px] text-[#546882] mt-1 leading-relaxed">
             Create a secure 4-digit PIN for swift, biometric-ready access to your Woodlands diagnostic reports and appointments without waiting for SMS OTPs.
           </p>
         </div>
@@ -1315,40 +1315,40 @@ export function SetMpinScreen({
           <div className="absolute top-0 right-0 w-28 h-28 bg-gradient-to-br from-[#EBF3FC]/60 to-transparent rounded-bl-full pointer-events-none" />
           <div className="flex items-start justify-between gap-3 relative z-10">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl bg-[#EBF3FC] flex items-center justify-center text-[#125db2] text-[14.5px] font-bold flex-shrink-0">
+              <div className="w-11 h-11 rounded-xl bg-[#EBF3FC] flex items-center justify-center text-[#125db2] text-[15.5px] font-bold flex-shrink-0">
                 {initials || 'RS'}
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[13px] text-[#001630] font-bold">{patient.name}</span>
-                  <span className="material-symbols-outlined material-symbols-filled text-[13px] text-[#125db2]">
+                  <span className="text-[14px] text-[#001630] font-bold">{patient.name}</span>
+                  <span className="material-symbols-outlined material-symbols-filled text-[14px] text-[#125db2]">
                     verified
                   </span>
                 </div>
-                <p className="text-[11.5px] text-[#546882] tabular-nums">{patient.phone}</p>
+                <p className="text-[12.5px] text-[#546882] tabular-nums">{patient.phone}</p>
               </div>
             </div>
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#e6eeff] text-[#127A48] text-[11.5px] font-bold">
+            <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#e6eeff] text-[#127A48] text-[12.5px] font-bold">
               UHID Active
             </span>
           </div>
           <div className="mt-3 pt-3 flex items-center justify-between bg-[#F5F8FC] rounded-xl px-3 py-2">
             <div className="flex flex-col">
-              <span className="text-[11.5px] text-[#546882] uppercase tracking-wider font-bold">
+              <span className="text-[12.5px] text-[#546882] uppercase tracking-wider font-bold">
                 Assigned Hospital UHID
               </span>
-              <span className="text-[11.5px] text-[#001630] tracking-wide font-mono font-bold">
+              <span className="text-[12.5px] text-[#001630] tracking-wide font-mono font-bold">
                 {patient.uhid}
               </span>
             </div>
             <button
               type="button"
               onClick={handleCopyUhid}
-              className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg active:scale-95 transition-all text-[11.5px] font-semibold shadow-xs cursor-pointer ${
+              className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg active:scale-95 transition-all text-[12.5px] font-semibold shadow-xs cursor-pointer ${
                 copied ? 'bg-[#e6eeff] text-[#127A48]' : 'bg-white text-[#125db2] hover:bg-[#EBF3FC]'
               }`}
             >
-              <span className="material-symbols-outlined text-[12px]">
+              <span className="material-symbols-outlined text-[13px]">
                 {copied ? 'done' : 'content_copy'}
               </span>
               <span>{copied ? 'Copied!' : 'Copy'}</span>
@@ -1361,16 +1361,16 @@ export function SetMpinScreen({
           {/* Enter New 4-Digit mPIN */}
           <div>
             <div className="flex items-center justify-between mb-2.5">
-              <label className="text-[11.5px] font-semibold text-[#001630] flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[14px] text-[#125db2]">lock</span>
+              <label className="text-[12.5px] font-semibold text-[#001630] flex items-center gap-1.5">
+                <span className="material-symbols-outlined text-[15px] text-[#125db2]">lock</span>
                 Enter New 4-Digit mPIN
               </label>
               <button
                 type="button"
                 onClick={() => setShowPin((s) => !s)}
-                className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#125db2] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#125db2] hover:underline cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[13px]">
+                <span className="material-symbols-outlined text-[14px]">
                   {showPin ? 'visibility_off' : 'visibility'}
                 </span>
                 <span>{showPin ? 'Hide PIN' : 'Show PIN'}</span>
@@ -1418,7 +1418,7 @@ export function SetMpinScreen({
                   >
                     {char ? (
                       showPin ? (
-                        <span className="text-[16px] text-[#001630] font-bold tabular-nums">{char}</span>
+                        <span className="text-[17.5px] text-[#001630] font-bold tabular-nums">{char}</span>
                       ) : (
                         <span className="w-3.5 h-3.5 rounded-full bg-[#001630]" />
                       )
@@ -1436,12 +1436,12 @@ export function SetMpinScreen({
           {/* Confirm 4-Digit mPIN */}
           <div className="pt-2">
             <div className="flex items-center justify-between mb-2.5">
-              <label className="text-[11.5px] font-semibold text-[#001630] flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[14px] text-[#125db2]">lock_reset</span>
+              <label className="text-[12.5px] font-semibold text-[#001630] flex items-center gap-1.5">
+                <span className="material-symbols-outlined text-[15px] text-[#125db2]">lock_reset</span>
                 Confirm 4-Digit mPIN
               </label>
               <span
-                className={`text-[11.5px] font-bold ${
+                className={`text-[12.5px] font-bold ${
                   confirmPin.length === 4
                     ? confirmPin === pin
                       ? 'text-[#127A48]'
@@ -1493,7 +1493,7 @@ export function SetMpinScreen({
                   >
                     {char ? (
                       showPin ? (
-                        <span className="text-[16px] text-[#001630] font-bold tabular-nums">{char}</span>
+                        <span className="text-[17.5px] text-[#001630] font-bold tabular-nums">{char}</span>
                       ) : (
                         <span className="w-3.5 h-3.5 rounded-full bg-[#001630]" />
                       )
@@ -1508,37 +1508,37 @@ export function SetMpinScreen({
             </div>
           </div>
 
-          {error && <p className="text-[11.5px] font-semibold text-[#C5221F] text-center">{error}</p>}
+          {error && <p className="text-[12.5px] font-semibold text-[#C5221F] text-center">{error}</p>}
 
           {/* Security Guidance Checklist */}
           <div className="bg-[#F5F8FC] rounded-xl p-3.5 space-y-2">
             <div className="flex items-center gap-2">
               <span
-                className={`material-symbols-outlined text-[14px] ${
+                className={`material-symbols-outlined text-[15px] ${
                   isSequential(pin) ? 'text-[#C5221F]' : 'text-[#127A48]'
                 }`}
               >
                 {isSequential(pin) ? 'cancel' : 'check_circle'}
               </span>
-              <span className="text-[11.5px] text-[#546882]">
+              <span className="text-[12.5px] text-[#546882]">
                 Avoid sequential series (e.g., 1234, 5678)
               </span>
             </div>
             <div className="flex items-center gap-2">
               <span
-                className={`material-symbols-outlined text-[14px] ${
+                className={`material-symbols-outlined text-[15px] ${
                   isRepeated(pin) ? 'text-[#C5221F]' : 'text-[#127A48]'
                 }`}
               >
                 {isRepeated(pin) ? 'cancel' : 'check_circle'}
               </span>
-              <span className="text-[11.5px] text-[#546882]">
+              <span className="text-[12.5px] text-[#546882]">
                 Avoid repeated digits (e.g., 1111, 8888)
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-[#125db2] text-[14px]">verified_user</span>
-              <span className="text-[11.5px] text-[#546882]">Do not use your birth year (e.g., 1994)</span>
+              <span className="material-symbols-outlined text-[#125db2] text-[15px]">verified_user</span>
+              <span className="text-[12.5px] text-[#546882]">Do not use your birth year (e.g., 1994)</span>
             </div>
           </div>
         </div>
@@ -1547,14 +1547,14 @@ export function SetMpinScreen({
         <div className="bg-white rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-[#e6eeff] flex items-center justify-center text-[#125db2] flex-shrink-0">
-              <span className="material-symbols-outlined text-[19px]">fingerprint</span>
+              <span className="material-symbols-outlined text-[20.5px]">fingerprint</span>
             </div>
             <div className="min-w-0">
-              <div className="text-[11.5px] text-[#001630] font-semibold flex items-center gap-1.5">
+              <div className="text-[12.5px] text-[#001630] font-semibold flex items-center gap-1.5">
                 <span>Enable Biometric Login</span>
-                <span className="material-symbols-outlined text-[12px] text-[#546882]">face</span>
+                <span className="material-symbols-outlined text-[13px] text-[#546882]">face</span>
               </div>
-              <p className="text-[11.5px] text-[#546882] truncate">
+              <p className="text-[12.5px] text-[#546882] truncate">
                 Instant 1-tap Face ID or Fingerprint sign-in
               </p>
             </div>
@@ -1576,7 +1576,7 @@ export function SetMpinScreen({
               }`}
             >
               {bioEnabled && (
-                <span className="material-symbols-outlined text-[11px] text-[#127A48]">check</span>
+                <span className="material-symbols-outlined text-[12px] text-[#127A48]">check</span>
               )}
             </span>
           </button>
@@ -1586,26 +1586,26 @@ export function SetMpinScreen({
           <button
             type="button"
             onClick={handleConfirm}
-            className="w-full h-12 rounded-xl bg-gradient-to-r from-emerald-700 via-teal-800 to-[#001630] text-white font-semibold text-[11.5px] shadow-md active:scale-[0.99] transition-all flex items-center justify-center gap-2 hover:opacity-95 cursor-pointer"
+            className="w-full h-12 rounded-xl bg-gradient-to-r from-emerald-700 via-teal-800 to-[#001630] text-white font-semibold text-[12.5px] shadow-md active:scale-[0.99] transition-all flex items-center justify-center gap-2 hover:opacity-95 cursor-pointer"
           >
             <span>Confirm mPIN &amp; Go to Dashboard</span>
-            <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
+            <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
           </button>
           <button
             type="button"
             onClick={onSkipToDashboard}
-            className="w-full h-11 rounded-xl bg-transparent hover:bg-[#e6eeff] text-[#546882] hover:text-[#001630] font-semibold text-[11.5px] transition-colors flex items-center justify-center gap-1 cursor-pointer"
+            className="w-full h-11 rounded-xl bg-transparent hover:bg-[#e6eeff] text-[#546882] hover:text-[#001630] font-semibold text-[12.5px] transition-colors flex items-center justify-center gap-1 cursor-pointer"
           >
             <span>Set Up Later (Login via SMS OTP)</span>
           </button>
         </div>
 
         <div className="pt-2 text-center space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBF3FC] text-[#125db2] text-[11.5px] font-bold">
-            <span className="material-symbols-outlined text-[12px]">verified</span>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBF3FC] text-[#125db2] text-[12.5px] font-bold">
+            <span className="material-symbols-outlined text-[13px]">verified</span>
             <span>Woodlands CareShield™ Protected</span>
           </div>
-          <p className="text-[11.5px] text-[#546882] leading-tight">
+          <p className="text-[12.5px] text-[#546882] leading-tight">
             Your mPIN encrypts personal health records under the Digital Personal Data Protection (DPDP) Act. Hospital staff cannot view or request your PIN.
           </p>
           <TrustFooter />

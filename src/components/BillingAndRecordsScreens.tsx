@@ -221,9 +221,9 @@ export function BillingWalletScreen({
             onClick={onBack}
             className="w-9 h-9 -ml-1 rounded-full flex items-center justify-center text-[#0D1B2A] hover:bg-[#EFF4FA] active:scale-95 transition-all cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+            <span className="material-symbols-outlined text-[19.5px]">arrow_back</span>
           </button>
-          <h1 className="text-[13.5px] font-bold text-[#0D1B2A] tracking-tight">
+          <h1 className="text-[14.5px] font-bold text-[#0D1B2A] tracking-tight">
             Bills &amp; Payments
           </h1>
         </div>
@@ -233,11 +233,11 @@ export function BillingWalletScreen({
         {/* Heading + WalleTree Gold Card + Search */}
         <div className="px-4 pt-4 pb-3 space-y-3.5">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-[17px] font-extrabold text-[#0D1B2A] tracking-tight">
+            <h2 className="text-[18.5px] font-extrabold text-[#0D1B2A] tracking-tight">
               Billing &amp; WalleTree
             </h2>
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EAF3FF] text-[#046C4E] text-[11.5px] font-bold font-mono">
-              <span className="material-symbols-outlined material-symbols-filled text-[11px] text-[#057A55]">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EAF3FF] text-[#046C4E] text-[12.5px] font-bold font-mono">
+              <span className="material-symbols-outlined material-symbols-filled text-[12px] text-[#057A55]">
                 verified
               </span>
               <span>UHID: {patient.uhid}</span>
@@ -249,20 +249,20 @@ export function BillingWalletScreen({
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-11 h-11 rounded-2xl bg-[#FDE68A]/80 text-[#92400E] flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined material-symbols-filled text-[18px]">
+                  <span className="material-symbols-outlined material-symbols-filled text-[19.5px]">
                     account_balance_wallet
                   </span>
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[11.5px] font-extrabold uppercase tracking-wider text-[#92400E]">
+                    <span className="text-[12.5px] font-extrabold uppercase tracking-wider text-[#92400E]">
                       MY WALLETREE
                     </span>
-                    <span className="px-2 py-0.5 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11.5px] font-bold">
+                    <span className="px-2 py-0.5 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[12.5px] font-bold">
                       Active
                     </span>
                   </div>
-                  <p className="text-[17.5px] font-extrabold text-[#0D1B2A] tabular-nums leading-tight mt-0.5 truncate">
+                  <p className="text-[19px] font-extrabold text-[#0D1B2A] tabular-nums leading-tight mt-0.5 truncate">
                     ₹{walletBalance.toLocaleString('en-IN')}
                   </p>
                 </div>
@@ -271,16 +271,16 @@ export function BillingWalletScreen({
               <button
                 type="button"
                 onClick={onOpenTopUp}
-                className="h-10 px-4 rounded-xl bg-[#00695C] hover:bg-[#00554A] text-white text-[11.5px] font-semibold flex items-center gap-1 shadow-sm active:scale-95 transition-all shrink-0 cursor-pointer"
+                className="h-10 px-4 rounded-xl bg-[#00695C] hover:bg-[#00554A] text-white text-[12.5px] font-semibold flex items-center gap-1 shadow-sm active:scale-95 transition-all shrink-0 cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[13px] font-bold">add</span>
+                <span className="material-symbols-outlined text-[14px] font-bold">add</span>
                 <span>Top Up</span>
               </button>
             </div>
 
-            <div className="pt-2.5 border-t border-[#F3D58D]/60 flex items-center justify-between gap-2 text-[11.5px]">
+            <div className="pt-2.5 border-t border-[#F3D58D]/60 flex items-center justify-between gap-2 text-[12.5px]">
               <span className="flex items-center gap-1 text-[#546882] font-medium truncate">
-                <span className="material-symbols-outlined text-[12px] text-[#D97706]">bolt</span>
+                <span className="material-symbols-outlined text-[13px] text-[#D97706]">bolt</span>
                 <span>Instant cashless OPD &amp; IPD settlement</span>
               </span>
               <button
@@ -302,13 +302,13 @@ export function BillingWalletScreen({
           {/* Search & Filter Bar */}
           <div className="relative">
             <div className="flex items-center h-12 rounded-2xl bg-white border border-[#94A3B8]/60 focus-within:border-[#057A55] focus-within:ring-2 focus-within:ring-[#057A55]/15 px-3.5 gap-2.5 shadow-xs transition-all">
-              <span className="material-symbols-outlined text-[16px] text-[#334155]">search</span>
+              <span className="material-symbols-outlined text-[17.5px] text-[#334155]">search</span>
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search transactions, bills, receipts..."
-                className="flex-1 bg-transparent text-[11.5px] font-medium text-[#0D1B2A] placeholder:text-[#64748B] focus:outline-none min-w-0"
+                className="flex-1 bg-transparent text-[12.5px] font-medium text-[#0D1B2A] placeholder:text-[#64748B] focus:outline-none min-w-0"
               />
               {searchQuery && (
                 <button
@@ -317,7 +317,7 @@ export function BillingWalletScreen({
                   onClick={() => setSearchQuery('')}
                   className="text-[#64748B] hover:text-[#0D1B2A] cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-[14px]">close</span>
+                  <span className="material-symbols-outlined text-[15px]">close</span>
                 </button>
               )}
               <button
@@ -330,7 +330,7 @@ export function BillingWalletScreen({
                     : 'bg-[#EAF3FF] text-[#1D63B8] hover:bg-[#dcebfa]'
                 }`}
               >
-                <span className="material-symbols-outlined text-[14px]">tune</span>
+                <span className="material-symbols-outlined text-[15px]">tune</span>
               </button>
             </div>
 
@@ -350,13 +350,13 @@ export function BillingWalletScreen({
                         setTxFilter(opt.id);
                         setShowFilterMenu(false);
                       }}
-                      className={`w-full text-left px-3.5 py-2 text-[11.5px] font-semibold flex items-center justify-between hover:bg-[#F5F8FC] cursor-pointer ${
+                      className={`w-full text-left px-3.5 py-2 text-[12.5px] font-semibold flex items-center justify-between hover:bg-[#F5F8FC] cursor-pointer ${
                         txFilter === opt.id ? 'text-[#125db2] bg-[#EBF3FC]' : 'text-[#001630]'
                       }`}
                     >
                       <span>{opt.label}</span>
                       {txFilter === opt.id && (
-                        <span className="material-symbols-outlined text-[13px]">check</span>
+                        <span className="material-symbols-outlined text-[14px]">check</span>
                       )}
                     </button>
                   ))}
@@ -385,14 +385,14 @@ export function BillingWalletScreen({
                   }`}
                 >
                   <span
-                    className={`material-symbols-outlined text-[16px] ${
+                    className={`material-symbols-outlined text-[17.5px] ${
                       active ? 'text-[#125db2]' : 'text-[#546882]'
                     }`}
                   >
                     {tab.icon}
                   </span>
                   <span
-                    className={`text-[11.5px] leading-tight whitespace-nowrap truncate max-w-full ${
+                    className={`text-[12.5px] leading-tight whitespace-nowrap truncate max-w-full ${
                       active ? 'font-bold text-[#001630]' : 'font-medium text-[#546882]'
                     }`}
                   >
@@ -414,8 +414,8 @@ export function BillingWalletScreen({
           {activeTab === 'transactions' && (
             <>
               <div className="flex items-center justify-between">
-                <h3 className="text-[12.5px] font-bold text-[#0D1B2A]">Latest Transactions</h3>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11.5px] font-bold">
+                <h3 className="text-[13.5px] font-bold text-[#0D1B2A]">Latest Transactions</h3>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[12.5px] font-bold">
                   {filteredTransactions.length}{' '}
                   {filteredTransactions.length === 1 ? 'Entry' : 'Entries'}
                 </span>
@@ -434,15 +434,15 @@ export function BillingWalletScreen({
                           <div
                             className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${meta.iconBox}`}
                           >
-                            <span className="material-symbols-outlined text-[16px]">
+                            <span className="material-symbols-outlined text-[17.5px]">
                               {meta.icon}
                             </span>
                           </div>
                           <div className="min-w-0 flex-1">
-                            <h4 className="text-[12px] font-bold text-[#001630] truncate leading-snug">
+                            <h4 className="text-[13px] font-bold text-[#001630] truncate leading-snug">
                               {tx.title}
                             </h4>
-                            <p className="text-[11.5px] text-[#546882] font-mono mt-0.5 truncate">
+                            <p className="text-[12.5px] text-[#546882] font-mono mt-0.5 truncate">
                               {tx.ref} • {tx.date}
                             </p>
                           </div>
@@ -450,19 +450,19 @@ export function BillingWalletScreen({
 
                         <div className="text-right shrink-0">
                           <p
-                            className={`text-[13px] font-extrabold tabular-nums leading-tight ${
+                            className={`text-[14px] font-extrabold tabular-nums leading-tight ${
                               tx.type === 'credit' ? 'text-[#057A55]' : 'text-[#001630]'
                             }`}
                           >
                             {tx.type === 'credit' ? '+' : '-'}₹{tx.amount.toLocaleString('en-IN')}
                           </p>
-                          <span className="text-[11.5px] font-semibold text-[#057A55] leading-none">
+                          <span className="text-[12.5px] font-semibold text-[#057A55] leading-none">
                             {meta.status}
                           </span>
                         </div>
                       </div>
 
-                      <div className="pt-2 border-t border-[#EEF2F7] flex items-center justify-between gap-2 text-[11.5px]">
+                      <div className="pt-2 border-t border-[#EEF2F7] flex items-center justify-between gap-2 text-[12.5px]">
                         <span className="text-[#64748B] truncate">{meta.tag} • {meta.sourceTag}</span>
                         <button
                           type="button"
@@ -483,7 +483,7 @@ export function BillingWalletScreen({
                           }}
                           className="inline-flex items-center gap-1 font-bold text-[#125db2] hover:underline shrink-0 cursor-pointer"
                         >
-                          <span className="material-symbols-outlined text-[13px]">
+                          <span className="material-symbols-outlined text-[14px]">
                             {meta.actionIcon}
                           </span>
                           <span>{meta.actionLabel}</span>
@@ -499,10 +499,10 @@ export function BillingWalletScreen({
           {activeTab === 'hospital-bill' && (
             <>
               <div className="flex items-center justify-between">
-                <h3 className="text-[12.5px] font-bold text-[#0D1B2A]">
+                <h3 className="text-[13.5px] font-bold text-[#0D1B2A]">
                   Hospital &amp; Consumable Bills
                 </h3>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11.5px] font-bold">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[12.5px] font-bold">
                   {filteredBills.length} Bills
                 </span>
               </div>
@@ -516,30 +516,30 @@ export function BillingWalletScreen({
                     <div className="flex items-center justify-between gap-2.5">
                       <div className="flex items-center gap-2.5 min-w-0 flex-1">
                         <div className="w-9 h-9 rounded-xl bg-[#FFF7E6] text-[#D97706] flex items-center justify-center shrink-0">
-                          <span className="material-symbols-outlined text-[16px]">
+                          <span className="material-symbols-outlined text-[17.5px]">
                             receipt_long
                           </span>
                         </div>
                         <div className="min-w-0 flex-1">
-                          <h4 className="text-[12px] font-bold text-[#001630] truncate leading-snug">
+                          <h4 className="text-[13px] font-bold text-[#001630] truncate leading-snug">
                             {bill.title}
                           </h4>
-                          <p className="text-[11.5px] text-[#546882] font-mono mt-0.5 truncate">
+                          <p className="text-[12.5px] text-[#546882] font-mono mt-0.5 truncate">
                             {bill.billNo} • {bill.date}
                           </p>
                         </div>
                       </div>
                       <div className="text-right shrink-0">
-                        <p className="text-[13px] font-extrabold text-[#001630] tabular-nums leading-tight">
+                        <p className="text-[14px] font-extrabold text-[#001630] tabular-nums leading-tight">
                           ₹{bill.amount.toLocaleString('en-IN')}
                         </p>
-                        <span className="text-[11.5px] font-semibold text-[#057A55] leading-none">
+                        <span className="text-[12.5px] font-semibold text-[#057A55] leading-none">
                           {bill.status}
                         </span>
                       </div>
                     </div>
 
-                    <div className="pt-2 border-t border-[#EEF2F7] flex items-center justify-between gap-2 text-[11.5px]">
+                    <div className="pt-2 border-t border-[#EEF2F7] flex items-center justify-between gap-2 text-[12.5px]">
                       <span className="text-[#64748B] truncate">
                         {bill.category} • {bill.location}
                       </span>
@@ -561,7 +561,7 @@ export function BillingWalletScreen({
                         }
                         className="inline-flex items-center gap-1 font-bold text-[#125db2] hover:underline shrink-0 cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[13px]">visibility</span>
+                        <span className="material-symbols-outlined text-[14px]">visibility</span>
                         <span>Itemized Bill</span>
                       </button>
                     </div>
@@ -574,8 +574,8 @@ export function BillingWalletScreen({
           {activeTab === 'receipts' && (
             <>
               <div className="flex items-center justify-between">
-                <h3 className="text-[12.5px] font-bold text-[#0D1B2A]">Official Receipts</h3>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#EEF0FF] text-[#4F46E5] text-[11.5px] font-bold">
+                <h3 className="text-[13.5px] font-bold text-[#0D1B2A]">Official Receipts</h3>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#EEF0FF] text-[#4F46E5] text-[12.5px] font-bold">
                   {receiptsList.length} Receipts
                 </span>
               </div>
@@ -589,18 +589,18 @@ export function BillingWalletScreen({
                     <div className="flex items-center justify-between gap-2.5">
                       <div className="flex items-center gap-2.5 min-w-0 flex-1">
                         <div className="w-9 h-9 rounded-xl bg-[#EBF3FC] text-[#125db2] flex items-center justify-center shrink-0">
-                          <span className="material-symbols-outlined text-[16px]">verified</span>
+                          <span className="material-symbols-outlined text-[17.5px]">verified</span>
                         </div>
                         <div className="min-w-0 flex-1">
-                          <h4 className="text-[12px] font-bold text-[#001630] truncate leading-snug">
+                          <h4 className="text-[13px] font-bold text-[#001630] truncate leading-snug">
                             {rcp.title}
                           </h4>
-                          <p className="text-[11.5px] text-[#546882] font-mono mt-0.5 truncate">
+                          <p className="text-[12.5px] text-[#546882] font-mono mt-0.5 truncate">
                             {rcp.ref} • {rcp.date}
                           </p>
                         </div>
                       </div>
-                      <p className="text-[13px] font-extrabold text-[#125db2] tabular-nums shrink-0">
+                      <p className="text-[14px] font-extrabold text-[#125db2] tabular-nums shrink-0">
                         ₹{rcp.amount.toLocaleString('en-IN')}
                       </p>
                     </div>
@@ -618,17 +618,17 @@ export function BillingWalletScreen({
                             details: [{ name: rcp.title, price: rcp.amount }],
                           })
                         }
-                        className="h-9 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="h-9 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white text-[12.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[13px]">visibility</span>
+                        <span className="material-symbols-outlined text-[14px]">visibility</span>
                         <span>View Receipt</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => downloadSlip(rcp.title, rcp.ref, rcp.amount, rcp.date)}
-                        className="h-9 rounded-xl bg-[#EBF3FC] hover:bg-[#dde9ff] text-[#125db2] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="h-9 rounded-xl bg-[#EBF3FC] hover:bg-[#dde9ff] text-[#125db2] text-[12.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[13px]">download</span>
+                        <span className="material-symbols-outlined text-[14px]">download</span>
                         <span>Download PDF</span>
                       </button>
                     </div>
@@ -641,12 +641,12 @@ export function BillingWalletScreen({
           {/* PCI-DSS Footer */}
           <div className="pt-4 pb-2 flex flex-col items-center text-center">
             <div className="w-10 h-10 rounded-full bg-[#E3F6F0] text-[#00695C] flex items-center justify-center mb-2">
-              <span className="material-symbols-outlined text-[16px]">lock</span>
+              <span className="material-symbols-outlined text-[17.5px]">lock</span>
             </div>
-            <p className="text-[11.5px] font-bold text-[#475569]">
+            <p className="text-[12.5px] font-bold text-[#475569]">
               256-bit PCI-DSS encrypted hospital billing
             </p>
-            <p className="text-[11.5px] text-[#64748B] max-w-[300px] mt-0.5 leading-relaxed">
+            <p className="text-[12.5px] text-[#64748B] max-w-[300px] mt-0.5 leading-relaxed">
               All WalleTree deposits and hospital receipts are verified by Woodlands Alipore Accounts.
             </p>
           </div>
@@ -665,11 +665,11 @@ export function BillingWalletScreen({
           >
             <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#E5ECF4]">
               <div>
-                <span className="text-[11.5px] font-bold uppercase tracking-wider text-[#046C4E]">
+                <span className="text-[12.5px] font-bold uppercase tracking-wider text-[#046C4E]">
                   Woodlands Alipore Accounts
                 </span>
-                <h3 className="text-[13px] font-bold text-[#0D1B2A]">{selectedReceipt.title}</h3>
-                <p className="text-[11.5px] text-[#64748B] font-mono">
+                <h3 className="text-[14px] font-bold text-[#0D1B2A]">{selectedReceipt.title}</h3>
+                <p className="text-[12.5px] text-[#64748B] font-mono">
                   {selectedReceipt.ref} • {selectedReceipt.date}
                 </p>
               </div>
@@ -678,11 +678,11 @@ export function BillingWalletScreen({
                 onClick={() => setSelectedReceipt(null)}
                 className="w-8 h-8 rounded-full bg-[#EFF4FA] flex items-center justify-center text-[#475569] cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[14px]">close</span>
+                <span className="material-symbols-outlined text-[15px]">close</span>
               </button>
             </div>
 
-            <div className="rounded-xl bg-[#F4F8FB] p-3.5 space-y-2 text-[11.5px]">
+            <div className="rounded-xl bg-[#F4F8FB] p-3.5 space-y-2 text-[12.5px]">
               {selectedReceipt.details.map((d, idx) => (
                 <div key={idx} className="flex items-center justify-between gap-2">
                   <span className="text-[#475569]">{d.name}</span>
@@ -693,7 +693,7 @@ export function BillingWalletScreen({
               ))}
               <div className="pt-2 border-t border-dashed border-[#CBD5E1] flex items-center justify-between font-bold text-[#0D1B2A]">
                 <span>Total ({selectedReceipt.status})</span>
-                <span className="text-[13px] text-[#005A52] tabular-nums">
+                <span className="text-[14px] text-[#005A52] tabular-nums">
                   ₹{selectedReceipt.amount.toLocaleString('en-IN')}.00
                 </span>
               </div>
@@ -710,15 +710,15 @@ export function BillingWalletScreen({
                     selectedReceipt.date
                   )
                 }
-                className="h-10 rounded-xl bg-[#00695C] hover:bg-[#00554A] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                className="h-10 rounded-xl bg-[#00695C] hover:bg-[#00554A] text-white text-[12.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[14px]">download</span>
+                <span className="material-symbols-outlined text-[15px]">download</span>
                 <span>Download Slip</span>
               </button>
               <button
                 type="button"
                 onClick={() => setSelectedReceipt(null)}
-                className="h-10 rounded-xl bg-[#EFF4FA] text-[#0D1B2A] text-[11.5px] font-semibold cursor-pointer"
+                className="h-10 rounded-xl bg-[#EFF4FA] text-[#0D1B2A] text-[12.5px] font-semibold cursor-pointer"
               >
                 Close
               </button>
@@ -875,9 +875,9 @@ export function MedicalRecordsScreen({
             onClick={onBack}
             className="w-9 h-9 -ml-1 rounded-full flex items-center justify-center text-[#0D1B2A] hover:bg-[#EFF4FA] active:scale-95 transition-all cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+            <span className="material-symbols-outlined text-[19.5px]">arrow_back</span>
           </button>
-          <h1 className="text-[13.5px] font-bold text-[#0D1B2A] tracking-tight">Medical Records</h1>
+          <h1 className="text-[14.5px] font-bold text-[#0D1B2A] tracking-tight">Medical Records</h1>
         </div>
       </header>
 
@@ -885,11 +885,11 @@ export function MedicalRecordsScreen({
         {/* Health Vault Header + Patient Switcher + Search */}
         <div className="px-4 pt-4 pb-3 space-y-3.5">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-[17px] font-extrabold text-[#0D1B2A] tracking-tight">
+            <h2 className="text-[18.5px] font-extrabold text-[#0D1B2A] tracking-tight">
               Health Vault
             </h2>
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11.5px] font-bold">
-              <span className="material-symbols-outlined material-symbols-filled text-[11px]">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[12.5px] font-bold">
+              <span className="material-symbols-outlined material-symbols-filled text-[12px]">
                 verified
               </span>
               <span>ABHA Linked • Alipore</span>
@@ -900,13 +900,13 @@ export function MedicalRecordsScreen({
           <div className="bg-white rounded-2xl p-3 border border-[#E5ECF4] shadow-xs flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 rounded-xl bg-[#EAF3FF] text-[#1D63B8] flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[18px]">account_circle</span>
+                <span className="material-symbols-outlined text-[19.5px]">account_circle</span>
               </div>
               <div className="min-w-0">
-                <span className="block text-[11.5px] text-[#64748B] font-medium">
+                <span className="block text-[12.5px] text-[#64748B] font-medium">
                   Showing records for
                 </span>
-                <p className="text-[11.5px] font-bold text-[#0D1B2A] truncate">
+                <p className="text-[12.5px] font-bold text-[#0D1B2A] truncate">
                   {patient.name} ({patient.relation})
                 </p>
               </div>
@@ -914,10 +914,10 @@ export function MedicalRecordsScreen({
             <button
               type="button"
               onClick={() => setShowPatientPicker(true)}
-              className="h-9 px-3.5 rounded-full bg-[#EAF3FF] hover:bg-[#dcebfa] text-[#0D1B2A] text-[11.5px] font-semibold flex items-center gap-1 shrink-0 cursor-pointer"
+              className="h-9 px-3.5 rounded-full bg-[#EAF3FF] hover:bg-[#dcebfa] text-[#0D1B2A] text-[12.5px] font-semibold flex items-center gap-1 shrink-0 cursor-pointer"
             >
               <span>Switch</span>
-              <span className="material-symbols-outlined text-[12px] text-[#1D63B8]">
+              <span className="material-symbols-outlined text-[13px] text-[#1D63B8]">
                 swap_horiz
               </span>
             </button>
@@ -925,13 +925,13 @@ export function MedicalRecordsScreen({
 
           {/* Search Bar */}
           <div className="flex items-center h-12 rounded-2xl bg-white border border-[#E2E8F0] focus-within:border-[#057A55] focus-within:ring-2 focus-within:ring-[#057A55]/15 px-3.5 gap-2.5 shadow-xs transition-all">
-            <span className="material-symbols-outlined text-[16px] text-[#334155]">search</span>
+            <span className="material-symbols-outlined text-[17.5px] text-[#334155]">search</span>
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search tests, doctors, scans, RX..."
-              className="flex-1 bg-transparent text-[11.5px] font-medium text-[#0D1B2A] placeholder:text-[#64748B] focus:outline-none min-w-0"
+              className="flex-1 bg-transparent text-[12.5px] font-medium text-[#0D1B2A] placeholder:text-[#64748B] focus:outline-none min-w-0"
             />
             {searchQuery && (
               <button
@@ -940,7 +940,7 @@ export function MedicalRecordsScreen({
                 onClick={() => setSearchQuery('')}
                 className="text-[#64748B] hover:text-[#0D1B2A] cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[14px]">close</span>
+                <span className="material-symbols-outlined text-[15px]">close</span>
               </button>
             )}
             <button
@@ -951,7 +951,7 @@ export function MedicalRecordsScreen({
               }
               className="w-8 h-8 rounded-lg bg-[#EAF3FF] text-[#1D63B8] hover:bg-[#dcebfa] flex items-center justify-center shrink-0 cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[14px]">tune</span>
+              <span className="material-symbols-outlined text-[15px]">tune</span>
             </button>
           </div>
         </div>
@@ -976,14 +976,14 @@ export function MedicalRecordsScreen({
                   }`}
                 >
                   <span
-                    className={`material-symbols-outlined text-[16px] ${
+                    className={`material-symbols-outlined text-[17.5px] ${
                       active ? 'text-[#125db2]' : 'text-[#546882]'
                     }`}
                   >
                     {tab.icon}
                   </span>
                   <span
-                    className={`text-[11.5px] leading-tight whitespace-nowrap truncate max-w-full ${
+                    className={`text-[12.5px] leading-tight whitespace-nowrap truncate max-w-full ${
                       active ? 'font-bold text-[#001630]' : 'font-medium text-[#546882]'
                     }`}
                   >
@@ -1004,7 +1004,7 @@ export function MedicalRecordsScreen({
         <main className="px-4 pt-4 space-y-3.5">
           {/* Date Range Chips */}
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-            <span className="material-symbols-outlined text-[15px] text-[#475569] shrink-0">
+            <span className="material-symbols-outlined text-[16px] text-[#475569] shrink-0">
               calendar_month
             </span>
             {[
@@ -1019,7 +1019,7 @@ export function MedicalRecordsScreen({
                   key={chip.id}
                   type="button"
                   onClick={() => setDateFilter(chip.id)}
-                  className={`px-3.5 py-1.5 rounded-full text-[11.5px] font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                     active
                       ? 'bg-[#005A52] text-white shadow-xs'
                       : 'bg-white border border-[#E2E8F0] text-[#475569] hover:bg-[#EFF4FA]'
@@ -1035,8 +1035,8 @@ export function MedicalRecordsScreen({
           {activeTab === 'lab' && (
             <>
               <div className="flex items-center justify-between">
-                <h3 className="text-[12.5px] font-bold text-[#0D1B2A]">Lab Reports</h3>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11.5px] font-bold">
+                <h3 className="text-[13.5px] font-bold text-[#0D1B2A]">Lab Reports</h3>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[12.5px] font-bold">
                   {filteredReports.length}{' '}
                   {filteredReports.length === 1 ? 'Report' : 'Reports'}
                 </span>
@@ -1050,11 +1050,11 @@ export function MedicalRecordsScreen({
                   >
                     <div className="flex items-start gap-2.5">
                       <div className="w-9 h-9 rounded-xl bg-[#EBF3FC] border border-[#D8E3EF] text-[#125db2] flex items-center justify-center shrink-0">
-                        <span className="material-symbols-outlined text-[16px]">biotech</span>
+                        <span className="material-symbols-outlined text-[17.5px]">biotech</span>
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-start justify-between gap-2">
-                          <h4 className="text-[12px] font-bold text-[#001630] leading-snug truncate min-w-0">
+                          <h4 className="text-[13px] font-bold text-[#001630] leading-snug truncate min-w-0">
                             {rep.title}
                           </h4>
                           <button
@@ -1065,21 +1065,21 @@ export function MedicalRecordsScreen({
                             }
                             className="w-7 h-7 -mt-0.5 -mr-1 rounded-lg bg-[#F5F8FC] hover:bg-[#EBF3FC] text-[#125db2] flex items-center justify-center shrink-0 cursor-pointer"
                           >
-                            <span className="material-symbols-outlined text-[13px]">share</span>
+                            <span className="material-symbols-outlined text-[14px]">share</span>
                           </button>
                         </div>
-                        <p className="text-[11.5px] text-[#546882] truncate">
+                        <p className="text-[12.5px] text-[#546882] truncate">
                           {rep.orderedBy} • {rep.date}
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between gap-2 text-[11.5px]">
+                    <div className="flex items-center justify-between gap-2 text-[12.5px]">
                       <span className="text-[#546882] truncate">
                         {rep.category.split('•')[0].trim()}
                       </span>
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E3F6F0] text-[#046C4E] font-semibold shrink-0 leading-none">
-                        <span className="material-symbols-outlined material-symbols-filled text-[11px]">
+                        <span className="material-symbols-outlined material-symbols-filled text-[12px]">
                           check_circle
                         </span>
                         <span>{rep.status === 'New' ? 'NABL Ready' : 'Verified'}</span>
@@ -1105,17 +1105,17 @@ export function MedicalRecordsScreen({
                             })),
                           });
                         }}
-                        className="h-9 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 shadow-xs active:scale-[0.98] transition-all cursor-pointer"
+                        className="h-9 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white text-[12.5px] font-semibold flex items-center justify-center gap-1.5 shadow-xs active:scale-[0.98] transition-all cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[13px]">visibility</span>
+                        <span className="material-symbols-outlined text-[14px]">visibility</span>
                         <span>View Report</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => downloadRecordPdf(rep.title, rep.summary)}
-                        className="h-9 rounded-xl bg-[#EBF3FC] hover:bg-[#dde9ff] text-[#125db2] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all cursor-pointer"
+                        className="h-9 rounded-xl bg-[#EBF3FC] hover:bg-[#dde9ff] text-[#125db2] text-[12.5px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[13px]">download</span>
+                        <span className="material-symbols-outlined text-[14px]">download</span>
                         <span>Download PDF</span>
                       </button>
                     </div>
@@ -1129,8 +1129,8 @@ export function MedicalRecordsScreen({
           {activeTab === 'diagnostic' && (
             <>
               <div className="flex items-center justify-between">
-                <h3 className="text-[12.5px] font-bold text-[#0D1B2A]">Diagnostic Scans</h3>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[11.5px] font-bold">
+                <h3 className="text-[13.5px] font-bold text-[#0D1B2A]">Diagnostic Scans</h3>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#E3F6F0] text-[#046C4E] text-[12.5px] font-bold">
                   {filteredDiagnostics.length} Scans
                 </span>
               </div>
@@ -1142,11 +1142,11 @@ export function MedicalRecordsScreen({
                   >
                     <div className="flex items-start gap-2.5">
                       <div className="w-9 h-9 rounded-xl bg-[#EFFAF5] border border-[#A7F3D0] text-[#046C4E] flex items-center justify-center shrink-0">
-                        <span className="material-symbols-outlined text-[16px]">radiology</span>
+                        <span className="material-symbols-outlined text-[17.5px]">radiology</span>
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-start justify-between gap-2">
-                          <h4 className="text-[12px] font-bold text-[#001630] leading-snug truncate min-w-0">
+                          <h4 className="text-[13px] font-bold text-[#001630] leading-snug truncate min-w-0">
                             {scan.title}
                           </h4>
                           <button
@@ -1155,18 +1155,18 @@ export function MedicalRecordsScreen({
                             onClick={() => onNotify(`Shared "${scan.title}" with ${scan.orderedBy}`)}
                             className="w-7 h-7 -mt-0.5 -mr-1 rounded-lg bg-[#F5F8FC] hover:bg-[#EBF3FC] text-[#125db2] flex items-center justify-center shrink-0 cursor-pointer"
                           >
-                            <span className="material-symbols-outlined text-[13px]">share</span>
+                            <span className="material-symbols-outlined text-[14px]">share</span>
                           </button>
                         </div>
-                        <p className="text-[11.5px] text-[#546882] truncate">
+                        <p className="text-[12.5px] text-[#546882] truncate">
                           {scan.orderedBy} • {scan.date}
                         </p>
                       </div>
                     </div>
-                    <div className="flex items-center justify-between gap-2 text-[11.5px]">
+                    <div className="flex items-center justify-between gap-2 text-[12.5px]">
                       <span className="text-[#546882] truncate">{scan.subTag}</span>
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E3F6F0] text-[#046C4E] font-semibold shrink-0 leading-none truncate max-w-[65%]">
-                        <span className="material-symbols-outlined material-symbols-filled text-[11px]">
+                        <span className="material-symbols-outlined material-symbols-filled text-[12px]">
                           check_circle
                         </span>
                         <span className="truncate">{scan.statusLabel}</span>
@@ -1185,17 +1185,17 @@ export function MedicalRecordsScreen({
                             rows: [{ label: 'Clinical Impression', value: scan.statusLabel }],
                           })
                         }
-                        className="h-9 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="h-9 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white text-[12.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[13px]">visibility</span>
+                        <span className="material-symbols-outlined text-[14px]">visibility</span>
                         <span>View Scan</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => downloadRecordPdf(scan.title, scan.summary)}
-                        className="h-9 rounded-xl bg-[#EBF3FC] hover:bg-[#dde9ff] text-[#125db2] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="h-9 rounded-xl bg-[#EBF3FC] hover:bg-[#dde9ff] text-[#125db2] text-[12.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[13px]">download</span>
+                        <span className="material-symbols-outlined text-[14px]">download</span>
                         <span>Download PDF</span>
                       </button>
                     </div>
@@ -1209,8 +1209,8 @@ export function MedicalRecordsScreen({
           {activeTab === 'prescription' && (
             <>
               <div className="flex items-center justify-between">
-                <h3 className="text-[12.5px] font-bold text-[#0D1B2A]">E-Prescriptions</h3>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#EEF0FF] text-[#4F46E5] text-[11.5px] font-bold">
+                <h3 className="text-[13.5px] font-bold text-[#0D1B2A]">E-Prescriptions</h3>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#EEF0FF] text-[#4F46E5] text-[12.5px] font-bold">
                   {filteredPrescriptions.length} Active
                 </span>
               </div>
@@ -1223,21 +1223,21 @@ export function MedicalRecordsScreen({
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5 min-w-0 flex-1">
                         <div className="w-9 h-9 rounded-xl bg-[#EEF0FF] border border-[#DCE1FF] text-[#4F46E5] flex items-center justify-center shrink-0">
-                          <span className="material-symbols-outlined text-[16px]">
+                          <span className="material-symbols-outlined text-[17.5px]">
                             prescriptions
                           </span>
                         </div>
                         <div className="min-w-0 flex-1">
-                          <h4 className="text-[12px] font-bold text-[#001630] truncate leading-snug">
+                          <h4 className="text-[13px] font-bold text-[#001630] truncate leading-snug">
                             {rx.doctorName}
                           </h4>
-                          <p className="text-[11.5px] text-[#546882] truncate">
+                          <p className="text-[12.5px] text-[#546882] truncate">
                             {rx.specialty} • {rx.date}
                           </p>
                         </div>
                       </div>
                       {rx.refillDue && (
-                        <span className="px-2 py-0.5 rounded-full bg-[#FFF1E6] text-[#C2410C] text-[11.5px] font-bold shrink-0 leading-none">
+                        <span className="px-2 py-0.5 rounded-full bg-[#FFF1E6] text-[#C2410C] text-[12.5px] font-bold shrink-0 leading-none">
                           Refill Due
                         </span>
                       )}
@@ -1247,10 +1247,10 @@ export function MedicalRecordsScreen({
                       {rx.medications.map((m) => (
                         <div
                           key={m.name}
-                          className="flex items-center justify-between gap-2 text-[11.5px]"
+                          className="flex items-center justify-between gap-2 text-[12.5px]"
                         >
                           <span className="font-semibold text-[#0D1B2A] truncate">• {m.name}</span>
-                          <span className="text-[11.5px] text-[#64748B] shrink-0">{m.duration}</span>
+                          <span className="text-[12.5px] text-[#64748B] shrink-0">{m.duration}</span>
                         </div>
                       ))}
                     </div>
@@ -1259,9 +1259,9 @@ export function MedicalRecordsScreen({
                       <button
                         type="button"
                         onClick={() => onRequestRefill(rx.id)}
-                        className="h-9 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="h-9 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white text-[12.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[13px]">local_pharmacy</span>
+                        <span className="material-symbols-outlined text-[14px]">local_pharmacy</span>
                         <span>{rx.refillDue ? 'Order Refill' : 'Refill Ordered'}</span>
                       </button>
                       <button
@@ -1272,9 +1272,9 @@ export function MedicalRecordsScreen({
                             rx.medications.map((m) => `${m.name} (${m.dosage})`).join('; ')
                           )
                         }
-                        className="h-9 rounded-xl bg-[#EBF3FC] hover:bg-[#dde9ff] text-[#125db2] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="h-9 rounded-xl bg-[#EBF3FC] hover:bg-[#dde9ff] text-[#125db2] text-[12.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[13px]">download</span>
+                        <span className="material-symbols-outlined text-[14px]">download</span>
                         <span>Download Rx</span>
                       </button>
                     </div>
@@ -1288,8 +1288,8 @@ export function MedicalRecordsScreen({
           {activeTab === 'discharge' && (
             <>
               <div className="flex items-center justify-between">
-                <h3 className="text-[12.5px] font-bold text-[#0D1B2A]">Discharge Summaries</h3>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#B45309] text-[11.5px] font-bold">
+                <h3 className="text-[13.5px] font-bold text-[#0D1B2A]">Discharge Summaries</h3>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#B45309] text-[12.5px] font-bold">
                   {filteredDischarges.length} Summary
                 </span>
               </div>
@@ -1301,23 +1301,23 @@ export function MedicalRecordsScreen({
                   >
                     <div className="flex items-start gap-2.5">
                       <div className="w-9 h-9 rounded-xl bg-[#FFF7E6] border border-[#FDE68A] text-[#D97706] flex items-center justify-center shrink-0">
-                        <span className="material-symbols-outlined text-[16px]">
+                        <span className="material-symbols-outlined text-[17.5px]">
                           assignment_turned_in
                         </span>
                       </div>
                       <div className="min-w-0 flex-1">
-                        <h4 className="text-[12px] font-bold text-[#001630] leading-snug truncate">
+                        <h4 className="text-[13px] font-bold text-[#001630] leading-snug truncate">
                           {ds.title}
                         </h4>
-                        <p className="text-[11.5px] text-[#546882] truncate">
+                        <p className="text-[12.5px] text-[#546882] truncate">
                           {ds.orderedBy} • {ds.date}
                         </p>
                       </div>
                     </div>
-                    <div className="flex items-center justify-between gap-2 text-[11.5px]">
+                    <div className="flex items-center justify-between gap-2 text-[12.5px]">
                       <span className="text-[#546882] truncate">{ds.subTag}</span>
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E3F6F0] text-[#046C4E] font-semibold shrink-0 leading-none">
-                        <span className="material-symbols-outlined material-symbols-filled text-[11px]">
+                        <span className="material-symbols-outlined material-symbols-filled text-[12px]">
                           check_circle
                         </span>
                         <span>{ds.statusLabel}</span>
@@ -1339,17 +1339,17 @@ export function MedicalRecordsScreen({
                             ],
                           })
                         }
-                        className="h-9 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="h-9 rounded-xl bg-[#125db2] hover:bg-[#0f4f99] text-white text-[12.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[13px]">visibility</span>
+                        <span className="material-symbols-outlined text-[14px]">visibility</span>
                         <span>View Summary</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => downloadRecordPdf(ds.title, ds.summary)}
-                        className="h-9 rounded-xl bg-[#EBF3FC] hover:bg-[#dde9ff] text-[#125db2] text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="h-9 rounded-xl bg-[#EBF3FC] hover:bg-[#dde9ff] text-[#125db2] text-[12.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[13px]">download</span>
+                        <span className="material-symbols-outlined text-[14px]">download</span>
                         <span>Download PDF</span>
                       </button>
                     </div>
@@ -1362,12 +1362,12 @@ export function MedicalRecordsScreen({
           {/* Encrypted Records Footer */}
           <div className="pt-4 pb-2 flex flex-col items-center text-center">
             <div className="w-10 h-10 rounded-full bg-[#E3F6F0] text-[#00695C] flex items-center justify-center mb-2">
-              <span className="material-symbols-outlined text-[16px]">lock</span>
+              <span className="material-symbols-outlined text-[17.5px]">lock</span>
             </div>
-            <p className="text-[11.5px] font-bold text-[#475569]">
+            <p className="text-[12.5px] font-bold text-[#475569]">
               End-to-end 256-bit encrypted healthcare records
             </p>
-            <p className="text-[11.5px] text-[#64748B] max-w-[300px] mt-0.5 leading-relaxed">
+            <p className="text-[12.5px] text-[#64748B] max-w-[300px] mt-0.5 leading-relaxed">
               Protected under HIPAA and Indian Digital Personal Data Protection guidelines.
             </p>
           </div>
@@ -1385,13 +1385,13 @@ export function MedicalRecordsScreen({
             className="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl space-y-3"
           >
             <div className="flex items-center justify-between pb-2.5 border-b border-[#E5ECF4]">
-              <h3 className="text-[13px] font-bold text-[#0D1B2A]">Switch Patient Records</h3>
+              <h3 className="text-[14px] font-bold text-[#0D1B2A]">Switch Patient Records</h3>
               <button
                 type="button"
                 onClick={() => setShowPatientPicker(false)}
                 className="w-8 h-8 rounded-full bg-[#EFF4FA] flex items-center justify-center text-[#475569] cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[14px]">close</span>
+                <span className="material-symbols-outlined text-[15px]">close</span>
               </button>
             </div>
             <div className="space-y-2 max-h-72 overflow-y-auto">
@@ -1413,13 +1413,13 @@ export function MedicalRecordsScreen({
                     }`}
                   >
                     <div>
-                      <p className="text-[11.5px] font-bold text-[#0D1B2A]">
+                      <p className="text-[12.5px] font-bold text-[#0D1B2A]">
                         {p.name}{' '}
-                        <span className="text-[11.5px] font-semibold text-[#046C4E]">
+                        <span className="text-[12.5px] font-semibold text-[#046C4E]">
                           ({p.relation})
                         </span>
                       </p>
-                      <p className="text-[11.5px] text-[#64748B] font-mono">UHID: {p.uhid}</p>
+                      <p className="text-[12.5px] text-[#64748B] font-mono">UHID: {p.uhid}</p>
                     </div>
                     {selected && (
                       <span className="material-symbols-outlined material-symbols-filled text-[#057A55]">
@@ -1446,11 +1446,11 @@ export function MedicalRecordsScreen({
           >
             <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#E5ECF4]">
               <div>
-                <span className="text-[11.5px] font-bold uppercase tracking-wider text-[#046C4E]">
+                <span className="text-[12.5px] font-bold uppercase tracking-wider text-[#046C4E]">
                   {viewerModal.badge}
                 </span>
-                <h3 className="text-[13px] font-bold text-[#0D1B2A]">{viewerModal.title}</h3>
-                <p className="text-[11.5px] text-[#64748B]">
+                <h3 className="text-[14px] font-bold text-[#0D1B2A]">{viewerModal.title}</h3>
+                <p className="text-[12.5px] text-[#64748B]">
                   {viewerModal.doctor} • {viewerModal.date}
                 </p>
               </div>
@@ -1459,23 +1459,23 @@ export function MedicalRecordsScreen({
                 onClick={() => setViewerModal(null)}
                 className="w-8 h-8 rounded-full bg-[#EFF4FA] flex items-center justify-center text-[#475569] cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[14px]">close</span>
+                <span className="material-symbols-outlined text-[15px]">close</span>
               </button>
             </div>
 
             <div className="py-4 space-y-3 overflow-y-auto flex-1 min-h-0">
-              <div className="rounded-xl bg-[#F4F8FB] p-3 text-[11.5px] text-[#334155]">
+              <div className="rounded-xl bg-[#F4F8FB] p-3 text-[12.5px] text-[#334155]">
                 {viewerModal.summary}
               </div>
               <div className="divide-y divide-[#EEF2F7]">
                 {viewerModal.rows.map((r, i) => (
                   <div key={i} className="py-2.5 flex items-center justify-between gap-3">
                     <div>
-                      <p className="text-[11.5px] font-semibold text-[#0D1B2A]">{r.label}</p>
-                      {r.note && <p className="text-[11.5px] text-[#64748B]">{r.note}</p>}
+                      <p className="text-[12.5px] font-semibold text-[#0D1B2A]">{r.label}</p>
+                      {r.note && <p className="text-[12.5px] text-[#64748B]">{r.note}</p>}
                     </div>
                     <span
-                      className={`text-[11.5px] font-bold tabular-nums ${
+                      className={`text-[12.5px] font-bold tabular-nums ${
                         r.high ? 'text-[#C5221F]' : 'text-[#046C4E]'
                       }`}
                     >
@@ -1490,15 +1490,15 @@ export function MedicalRecordsScreen({
               <button
                 type="button"
                 onClick={() => downloadRecordPdf(viewerModal.title, viewerModal.summary)}
-                className="h-10 rounded-xl bg-[#00695C] hover:bg-[#00554A] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                className="h-10 rounded-xl bg-[#00695C] hover:bg-[#00554A] text-white text-[12.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[14px]">download</span>
+                <span className="material-symbols-outlined text-[15px]">download</span>
                 <span>Download PDF</span>
               </button>
               <button
                 type="button"
                 onClick={() => setViewerModal(null)}
-                className="h-10 rounded-xl bg-[#EFF4FA] text-[#0D1B2A] text-[11.5px] font-semibold cursor-pointer"
+                className="h-10 rounded-xl bg-[#EFF4FA] text-[#0D1B2A] text-[12.5px] font-semibold cursor-pointer"
               >
                 Close
               </button>
